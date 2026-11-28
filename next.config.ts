@@ -125,10 +125,12 @@ const nextConfig: NextConfig = {
 }
 
 // The wrap is gated so DSN-less builds (CI, local) stay free of Sentry
-// build plugins. Either DSN turns it on: the client SDK inits on
-// NEXT_PUBLIC_SENTRY_DSN and needs the same-origin /monitoring tunnel the
-// wrap adds, because the CSP does not allow direct Sentry ingest. Set both
-// DSNs together. src/proxy.ts excludes /monitoring from its matcher.
+// build plugins. Either DSN turns it on. Set both DSNs together: the browser
+// SDK reports through the same-origin /monitoring tunnel (the CSP does not
+// allow direct Sentry ingest), which the server SDK serves with
+// serveTunnelIntegration (src/instrumentation.ts). On Vercel builds the wrap
+// also generates app/sentry-tunnel/route.js and rewrites envelope posts to
+// it. src/proxy.ts excludes /monitoring from its matcher.
 export default process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN
 	? withSentryConfig(nextConfig, {
 			silent: !process.env.CI,
@@ -136,7 +138,6 @@ export default process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN
 			project: process.env.SENTRY_PROJECT,
 			authToken: process.env.SENTRY_AUTH_TOKEN,
 			widenClientFileUpload: true,
-			tunnelRoute: '/monitoring',
 			webpack: {
 				treeshake: { removeDebugLogging: true },
 				automaticVercelMonitors: true
