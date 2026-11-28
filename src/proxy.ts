@@ -37,8 +37,8 @@
  * (/sitemap.xml) and its four section children (/sitemap-<section>.xml,
  * listed by name so probes for other sitemap-*.xml paths still get the
  * security headers and UA blocklist), Vercel
- * beacons, the Sentry tunnel (`/monitoring`, see next.config.ts
- * tunnelRoute), router prefetches, the
+ * beacons, the Sentry tunnel (`/monitoring`, see src/lib/sentry-tunnel.ts),
+ * router prefetches, the
  * same-origin telemetry beacons (web-vitals, csp-reports, error-report),
  * uptime pings (/api/health) and RSS feed polls (/api/rss/* plus the
  * vercel.json feed rewrites). Routing middleware runs before the CDN cache,

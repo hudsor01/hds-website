@@ -97,7 +97,7 @@ The form posts to `/api/contact`, which runs CSRF and rate-limit guards, validat
 - Vercel Analytics and Speed Insights, mounted in `src/app/layout.tsx`.
 - `WebVitalsReporting` sends Web Vitals from `next/web-vitals` to `/api/web-vitals` in production.
 - `AttributionTracker` records UTM parameters, ad click IDs, referrer and landing page, saved with each lead.
-- Sentry is off by default: server init (`src/instrumentation.ts`) needs `SENTRY_DSN`, browser init (`src/instrumentation-client.ts`) needs `NEXT_PUBLIC_SENTRY_DSN`. Set both together, because the browser SDK reports through the `/monitoring` tunnel that `next.config.ts` adds only when a DSN is set at build.
+- Sentry is off by default: server init (`src/instrumentation.ts`) needs `SENTRY_DSN`, browser init (`src/instrumentation-client.ts`) needs `NEXT_PUBLIC_SENTRY_DSN`. Set both together: the browser SDK reports through the same-origin `/monitoring` tunnel (`src/lib/sentry-tunnel.ts`), which the server SDK serves with `serveTunnelIntegration` and only for its own DSN. `next.config.ts` wraps the build with `withSentryConfig` only when a DSN is set.
 
 ## Environment variables
 
