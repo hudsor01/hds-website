@@ -13,6 +13,14 @@ updates:
       time: "09:00"
     open-pull-requests-limit: 5
     groups:
+      # Every @sentry/* package in one PR, whatever its dependency type, so
+      # they stay on one version. Split across the type groups below, a
+      # week's PRs left @sentry/bun on 11.21.0 and @sentry/nextjs on 11.19.0.
+      # Dependabot puts a package in the first group that matches, so this
+      # group must stay above the others.
+      sentry:
+        patterns:
+          - "@sentry/*"
       # Group all dev dependencies together
       dev-dependencies:
         dependency-type: "development"
