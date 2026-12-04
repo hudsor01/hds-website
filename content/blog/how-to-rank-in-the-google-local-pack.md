@@ -30,7 +30,7 @@ I built a simple attribution model that tracks every phone call from the map pin
 
 ## What actually moves the needle (and what wastes your budget)
 
-You can pour money into ads and still sit in the bottom half of the map results. Paid search and organic local SEO operate on different tracks. The google local pack rewards foundational hygiene before it rewards aggressive tactics. I see too many DFW contractors spending thousands on backlink campaigns while their name, address and phone number still show an old route number or a suite that no longer exists.
+You can pour money into ads and still sit in the bottom half of the map results. Paid search and organic local SEO operate on different tracks. The google local pack rewards foundational hygiene before it rewards aggressive tactics. I see too many DFW contractors spending thousands on backlink campaigns while their name, address and phone number still show an old route number or a suite that no longer exists. I break down when each one earns its budget in [Google Ads vs SEO](/blog/google-ads-vs-seo-for-local-service-businesses).
 
 Citation accuracy is non negotiable. I run a weekly citation audit and cross check it against Apple Maps, Bing Places and the major industry directories. One mismatched phone number is enough to weaken your prominence. Google treats inconsistent data as a trust signal failure. I also strip out any directory that requires you to pay for a listing just to get your NAP listed. Those are vanity links that do nothing for local ranking and waste budget.
 

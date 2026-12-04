@@ -76,7 +76,7 @@ Two caveats. Filters aren't retroactive. And home internet IP addresses can chan
 
 ## Connect Search Console
 
-Google Search Console shows what people typed into Google before they clicked your site. GA4 shows what they did once they arrived. Linking the two puts both halves of the story in one place.
+Google Search Console shows what people typed into Google before they clicked your site. GA4 shows what they did once they arrived. Linking the two puts both halves of the story in one place. New to Search Console itself? My [plain-English Search Console guide](/blog/google-search-console-for-small-business) covers setup and the reports worth reading.
 
 In GA4, go to Admin, then Product links, then **Search Console links**. Follow the prompts. You need to be a verified owner of the Search Console property to finish. Then open the Library at the bottom of the Reports section and publish the Search Console collection, because it doesn't appear in your navigation by default.
 

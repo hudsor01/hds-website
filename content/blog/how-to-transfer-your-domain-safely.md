@@ -35,7 +35,7 @@ UTM parameters compound the problem. Your team probably runs URL tags across par
 
 DNS changes do not flip instantly. Resolvers respect Time To Live values, which dictate how long caching networks hold older records. If you leave TTL at 86400 seconds, a common default, a change takes twenty-four hours to ripple across global resolvers. I lower TTL to 300 seconds at least forty-eight hours before the handoff. That way, when the switch happens during off-peak hours, cached records expire in about five minutes.
 
-Email routing breaks just as easily. MX records point to your inbox provider. If you update nameservers without exporting those entries, outgoing messages queue up and bounce. Say you run an accounting firm in Fort Worth and switch nameservers over a weekend without copying the MX records. Client email bounces and nobody notices until clients ask why they never heard back. I map MX records, SPF identifiers and DKIM signatures before touching the registrar. Email stays live while DNS propagates elsewhere. You keep your calendar bookings, payment confirmations and follow-up sequences running without interruption.
+Email routing breaks just as easily. MX records point to your inbox provider. If you update nameservers without exporting those entries, outgoing messages queue up and bounce. Say you run an accounting firm in Fort Worth and switch nameservers over a weekend without copying the MX records. Client email bounces and nobody notices until clients ask why they never heard back. I map MX records, SPF identifiers and DKIM signatures before touching the registrar. Email stays live while DNS propagates elsewhere. You keep your calendar bookings, payment confirmations and follow-up sequences running without interruption. If you haven't picked that provider yet, compare [Google Workspace and Microsoft 365](/blog/google-workspace-vs-microsoft-365-for-small-business).
 
 ## The Step by Step Protocol I Use for Every Migration
 
@@ -82,7 +82,7 @@ I also benchmark speed with [my performance calculator](/tools/performance-calcu
 
 ## When to Bring in a Specialist vs DIY
 
-You can execute this process yourself if you have sysadmin experience and access to your current registrar credentials. The financial barrier is low. The operational risk remains high. Attempt a transfer during a launch week, misread TTL propagation or miss an MX record update and the downtime can take a real bite out of your projected pipeline. That outcome costs more than hiring a specialist.
+You can execute this process yourself if you have sysadmin experience and access to your current registrar credentials. The financial barrier is low. The operational risk remains high. Attempt a transfer during a launch week, misread TTL propagation or miss an MX record update and the downtime can take a real bite out of your projected pipeline. That outcome costs more than hiring a specialist. Still picking the name itself? Read [how to choose a domain name for a local business](/blog/how-to-choose-a-domain-name-for-a-local-business) first.
 
 I handle domain transfers as part of [my services](/services) when clients need zero friction during website redesigns or platform migrations. I audit your existing setup, map every dependency and execute the handoff during low-traffic windows. Your sales team keeps closing deals while I move the infrastructure in the background. You get predictable outcomes instead of hoping the DNS flip works out. An expert audit can pay for itself in preserved forecast accuracy and avoided ad spend waste.
 
