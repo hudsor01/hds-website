@@ -75,6 +75,6 @@ Another common failure is disconnecting the profile from your core tech stack. C
 
 ## Next Steps
 
-Your local search presence either feeds your revenue system or it leaks pipeline. I prefer the first option. I audit your current profile setup, map your DFW service territories and build an automation layer that routes verified demand straight to your calendar or CRM. The process takes fourteen days from kickoff to full system integration and I track every metric in real time so you see the impact within your first billing cycle. 
+Your local search presence either feeds your revenue system or it leaks pipeline. I prefer the first option. I audit your current profile setup, map your DFW service territories and build an automation layer that routes verified demand straight to your calendar or CRM. The process takes fourteen days from kickoff to full system integration and I track every metric in real time so you see the impact within your first billing cycle. Once Google is right, copy the same data to [Bing Places and Apple Business Connect](/blog/bing-places-and-apple-business-connect).
 
 If you want to stop guessing and start measuring, let me run a full attribution audit on your listing. Book a strategy session through [contact](/contact) and I will map out exactly how to turn your google business profile optimization into a predictable pipeline engine. Your competitors are already tracking these signals. Start winning the math before they catch up.

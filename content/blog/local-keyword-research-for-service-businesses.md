@@ -32,7 +32,7 @@ Here is a concrete scenario from the Metroplex. Say you run a plumbing company i
 
 I do not hand clients a spreadsheet of three thousand terms and wish them luck. I treat keyword research like any other revenue operation. You define the metric, you automate the tracking and you cut what does not move the needle. Here is the exact workflow I run for service businesses across North Texas:
 
-- Audit your current search console data to find queries that already generate impressions but sit on page two or three. You can capture those positions with minor copy adjustments instead of starting from scratch.
+- Audit your current search console data to find queries that already generate impressions but sit on page two or three. You can capture those positions with minor copy adjustments instead of starting from scratch. My [Search Console guide](/blog/google-search-console-for-small-business) shows where to find them.
 - Map every target phrase to a specific funnel stage and tie it to a HubSpot pipeline deal. I track discovery keywords separately from ready to book terms so you know exactly where traffic drops off.
 - Build location specific pages that answer the exact question in the query plus one commercial intent signal. A page for AC repair Frisco TX needs service area boundaries, same day availability and a booking widget above the fold. That answer-first structure is also what [AI search tools look for when they quote a business](/blog/how-to-show-up-in-ai-search).
 - Run automated alerts in Power BI that flag keywords where cost per click exceeds your target customer acquisition cost. I set the threshold well under the profit on a single job and kill or rewrite any term that crosses it.

@@ -147,8 +147,8 @@ Keep the reports running after you hit reject. Every new tool you add later need
 
 ## Where This Fits in Your Stack
 
-Email authentication isn't glamorous. But it sits under every revenue process that touches an inbox: quotes, invoices, booking confirmations, review requests, password resets. A great follow-up sequence is worthless if Gmail hides it. For the website itself, start with [the security basics that stop most small business site hacks](/blog/small-business-website-security-basics).
+Email authentication isn't glamorous. But it sits under every revenue process that touches an inbox: quotes, invoices, booking confirmations, review requests, password resets. A great follow-up sequence is worthless if Gmail hides it. For the website itself, start with [the security basics that stop most small business site hacks](/blog/small-business-website-security-basics). Bots filling your web form is a separate problem with its own fix: [how to stop contact form spam](/blog/how-to-stop-contact-form-spam).
 
-It also matters any time you change providers or move your domain. Records get dropped during migrations all the time, which is why it's on the checklist in [how to transfer your domain safely](/blog/how-to-transfer-your-domain-safely).
+It also matters any time you change providers or move your domain. Records get dropped during migrations all the time, which is why it's on the checklist in [how to transfer your domain safely](/blog/how-to-transfer-your-domain-safely). Still choosing a provider? Start with [Google Workspace vs Microsoft 365](/blog/google-workspace-vs-microsoft-365-for-small-business).
 
 If you're planning a new site or a migration, put email authentication in the scope: the contact form and every connected tool get SPF and DKIM before launch, then DMARC walks up to reject once the reports are clean. If your quotes keep disappearing and you'd rather have someone else sort out the DNS, [get in touch](/contact) and I'll take a look at your records.
