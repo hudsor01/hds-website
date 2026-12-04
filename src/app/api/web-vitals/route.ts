@@ -12,6 +12,7 @@ import {
 	successResponse,
 	validationErrorResponse
 } from '@/lib/api/responses'
+import { isBotUserAgent } from '@/lib/bot-user-agent'
 import { db } from '@/lib/db'
 import { logger } from '@/lib/logger'
 import { webVitals } from '@/lib/schemas/analytics'
@@ -35,9 +36,15 @@ async function handleWebVitals(request: NextRequest) {
 		}
 
 		const validatedData = validation.data
+		const userAgent = request.headers.get('user-agent')
 
-		// Get user agent and URL
-		const userAgent = request.headers.get('user-agent') || 'unknown'
+		// Bot beacons were most of the table (3,457 of 7,076 rows in 28 days
+		// were Meta's crawler alone) and skew the p75 the dashboard reports.
+		// Acknowledge them the same way so a bot sees no difference.
+		if (isBotUserAgent(userAgent)) {
+			return successResponse()
+		}
+
 		const referer = request.headers.get('referer') || request.url
 
 		// Defer the analytics write until after the response is sent — beacons
@@ -51,7 +58,7 @@ async function handleWebVitals(request: NextRequest) {
 					delta: String(validatedData.delta),
 					navigationType: validatedData.navigation_type,
 					url: referer,
-					userAgent: userAgent || null
+					userAgent
 				})
 			} catch (dbError) {
 				logger.error('Failed to store web vital:', dbError)
