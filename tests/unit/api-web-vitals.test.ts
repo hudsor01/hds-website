@@ -9,11 +9,14 @@ import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
 import { NextRequest } from 'next/server'
 import { cleanupMocks, setupApiMocks } from '../test-utils'
 
-function makeRequest(body: unknown): NextRequest {
+function makeRequest(
+	body: unknown,
+	userAgent = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'
+): NextRequest {
 	return new NextRequest('http://localhost/api/web-vitals', {
 		method: 'POST',
 		body: JSON.stringify(body),
-		headers: { 'Content-Type': 'application/json' }
+		headers: { 'Content-Type': 'application/json', 'User-Agent': userAgent }
 	})
 }
 
@@ -37,6 +40,17 @@ describe('POST /api/web-vitals', () => {
 	it('returns 200 for a well-formed metric', async () => {
 		const { POST } = await import('@/app/api/web-vitals/route')
 		const res = await POST(makeRequest(validVital))
+		expect(res.status).toBe(200)
+	})
+
+	it('acknowledges a bot beacon the same way', async () => {
+		const { POST } = await import('@/app/api/web-vitals/route')
+		const res = await POST(
+			makeRequest(
+				validVital,
+				'Mozilla/5.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))'
+			)
+		)
 		expect(res.status).toBe(200)
 	})
 

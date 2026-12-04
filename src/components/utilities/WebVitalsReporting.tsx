@@ -50,8 +50,9 @@ interface WebVitalMetric {
 
 export async function storeWebVital(metric: WebVitalMetric) {
 	try {
-		// Only store in production
-		if (env.NODE_ENV !== 'production') {
+		// Only store in production, and only from people: automated browsers
+		// (headless Chrome, Playwright, Puppeteer) set navigator.webdriver.
+		if (env.NODE_ENV !== 'production' || navigator.webdriver) {
 			return
 		}
 

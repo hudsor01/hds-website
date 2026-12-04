@@ -1,6 +1,7 @@
 /**
  * The client reporter must send with keepalive: LCP, CLS and INP are
  * reported when the page is hidden, and a plain fetch is cancelled then.
+ * Automated browsers report nothing, so bots do not skew the stored p75.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
 import { storeWebVital } from '@/components/utilities/WebVitalsReporting'
@@ -13,8 +14,17 @@ describe('storeWebVital', () => {
 	const originalNodeEnv = testEnv.NODE_ENV
 	let calls: { url: string; init: RequestInit | undefined }[] = []
 
+	// happy-dom reports itself as automated, so each test sets the value.
+	const setWebdriver = (value: boolean) =>
+		Object.defineProperty(navigator, 'webdriver', {
+			value,
+			configurable: true
+		})
+	const originalWebdriver = navigator.webdriver
+
 	beforeEach(() => {
 		calls = []
+		setWebdriver(false)
 		globalThis.fetch = (async (
 			input: string | URL | Request,
 			init?: RequestInit
@@ -27,6 +37,7 @@ describe('storeWebVital', () => {
 	afterEach(() => {
 		globalThis.fetch = originalFetch
 		testEnv.NODE_ENV = originalNodeEnv
+		setWebdriver(originalWebdriver)
 	})
 
 	it('posts with keepalive in production', async () => {
@@ -48,6 +59,19 @@ describe('storeWebVital', () => {
 			value: 1800,
 			navigation_type: 'navigate'
 		})
+	})
+
+	it('sends nothing from an automated browser', async () => {
+		testEnv.NODE_ENV = 'production'
+		setWebdriver(true)
+		await storeWebVital({
+			name: 'LCP',
+			value: 1800,
+			rating: 'good',
+			delta: 1800,
+			id: 'v1-3'
+		})
+		expect(calls).toHaveLength(0)
 	})
 
 	it('sends nothing outside production', async () => {
