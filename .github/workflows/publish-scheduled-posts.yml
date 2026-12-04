@@ -66,13 +66,21 @@ jobs:
 
       # The deploy hook only queues a build. Wait for it and confirm every due
       # post now answers 200, so a post that fails to go live fails this run
-      # (GitHub emails the repo owner) instead of passing silently.
+      # (GitHub emails the repo owner) instead of passing silently. A check that
+      # errors (the site is mid-swap while the new build goes live) counts as
+      # "not confirmed yet" and the loop keeps polling; the bare assignment
+      # under bash -e would otherwise end the run on the first error.
       - name: Confirm due posts are live
         if: steps.pending.outputs.count != '0'
         run: |
+          still="(no successful check)"
           for attempt in $(seq 1 20); do
             sleep 30
-            still=$(bun run scripts/blog/pending.ts https://hudsondigitalsolutions.com)
+            if ! result=$(bun run scripts/blog/pending.ts https://hudsondigitalsolutions.com); then
+              echo "Check $attempt: live-site check errored, will retry"
+              continue
+            fi
+            still=$result
             if [ -z "$still" ]; then
               echo "All due posts are live (check $attempt)"
               exit 0
