@@ -11,6 +11,7 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2026-11-17'
+updatedAt: '2026-11-17'
 published: true
 featured: false
 featureImage: ''

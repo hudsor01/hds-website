@@ -225,7 +225,7 @@ function fixtureSources(overrides: Partial<SitemapSources>): SitemapSources {
 		posts: [
 			{
 				slug: 'p',
-				publishedAt: '2026-01-01T00:00:00.000Z',
+				updatedAt: '2026-01-01T00:00:00.000Z',
 				tagSlugs: [],
 				authorSlug: 'richard-hudson'
 			}
@@ -474,19 +474,19 @@ describe('sitemap lastmod', () => {
 				posts: [
 					{
 						slug: 'a',
-						publishedAt: '2026-03-05T00:00:00.000Z',
+						updatedAt: '2026-03-05T00:00:00.000Z',
 						tagSlugs: ['seo'],
 						authorSlug: 'richard-hudson'
 					},
 					{
 						slug: 'b',
-						publishedAt: '2026-05-10T00:00:00.000Z',
+						updatedAt: '2026-05-10T00:00:00.000Z',
 						tagSlugs: ['seo', 'web-design'],
 						authorSlug: 'guest'
 					},
 					{
 						slug: 'c',
-						publishedAt: '2026-04-01T00:00:00.000Z',
+						updatedAt: '2026-04-01T00:00:00.000Z',
 						tagSlugs: ['web-design'],
 						authorSlug: 'richard-hudson'
 					}
@@ -527,7 +527,7 @@ describe('sitemap lastmod', () => {
 				posts: [
 					{
 						slug: 'fresh',
-						publishedAt: '2026-11-20T00:00:00.000Z',
+						updatedAt: '2026-11-20T00:00:00.000Z',
 						tagSlugs: ['web-design'],
 						authorSlug: 'richard-hudson'
 					}
@@ -548,7 +548,7 @@ describe('sitemap lastmod', () => {
 				posts: [
 					{
 						slug: 'old',
-						publishedAt: '2025-01-01T00:00:00.000Z',
+						updatedAt: '2025-01-01T00:00:00.000Z',
 						tagSlugs: ['web-design'],
 						authorSlug: 'richard-hudson'
 					}

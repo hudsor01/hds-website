@@ -131,6 +131,7 @@ async function main(): Promise<void> {
 		tags,
 		author: 'richard-hudson',
 		publishedAt: new Date().toISOString().slice(0, 10),
+		updatedAt: new Date().toISOString().slice(0, 10),
 		published: false,
 		featured: false,
 		featureImage: '',

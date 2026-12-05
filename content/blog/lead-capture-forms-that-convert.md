@@ -10,7 +10,8 @@ pillar: 4
 tags:
   - conversion-optimization
 author: richard-hudson
-publishedAt: '2025-08-10'
+publishedAt: '2026-06-19'
+updatedAt: '2026-12-04'
 published: true
 featured: false
 featureImage: ''

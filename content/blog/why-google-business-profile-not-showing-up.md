@@ -10,7 +10,8 @@ tags:
   - seo
   - local-marketing
 author: richard-hudson
-publishedAt: '2026-05-13'
+publishedAt: '2026-06-19'
+updatedAt: '2026-11-27'
 published: true
 featured: false
 featureImage: ''

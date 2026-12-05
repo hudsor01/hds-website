@@ -12,6 +12,7 @@ tags:
   - local-marketing
 author: richard-hudson
 publishedAt: '2027-01-19'
+updatedAt: '2027-01-19'
 published: true
 featured: false
 featureImage: ''

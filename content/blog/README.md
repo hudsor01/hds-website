@@ -26,6 +26,9 @@ pillar: 3                      # 1-10, the content pillar (tracking/distribution
 tags: ["seo", "local-marketing"] # R4: tags[0] = primary pillar tag (taxonomy slug)
 author: "richard-hudson"       # author slug (src/lib/constants/blog.ts)
 publishedAt: "2026-06-17"      # date; a future date schedules the post
+updatedAt: "2026-06-17"        # day of the last real content change; never before publishedAt.
+                               # Feeds the sitemap lastmod and dateModified, so bump it on a
+                               # real edit (text, title, excerpt, links), never for a date-only change
 published: true                # R14
 featured: false                # optional
 featureImage: ""               # optional in-article hero; OG image is always the dynamic card

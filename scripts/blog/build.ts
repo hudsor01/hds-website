@@ -67,6 +67,7 @@ function compilePost(
 		content: bodyToHtml(body, data.bodyFormat ?? 'markdown', linkable, slug),
 		featureImage: data.featureImage || null,
 		publishedAt: new Date(data.publishedAt).toISOString(),
+		updatedAt: new Date(data.updatedAt).toISOString(),
 		readingTime:
 			data.readingTime && data.readingTime > 0
 				? data.readingTime

@@ -24,6 +24,8 @@ export interface BlogFrontmatter {
 	tags: string[]
 	author: string
 	publishedAt: string
+	/** Day of the last real content change; never before publishedAt. */
+	updatedAt: string
 	published: boolean
 	featured?: boolean
 	featureImage?: string
@@ -211,7 +213,8 @@ export function validatePost(p: ParsedPost): Violation[] {
 		'slug',
 		'excerpt',
 		'author',
-		'publishedAt'
+		'publishedAt',
+		'updatedAt'
 	] as const) {
 		if (typeof d?.[k] !== 'string' || !d[k]) {
 			err('R0', `missing/!string frontmatter: ${k}`)
@@ -237,6 +240,24 @@ export function validatePost(p: ParsedPost): Violation[] {
 			'R0',
 			`publishedAt must be a YYYY-MM-DD date (UTC day), got "${d.publishedAt}"`
 		)
+	}
+	// updatedAt feeds the sitemap lastmod and dateModified. Google ignores a
+	// site's lastmod once it proves wrong, so it must be a real day and can
+	// never precede publishedAt (a post cannot change before it exists).
+	if (typeof d?.updatedAt === 'string') {
+		const updated = publishedDay(d.updatedAt)
+		const published = publishedDay(d.publishedAt)
+		if (updated === null) {
+			err(
+				'R0',
+				`updatedAt must be a YYYY-MM-DD date (UTC day), got "${d.updatedAt}"`
+			)
+		} else if (published !== null && updated < published) {
+			err(
+				'R0',
+				`updatedAt ${updated} is before publishedAt ${published}; set it to the day of the last real content change`
+			)
+		}
 	}
 	if (typeof d?.published !== 'boolean') {
 		err('R0', 'published must be a boolean')

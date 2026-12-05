@@ -44,6 +44,8 @@ function post(
 			tags: ['seo'],
 			author: 'richard-hudson',
 			publishedAt: '2026-01-01',
+			// Follows publishedAt so date tests do not trip the updatedAt rule.
+			updatedAt: publishedDay(data.publishedAt) ?? '2026-01-01',
 			published: true,
 			...data
 		}
@@ -501,6 +503,41 @@ describe('publishedAt dates (UTC calendar days)', () => {
 		expect(
 			errors.filter(v => v.rule === 'R0' && v.severity === 'error')
 		).toEqual([])
+	})
+
+	test('validation requires updatedAt', () => {
+		const { updatedAt: _omit, ...data } = post('p').data
+		const errors = validatePost({ ...post('p'), data: data as BlogFrontmatter })
+		expect(errors.map(v => v.message)).toContain(
+			'missing/!string frontmatter: updatedAt'
+		)
+	})
+
+	test('validation rejects an updatedAt that is not YYYY-MM-DD', () => {
+		const errors = validatePost(
+			post('p', '', { updatedAt: '2026-12-03T00:00:00Z' })
+		).filter(v => v.severity === 'error')
+		expect(errors).toHaveLength(1)
+		expect(errors[0]?.message).toContain('updatedAt must be a YYYY-MM-DD')
+	})
+
+	test('validation rejects an updatedAt before publishedAt', () => {
+		const errors = validatePost(
+			post('p', '', { publishedAt: '2026-06-19', updatedAt: '2025-09-15' })
+		).filter(v => v.severity === 'error')
+		expect(errors).toHaveLength(1)
+		expect(errors[0]?.message).toContain(
+			'updatedAt 2025-09-15 is before publishedAt 2026-06-19'
+		)
+	})
+
+	test('validation accepts an updatedAt on or after publishedAt', () => {
+		for (const updatedAt of ['2026-06-19', '2026-12-04']) {
+			const errors = validatePost(
+				post('p', '', { publishedAt: '2026-06-19', updatedAt })
+			).filter(v => v.rule === 'R0' && v.severity === 'error')
+			expect(errors).toEqual([])
+		}
 	})
 
 	test('a post goes live at UTC midnight of its day', () => {

@@ -9,7 +9,8 @@ pillar: 10
 tags:
   - web-development
 author: richard-hudson
-publishedAt: '2026-05-22'
+publishedAt: '2026-06-19'
+updatedAt: '2026-11-27'
 published: true
 featured: false
 featureImage: ''
