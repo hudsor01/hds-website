@@ -5,6 +5,7 @@ excerpt: "Fixture post 3 for the visual regression baselines. Fixed text so the 
 tags: [business-automation]
 author: richard-hudson
 publishedAt: '2026-01-05'
+updatedAt: '2026-01-05'
 published: true
 featured: true
 featureImage: ''

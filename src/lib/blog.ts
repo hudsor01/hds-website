@@ -59,7 +59,7 @@ function resolvePost(post: CompiledBlogPost): BlogPost {
 		content: post.content,
 		feature_image: post.featureImage,
 		published_at: post.publishedAt,
-		updated_at: null,
+		updated_at: post.updatedAt,
 		reading_time: post.readingTime,
 		featured: post.featured,
 		tags,

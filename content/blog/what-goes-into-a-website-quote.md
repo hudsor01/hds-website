@@ -10,7 +10,8 @@ tags:
   - business
   - small-business
 author: richard-hudson
-publishedAt: '2026-04-16'
+publishedAt: '2026-06-19'
+updatedAt: '2026-11-23'
 published: true
 featured: false
 featureImage: ''

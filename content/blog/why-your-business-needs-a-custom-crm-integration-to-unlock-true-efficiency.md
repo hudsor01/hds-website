@@ -11,6 +11,7 @@ tags:
   - web-development
 author: richard-hudson
 publishedAt: '2026-03-28'
+updatedAt: '2026-11-15'
 published: false
 featured: false
 featureImage: ''

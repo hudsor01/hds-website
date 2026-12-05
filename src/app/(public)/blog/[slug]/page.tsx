@@ -89,7 +89,7 @@ export async function generateMetadata({
 		segmentImage: true,
 		article: {
 			publishedTime: post.published_at,
-			modifiedTime: post.updated_at ?? post.published_at,
+			modifiedTime: post.updated_at,
 			authors: [post.author?.name ?? 'Unknown'],
 			tags: post.tags?.map(tag => tag.name)
 		}
@@ -140,7 +140,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 		headline: post.title,
 		description: post.excerpt,
 		datePublished: post.published_at,
-		dateModified: post.updated_at ?? post.published_at,
+		dateModified: post.updated_at,
 		image: {
 			'@type': 'ImageObject',
 			url: absoluteImage

@@ -5,6 +5,7 @@ excerpt: "Fixture post 1 for the visual regression baselines. Fixed text so the 
 tags: [web-design, small-business]
 author: richard-hudson
 publishedAt: '2026-01-15'
+updatedAt: '2026-01-15'
 published: true
 featured: true
 featureImage: ''

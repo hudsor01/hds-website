@@ -11,6 +11,7 @@ tags:
   - business-automation
 author: richard-hudson
 publishedAt: '2027-02-02'
+updatedAt: '2027-02-02'
 published: true
 featured: false
 featureImage: ''

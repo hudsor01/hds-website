@@ -5,6 +5,7 @@ excerpt: "Fixture post 2 for the visual regression baselines. Fixed text so the 
 tags: [seo, local-marketing]
 author: richard-hudson
 publishedAt: '2026-01-10'
+updatedAt: '2026-01-10'
 published: true
 featured: true
 featureImage: ''

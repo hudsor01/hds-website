@@ -5,6 +5,7 @@ excerpt: "Fixture post 4 for the visual regression baselines. Fixed text so the 
 tags: [website-performance]
 author: richard-hudson
 publishedAt: '2025-12-20'
+updatedAt: '2025-12-20'
 published: true
 featured: false
 featureImage: ''

@@ -14,7 +14,7 @@
  *   tools, help hub/categories/articles, testimonials, legal pages)
  *
  * Every lastmod is a real content date, never the build or request time:
- * - post: its publishedAt (there is no updated date in the frontmatter)
+ * - post: its frontmatter updatedAt, the day of its last real content change
  * - /blog, tag and author pages: the newest post the listing shows. A tag
  *   or author with no live post is left out (its page is noindexed); /blog
  *   with no post at all throws, since that is a content build bug
@@ -75,7 +75,7 @@ export interface SitemapEntry {
 export interface SitemapSources {
 	posts: readonly {
 		slug: string
-		publishedAt: string
+		updatedAt: string
 		tagSlugs: readonly string[]
 		authorSlug: string
 	}[]
@@ -122,7 +122,7 @@ export async function loadSitemapSources(): Promise<SitemapSources> {
 	return {
 		posts: posts.map(post => ({
 			slug: post.slug,
-			publishedAt: post.published_at,
+			updatedAt: post.updated_at,
 			tagSlugs: post.tags.map(tag => tag.slug),
 			authorSlug: post.author.slug
 		})),
@@ -185,7 +185,7 @@ async function loadTestimonials(): Promise<SitemapSources['testimonials']> {
 export function buildSitemapEntries(sources: SitemapSources): SitemapEntry[] {
 	const posts = sources.posts.map(post => ({
 		...post,
-		date: new Date(post.publishedAt)
+		date: new Date(post.updatedAt)
 	}))
 	const newestPost = (include: (post: (typeof posts)[number]) => boolean) =>
 		newest(posts.filter(include).map(post => post.date))

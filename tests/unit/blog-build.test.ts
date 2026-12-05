@@ -35,6 +35,7 @@ interface FixtureOptions {
 	title?: string
 	excerpt?: string
 	publishedAt?: string
+	updatedAt?: string
 	published?: boolean
 	featured?: boolean
 	tags?: string[]
@@ -52,6 +53,7 @@ function writePost(options: FixtureOptions): void {
 		title = `Title for ${slug}`,
 		excerpt = `Excerpt for ${slug}`,
 		publishedAt = '2026-01-01',
+		updatedAt = publishedAt,
 		published = true,
 		featured = false,
 		tags = ['seo'],
@@ -70,6 +72,7 @@ function writePost(options: FixtureOptions): void {
 		`tags: [${tags.join(', ')}]`,
 		`author: ${author}`,
 		`publishedAt: '${publishedAt}'`,
+		`updatedAt: '${updatedAt}'`,
 		`published: ${published}`,
 		`featured: ${featured}`,
 		"featureImage: ''",
@@ -102,6 +105,7 @@ describe('compilePosts', () => {
 				'<h2>Heading</h2>\n<p>Some <strong>bold</strong> body text.</p>\n',
 			featureImage: null,
 			publishedAt: '2026-01-01T00:00:00.000Z',
+			updatedAt: '2026-01-01T00:00:00.000Z',
 			readingTime: 1,
 			featured: false,
 			tagSlugs: ['seo', 'local-marketing'],

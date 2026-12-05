@@ -9,7 +9,8 @@ pillar: 2
 tags:
   - website-performance
 author: richard-hudson
-publishedAt: '2025-11-22'
+publishedAt: '2026-06-19'
+updatedAt: '2026-11-27'
 published: true
 featured: false
 featureImage: ''

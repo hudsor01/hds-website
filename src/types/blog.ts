@@ -35,7 +35,7 @@ export interface BlogPostSummary {
 	excerpt: string
 	feature_image: string | null
 	published_at: string
-	updated_at: string | null
+	updated_at: string
 	reading_time: number
 	featured: boolean
 	tags: BlogTag[]
@@ -72,6 +72,8 @@ export interface CompiledBlogPost {
 	featureImage: string | null
 	/** ISO 8601 timestamp */
 	publishedAt: string
+	/** ISO 8601 timestamp of the last real content change */
+	updatedAt: string
 	readingTime: number
 	featured: boolean
 	tagSlugs: string[]
