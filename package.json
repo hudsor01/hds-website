@@ -116,7 +116,7 @@
 		"undici": "6.29.1",
 		"js-yaml": "3.15.2",
 		"socket.io-parser": "4.2.7",
-		"engine.io": "6.6.12",
+		"engine.io": "6.6.13",
 		"source-map-js": "1.2.4",
 		"fflate": "0.8.3",
 		"baseline-browser-mapping": "2.11.39",
