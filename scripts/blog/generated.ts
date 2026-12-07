@@ -115,6 +115,9 @@ const ANECDOTE_RES: readonly RegExp[] = [
 	/\bI\s+(?:watched|helped|saw\s+a|worked\s+with\s+a)\b/i,
 	/\bwe\s+(?:helped|built\s+for|worked\s+with\s+a)\b/i,
 	/\b(?:last|this)\s+(?:year|month|week|spring|summer|fall|winter),?\s+(?:a|one|my)\b/i,
+	/\bI\s+(?:see|hear|get)\s+(?:this|it|that)\b[^.!?]{0,60}\bevery\s+(?:day|week|month)\b/i,
+	/\b(?:the|an?|every)\s+owners?\s+(?:tells?|told|says?|said)\s+me\b/i,
+	/\b(?:clients?|customers?|owners?)\s+(?:always\s+)?(?:tell|ask)\s+me\b/i,
 	/\b(?:a|one)\s+(?:Dallas|Fort Worth|Arlington|Lewisville|Plano|Frisco|Irving|Denton)[\w\s-]{0,40}?\s(?:owner|company|business|shop|practice|firm)\s+(?:I|we)\b/i
 ]
 
@@ -170,6 +173,12 @@ function overlap(a: Set<string>, b: Set<string>): number {
 	}
 	const union = a.size + b.size - shared
 	return union === 0 ? 0 : shared / union
+}
+
+/** True when `phrase` appears in `text` as whole words. */
+function containsPhrase(text: string, phrase: string): boolean {
+	const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+	return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`).test(text)
 }
 
 /** Titles this close are the same topic for a reader and for Google. */
@@ -331,8 +340,18 @@ export function validateGenerated(
 		if (other.slug === post.slug) {
 			err('GEN-duplicate', `slug ${post.slug} is already taken`)
 		}
-		if (keyword && other.targetKeyword?.trim().toLowerCase() === keyword) {
-			err('GEN-duplicate', `/blog/${other.slug} already targets "${keyword}"`)
+		const otherKeyword = other.targetKeyword?.trim().toLowerCase()
+		if (
+			keyword &&
+			otherKeyword &&
+			(otherKeyword === keyword ||
+				containsPhrase(otherKeyword, keyword) ||
+				containsPhrase(keyword, otherKeyword))
+		) {
+			err(
+				'GEN-duplicate',
+				`/blog/${other.slug} already targets "${otherKeyword}", which overlaps "${keyword}"`
+			)
 		}
 		const score = overlap(titleWords, words(other.title))
 		if (score >= TITLE_OVERLAP_LIMIT) {
