@@ -1,6 +1,7 @@
 /**
- * Shared helpers for the content/blog pipeline (build, validate, generate).
- * No DB or network access: content/blog is the only source of truth.
+ * Shared helpers for the blog pipeline (build, validate, generate). No DB or
+ * network access here: content/blog files and, on Vercel builds, rows that
+ * db-posts.ts reads from generated_blog_posts both arrive as ParsedPost.
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -40,6 +41,12 @@ export interface ParsedPost {
 	slug: string
 	data: BlogFrontmatter
 	body: string
+	/**
+	 * 'database' for a post the homelab model wrote (generated_blog_posts).
+	 * Nothing links to it when it goes live, so its orphan check only warns;
+	 * its tag pages and the related-posts list link it instead.
+	 */
+	source?: 'file' | 'database'
 }
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -657,13 +664,14 @@ export function linkViolations(
 	}
 
 	for (const [slug, sources] of inboundFrom(posts, links, now)) {
-		const file = bySlug.get(slug)?.file ?? `${slug}.md`
+		const target = bySlug.get(slug)
+		const file = target?.file ?? `${slug}.md`
 		if (sources.length === 0) {
 			v.push({
 				file,
 				rule: 'LINK-orphan',
 				message: `${slug} has no qualifying inbound links from other posts (needs at least 2)`,
-				severity: ORPHAN_SEVERITY
+				severity: target?.source === 'database' ? 'warn' : ORPHAN_SEVERITY
 			})
 		} else if (sources.length === 1) {
 			warn(

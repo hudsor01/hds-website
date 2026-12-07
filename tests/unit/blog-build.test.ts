@@ -516,7 +516,9 @@ describe('runBuild (the blog:build link gate)', () => {
 			'ring-b',
 			'ring-c'
 		])
-		expect(readFileSync(out, 'utf8')).toBe(renderModule(result.posts))
+		expect(readFileSync(out, 'utf8')).toBe(
+			renderModule(result.posts, result.index)
+		)
 		expect(runBuild(dir, NOW, out).changed).toBe(false)
 	})
 
@@ -598,20 +600,37 @@ describe('runBuild (the blog:build link gate)', () => {
 		const result = runBuild(fixtures, new Date('2026-02-01T00:00:00.000Z'), out)
 		expect(result.posts).toHaveLength(5)
 		expect(result.warnings).toEqual([])
-		expect(readFileSync(out, 'utf8')).toBe(renderModule(result.posts))
+		expect(readFileSync(out, 'utf8')).toBe(
+			renderModule(result.posts, result.index)
+		)
 	})
 })
 
 describe('renderModule', () => {
-	test('emits a typed BLOG_POSTS module that round-trips the data', () => {
+	test('emits typed BLOG_POSTS and BLOG_INDEX that round-trip the data', () => {
 		writePost({ slug: 'first-post' })
 		const posts = compilePosts(dir)
-		const source = renderModule(posts)
+		const index = [
+			{
+				slug: 'first-post',
+				title: 'Title for first-post',
+				targetKeyword: null,
+				publishedAt: '2026-01-01'
+			}
+		]
+		const source = renderModule(posts, index)
 		expect(source).toContain(
-			"import type { CompiledBlogPost } from '@/types/blog'"
+			"import type { BlogIndexEntry, CompiledBlogPost } from '@/types/blog'"
 		)
-		const json = source.slice(source.indexOf('= ') + 2)
-		expect(JSON.parse(json)).toEqual(posts)
+		const [postsPart, indexPart] = source.split('export const BLOG_INDEX')
+		const postsJson = (postsPart ?? '').slice(
+			(postsPart ?? '').indexOf('= ') + 2
+		)
+		expect(JSON.parse(postsJson)).toEqual(posts)
+		const indexJson = (indexPart ?? '').slice(
+			(indexPart ?? '').indexOf('= ') + 2
+		)
+		expect(JSON.parse(indexJson)).toEqual(index)
 	})
 })
 
