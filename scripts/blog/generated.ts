@@ -88,7 +88,7 @@ const H2_RE = /(^|\n)##\s/
 
 /** Our own published figures, the only numbers a post may claim. */
 const ALLOWED_FIGURES =
-	/\$3\.7\s?M\b|(?<![\d.,])2,200\s?%|(?<![\d.,])95\s?%|\bninety-five percent\b/gi
+	/\$3\.7\s?M\b|(?<![\d.,])2,200\s?(?:%|percent\b)|(?<![\d.,])95\s?(?:%|percent\b)|\bninety-five percent\b/gi
 const DOLLAR_RE = /\$\s?\d/
 const PERCENT_RE = /\d\s?%|\d\s?percent\b/i
 /**
