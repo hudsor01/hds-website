@@ -1,6 +1,7 @@
 # Blog content (`content/blog/`)
 
-The only source of truth for blog posts. Each `*.md` file is one post. At build
+One of two sources of blog posts; the other is the homelab model (see
+"Generated posts" below). Each `*.md` file is one post. At build
 time `scripts/blog/build.ts` validates every file and compiles the published ones
 into `src/lib/_generated/blog-posts.ts`, which the site serves directly (no
 database). Merging a file is publishing it, unless its `publishedAt` is in the
@@ -88,3 +89,26 @@ bun run blog:generate -- --pillar 3 --topic "..."  # LM Studio draft -> new .md
 
 Generation uses the local LM Studio model `qwen3.6-35b-a3b-mlx` (override with `LM_STUDIO_MODEL`)
 at `http://localhost:1234/v1`; Claude reviews every draft before commit.
+
+## Generated posts (homelab model, once a week)
+
+The n8n workflow on the homelab writes one post a week with the local GPU model
+and POSTs it to `/api/blog/submit` (Bearer `ADMIN_SECRET`). Nobody reviews these
+posts, so the route runs a stricter gate (`scripts/blog/generated.ts`) on top of
+the file rules: no AI-tell phrases, no comma before "and", no dollar amounts or
+percentages other than Richard's published figures, no client stories, internal
+links only and only to pages that exist (at least 2, one to `/contact` or a
+tool), a 60-char title, a 120-160 char excerpt and no repeat of a slug, keyword
+or title already on the blog or scheduled. A second post inside 7 days gets a
+409.
+
+- 422: the response lists every violation so n8n can regenerate.
+- 201: the post is stored in Neon `generated_blog_posts` dated today and the
+  route calls `VERCEL_DEPLOY_HOOK_URL` to rebuild production.
+
+Vercel builds read that table once (`scripts/blog/db-posts.ts`) and compile
+the rows with these files into the same module, so a page never queries the
+database. A build that cannot reach the table fails and the current
+deployment keeps serving. CI, tests and local builds skip the table unless
+`BLOG_DATABASE=1`. To fix or remove a generated post, update or delete its row,
+then redeploy.

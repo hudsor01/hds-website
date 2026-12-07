@@ -45,6 +45,10 @@ export const env = createEnv({
 		// Webhooks - Optional
 		DISCORD_WEBHOOK_URL: z.string().url().optional(),
 		SLACK_WEBHOOK_URL: z.string().url().optional(),
+		// Vercel deploy hook. /api/blog/submit calls it after storing a
+		// generated post so the next build compiles it; unset, the post goes
+		// live with the next deploy instead.
+		VERCEL_DEPLOY_HOOK_URL: z.string().url().optional(),
 
 		// Security - CSRF_SECRET is required in Vercel production
 		CSRF_SECRET: z
@@ -173,6 +177,7 @@ export const env = createEnv({
 		POSTGRES_URL: process.env.POSTGRES_URL,
 		RESEND_API_KEY: process.env.RESEND_API_KEY,
 		DISCORD_WEBHOOK_URL: process.env.DISCORD_WEBHOOK_URL,
+		VERCEL_DEPLOY_HOOK_URL: process.env.VERCEL_DEPLOY_HOOK_URL,
 		SLACK_WEBHOOK_URL: process.env.SLACK_WEBHOOK_URL,
 		CSRF_SECRET: process.env.CSRF_SECRET,
 		GOOGLE_SITE_VERIFICATION: process.env.GOOGLE_SITE_VERIFICATION,

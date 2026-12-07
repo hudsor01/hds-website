@@ -1,0 +1,242 @@
+/**
+ * Posts written by the homelab model: the strict gate they pass before they
+ * are stored (/api/blog/submit) and the mapping from a stored row to the
+ * ParsedPost shape the build compiles (scripts/blog/build.ts).
+ *
+ * A file post is reviewed by a person before it merges, so most quality rules
+ * in validatePost only warn. Nobody reviews a generated post, so this gate
+ * turns those nudges into errors and adds the rules a local model breaks:
+ * invented clients and numbers, prices, links to pages that do not exist and
+ * topics the blog already covers.
+ */
+import { BLOG_TAGS } from '@/lib/constants/blog'
+import { ROUTES, TOOL_ROUTES } from '@/lib/constants/routes'
+import { SERVICES } from '@/lib/constants/services'
+import { LOCATIONS } from '@/lib/locations'
+import { type ParsedPost, type Violation, validatePost } from './lib'
+import { countCommaBeforeAnd, findAiTells } from './voice'
+
+/** Every generated post is published under the site's one author. */
+export const GENERATED_AUTHOR = 'richard-hudson'
+
+/** Minimum days between two generated posts (one a week). */
+export const GENERATED_CADENCE_DAYS = 7
+
+export interface GeneratedPost {
+	slug: string
+	title: string
+	excerpt: string
+	body: string
+	tags: string[]
+	targetKeyword: string
+	/** YYYY-MM-DD */
+	publishedAt: string
+	/** YYYY-MM-DD */
+	updatedAt: string
+}
+
+/** A post the new one must not duplicate. */
+export interface ExistingPost {
+	slug: string
+	title: string
+	targetKeyword?: string
+}
+
+/** A stored generated post in the shape the build and validator take. */
+export function generatedToParsed(post: GeneratedPost): ParsedPost {
+	return {
+		file: `${post.slug}.md`,
+		slug: post.slug,
+		source: 'database',
+		body: post.body.trim(),
+		data: {
+			title: post.title,
+			slug: post.slug,
+			excerpt: post.excerpt,
+			targetKeyword: post.targetKeyword,
+			tags: post.tags,
+			author: GENERATED_AUTHOR,
+			publishedAt: post.publishedAt,
+			updatedAt: post.updatedAt,
+			published: true
+		}
+	}
+}
+
+/**
+ * Every internal path a generated post may link to: the fixed pages, each
+ * tool, service and location page, every tag page and the given live posts.
+ */
+export function siteLinkTargets(postSlugs: Iterable<string>): Set<string> {
+	const paths = new Set<string>([
+		...Object.values(ROUTES),
+		...Object.values(TOOL_ROUTES),
+		...SERVICES.map(s => `/services/${s.slug}`),
+		...LOCATIONS.map(l => `/locations/${l.slug}`),
+		...BLOG_TAGS.map(t => `/blog/tag/${t.slug}`)
+	])
+	for (const slug of postSlugs) {
+		paths.add(`/blog/${slug}`)
+	}
+	return paths
+}
+
+const MARKDOWN_LINK_RE = /\]\(([^)\s]+)/g
+const HREF_RE = /href=["']([^"']+)["']/gi
+const CTA_PATH_RE = /^\/(?:contact|tools)(?:\/|$)/
+const H2_RE = /(^|\n)##\s|<h2/i
+
+/** Our own published figures, the only numbers a post may claim. */
+const ALLOWED_FIGURES = /\$3\.7\s?M\b|(?<![\d.,])2,200\s?%|(?<![\d.,])95\s?%/gi
+const DOLLAR_RE = /\$\s?\d/
+const PERCENT_RE = /\d\s?%|\d\s?percent\b/i
+/** Phrasings of a client story or first-hand result the model invents. */
+const ANECDOTE_RES: readonly RegExp[] = [
+	/\b(?:one|a|my|our)\s+(?:of\s+(?:my|our)\s+)?clients?\b/i,
+	/\bI\s+(?:watched|helped|saw\s+a|worked\s+with\s+a)\b/i,
+	/\bwe\s+(?:helped|built\s+for|worked\s+with\s+a)\b/i,
+	/\b(?:last|this)\s+(?:year|month|week|spring|summer|fall|winter),?\s+(?:a|one|my)\b/i,
+	/\b(?:a|one)\s+(?:Dallas|Fort Worth|Arlington|Lewisville|Plano|Frisco|Irving|Denton)[\w\s-]{0,40}?\s(?:owner|company|business|shop|practice|firm)\s+(?:I|we)\b/i
+]
+
+/** Lowercase words of 3+ letters, for a rough topic overlap score. */
+function words(text: string): Set<string> {
+	return new Set(text.toLowerCase().match(/[a-z]{3,}/g) ?? [])
+}
+
+function overlap(a: Set<string>, b: Set<string>): number {
+	let shared = 0
+	for (const w of a) {
+		if (b.has(w)) {
+			shared++
+		}
+	}
+	const union = a.size + b.size - shared
+	return union === 0 ? 0 : shared / union
+}
+
+/** Titles this close are the same topic for a reader and for Google. */
+const TITLE_OVERLAP_LIMIT = 0.6
+
+function internalLinks(body: string): {
+	internal: string[]
+	external: string[]
+} {
+	const internal: string[] = []
+	const external: string[] = []
+	const hrefs = [
+		...[...body.matchAll(MARKDOWN_LINK_RE)].map(m => m[1] ?? ''),
+		...[...body.matchAll(HREF_RE)].map(m => m[1] ?? '')
+	]
+	for (const href of hrefs) {
+		if (href.startsWith('/') && !href.startsWith('//')) {
+			const path = href.split(/[?#]/)[0] ?? href
+			internal.push(path.length > 1 ? path.replace(/\/$/, '') : path)
+		} else if (/^(?:https?:)?\/\//i.test(href)) {
+			external.push(href)
+		}
+	}
+	return { internal, external }
+}
+
+/**
+ * Every rule a generated post breaks, all errors. `existing` is every post
+ * already on the blog or scheduled; `linkTargets` comes from siteLinkTargets.
+ */
+export function validateGenerated(
+	post: GeneratedPost,
+	existing: readonly ExistingPost[],
+	linkTargets: ReadonlySet<string>
+): Violation[] {
+	const v: Violation[] = []
+	const err = (rule: string, message: string): void => {
+		v.push({ rule, message, severity: 'error' })
+	}
+
+	const parsed = generatedToParsed(post)
+	for (const x of validatePost(parsed)) {
+		if (x.severity === 'error') {
+			v.push(x)
+		}
+	}
+
+	const text = `${post.title}\n${post.excerpt}\n${post.body}`
+	if (post.title.length > 60) {
+		err('GEN-title', `title is ${post.title.length} chars (max 60)`)
+	}
+	if (post.excerpt.length < 120 || post.excerpt.length > 160) {
+		err('GEN-excerpt', `excerpt is ${post.excerpt.length} chars (120 to 160)`)
+	}
+	if (!post.targetKeyword.trim()) {
+		err('GEN-keyword', 'targetKeyword is empty')
+	}
+	if (!H2_RE.test(post.body)) {
+		err('GEN-structure', 'no H2 section')
+	}
+
+	const tells = findAiTells(text)
+	if (tells.length > 0) {
+		err('GEN-voice', `AI tell-tale phrases: ${tells.join(', ')}`)
+	}
+	const commaAnd = countCommaBeforeAnd(`${post.excerpt} ${post.body}`)
+	if (commaAnd > 0) {
+		err('GEN-voice', `${commaAnd}x comma before "and"`)
+	}
+
+	const claims = text.replace(ALLOWED_FIGURES, '')
+	if (DOLLAR_RE.test(claims)) {
+		err(
+			'GEN-fabrication',
+			'states a dollar amount (no prices or invented costs)'
+		)
+	}
+	if (PERCENT_RE.test(claims)) {
+		err('GEN-fabrication', 'states a percentage (no invented statistics)')
+	}
+	for (const re of ANECDOTE_RES) {
+		const hit = text.match(re)
+		if (hit) {
+			err(
+				'GEN-fabrication',
+				`reads as a client story or first-hand result: "${hit[0]}"`
+			)
+		}
+	}
+
+	const { internal, external } = internalLinks(post.body)
+	if (external.length > 0) {
+		err('GEN-links', `external links are not allowed: ${external.join(', ')}`)
+	}
+	const unknown = internal.filter(path => !linkTargets.has(path))
+	if (unknown.length > 0) {
+		err('GEN-links', `links to pages that do not exist: ${unknown.join(', ')}`)
+	}
+	if (new Set(internal).size < 2) {
+		err(
+			'GEN-links',
+			`${new Set(internal).size} distinct internal links (min 2)`
+		)
+	}
+	if (!internal.some(path => CTA_PATH_RE.test(path))) {
+		err('GEN-links', 'no link to /contact or a /tools page')
+	}
+
+	const keyword = post.targetKeyword.trim().toLowerCase()
+	const titleWords = words(post.title)
+	for (const other of existing) {
+		if (other.slug === post.slug) {
+			err('GEN-duplicate', `slug ${post.slug} is already taken`)
+		}
+		if (keyword && other.targetKeyword?.trim().toLowerCase() === keyword) {
+			err('GEN-duplicate', `/blog/${other.slug} already targets "${keyword}"`)
+		}
+		const score = overlap(titleWords, words(other.title))
+		if (score >= TITLE_OVERLAP_LIMIT) {
+			err(
+				'GEN-duplicate',
+				`title overlaps /blog/${other.slug} ("${other.title}") at ${score.toFixed(2)}`
+			)
+		}
+	}
+	return v
+}

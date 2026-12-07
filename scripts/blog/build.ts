@@ -1,8 +1,10 @@
 /**
- * Compile content/blog/*.md into src/lib/_generated/blog-posts.ts, a typed,
- * gitignored module holding every published post. It is imported by the
- * public blog data layer (src/lib/blog.ts) and bundled into the server build,
- * so serving the blog needs no database and no runtime filesystem access.
+ * Compile content/blog/*.md, plus the homelab model's accepted posts in
+ * generated_blog_posts on Vercel builds (see db-posts.ts), into
+ * src/lib/_generated/blog-posts.ts, a typed, gitignored module holding every
+ * published post. It is imported by the public blog data layer
+ * (src/lib/blog.ts) and bundled into the server build, so serving the blog
+ * needs no database and no runtime filesystem access.
  *
  *   bun run blog:build
  *
@@ -22,7 +24,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { stripMarkdown } from '@/lib/strip-markdown'
-import type { CompiledBlogPost } from '@/types/blog'
+import type { BlogIndexEntry, CompiledBlogPost } from '@/types/blog'
+import { loadDatabasePosts, shouldLoadDatabasePosts } from './db-posts'
 import {
 	bodyToHtml,
 	CONTENT_DIR,
@@ -82,26 +85,48 @@ function failureMessage(failures: string[]): string {
 	return `blog:build failed for ${failures.length} issue(s):\n  ${failures.join('\n  ')}`
 }
 
-/** Every parsed post that passed validation, plus one line per failure. */
-function parseAll(dir: string): { posts: ParsedPost[]; failures: string[] } {
+/**
+ * Every parsed post that passed validation, plus one line per failure.
+ * `extra` holds posts from generated_blog_posts; they pass the same checks and
+ * a slug that a file already uses is a failure.
+ */
+function parseAll(
+	dir: string,
+	extra: readonly ParsedPost[] = []
+): { posts: ParsedPost[]; failures: string[] } {
 	const failures: string[] = []
-	const posts: ParsedPost[] = []
+	const candidates: ParsedPost[] = []
 
 	for (const file of listPostFiles(dir)) {
-		let parsed: ParsedPost
 		try {
-			parsed = parsePost(file, dir)
+			candidates.push({ ...parsePost(file, dir), source: 'file' })
 		} catch (error) {
 			failures.push(
 				`${file}: cannot parse (${error instanceof Error ? error.message : String(error)})`
 			)
+		}
+	}
+	const fileSlugs = new Set(candidates.map(p => p.slug))
+	for (const p of extra) {
+		if (fileSlugs.has(p.slug)) {
+			failures.push(
+				`generated_blog_posts: slug ${p.slug} is also a content/blog file`
+			)
 			continue
 		}
+		candidates.push(p)
+	}
 
+	const posts: ParsedPost[] = []
+	for (const parsed of candidates) {
+		const label =
+			parsed.source === 'database'
+				? `generated_blog_posts/${parsed.slug}`
+				: parsed.file
 		const errors = validatePost(parsed).filter(v => v.severity === 'error')
 		if (errors.length > 0) {
 			for (const v of errors) {
-				failures.push(`${file}: [${v.rule}] ${v.message}`)
+				failures.push(`${label}: [${v.rule}] ${v.message}`)
 			}
 			continue
 		}
@@ -165,9 +190,10 @@ export function compileAll(
  */
 function compileDir(
 	dir: string,
-	now: Date
+	now: Date,
+	extra: readonly ParsedPost[] = []
 ): { parsed: ParsedPost[]; compiled: CompiledBlogPost[] } {
-	const { posts, failures } = parseAll(dir)
+	const { posts, failures } = parseAll(dir, extra)
 	const { compiled, failures: compileFailures } = compileAll(posts, now)
 	const all = [
 		...failures,
@@ -196,11 +222,33 @@ export function compilePosts(
 	return compileDir(dir, now).compiled
 }
 
-export function renderModule(posts: CompiledBlogPost[]): string {
+/**
+ * Slug, title and keyword of every published post, scheduled ones included.
+ * /api/blog/submit checks a generated draft against it so the model never
+ * repeats a topic, even one that has not gone live yet.
+ */
+export function blogIndex(parsed: readonly ParsedPost[]): BlogIndexEntry[] {
+	return parsed
+		.filter(p => p.data.published === true)
+		.map(p => ({
+			slug: p.slug,
+			title: p.data.title,
+			targetKeyword: p.data.targetKeyword ?? null,
+			publishedAt: p.data.publishedAt
+		}))
+		.sort((a, b) => a.slug.localeCompare(b.slug))
+}
+
+export function renderModule(
+	posts: CompiledBlogPost[],
+	index: BlogIndexEntry[] = []
+): string {
 	return `${HEADER}
-import type { CompiledBlogPost } from '@/types/blog'
+import type { BlogIndexEntry, CompiledBlogPost } from '@/types/blog'
 
 export const BLOG_POSTS: readonly CompiledBlogPost[] = ${JSON.stringify(posts, null, '\t')}
+
+export const BLOG_INDEX: readonly BlogIndexEntry[] = ${JSON.stringify(index, null, '\t')}
 `
 }
 
@@ -228,6 +276,7 @@ export function contentDir(
 
 export interface BuildResult {
 	posts: CompiledBlogPost[]
+	index: BlogIndexEntry[]
 	warnings: LinkViolation[]
 	changed: boolean
 }
@@ -241,9 +290,10 @@ export interface BuildResult {
 export function runBuild(
 	dir: string,
 	now: Date,
-	out: string = POSTS_FILE
+	out: string = POSTS_FILE,
+	extra: readonly ParsedPost[] = []
 ): BuildResult {
-	const { parsed, compiled } = compileDir(dir, now)
+	const { parsed, compiled } = compileDir(dir, now, extra)
 	const violations = linkViolations(parsed, now)
 	const errors = violations.filter(v => v.severity === 'error')
 	if (errors.length > 0) {
@@ -251,24 +301,36 @@ export function runBuild(
 			failureMessage(errors.map(v => `${v.file}: [${v.rule}] ${v.message}`))
 		)
 	}
+	const index = blogIndex(parsed)
 	return {
 		posts: compiled,
+		index,
 		warnings: violations.filter(v => v.severity === 'warn'),
-		changed: writeIfChanged(out, renderModule(compiled))
+		changed: writeIfChanged(out, renderModule(compiled, index))
 	}
 }
 
-function main(): void {
+async function main(): Promise<void> {
 	const dir = contentDir()
-	const { posts, warnings, changed } = runBuild(dir, new Date())
+	// The visual run swaps in fixture posts; it never mixes in database posts.
+	const fromDatabase = dir === CONTENT_DIR && shouldLoadDatabasePosts()
+	const extra = fromDatabase
+		? await loadDatabasePosts(process.env.POSTGRES_URL)
+		: []
+	const { posts, warnings, changed } = runBuild(
+		dir,
+		new Date(),
+		POSTS_FILE,
+		extra
+	)
 	for (const v of warnings) {
 		console.warn(`warn  ${v.file}: [${v.rule}] ${v.message}`)
 	}
 	console.warn(
-		`blog:build - ${posts.length} published posts${dir === CONTENT_DIR ? '' : ` from ${dir}`} -> src/lib/_generated/blog-posts.ts${changed ? '' : ' (unchanged)'}${warnings.length > 0 ? `, ${warnings.length} link warning(s)` : ''}`
+		`blog:build - ${posts.length} published posts${dir === CONTENT_DIR ? '' : ` from ${dir}`}${fromDatabase ? ` (${extra.length} from generated_blog_posts)` : ''} -> src/lib/_generated/blog-posts.ts${changed ? '' : ' (unchanged)'}${warnings.length > 0 ? `, ${warnings.length} link warning(s)` : ''}`
 	)
 }
 
 if (import.meta.main) {
-	main()
+	await main()
 }

@@ -79,3 +79,15 @@ export interface CompiledBlogPost {
 	tagSlugs: string[]
 	authorSlug: string
 }
+
+/**
+ * One published post, scheduled ones included, in the build's BLOG_INDEX.
+ * /api/blog/submit checks generated drafts against it for duplicate topics.
+ */
+export interface BlogIndexEntry {
+	slug: string
+	title: string
+	targetKeyword: string | null
+	/** YYYY-MM-DD */
+	publishedAt: string
+}
