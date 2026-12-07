@@ -9,6 +9,8 @@
  * invented clients and numbers, prices, links to pages that do not exist and
  * topics the blog already covers.
  */
+
+import { Marked } from 'marked'
 import { BLOG_TAGS } from '@/lib/constants/blog'
 import { ROUTES, TOOL_ROUTES } from '@/lib/constants/routes'
 import { SERVICES } from '@/lib/constants/services'
@@ -81,10 +83,8 @@ export function siteLinkTargets(postSlugs: Iterable<string>): Set<string> {
 	return paths
 }
 
-const MARKDOWN_LINK_RE = /\]\(([^)\s]+)/g
-const HREF_RE = /href=["']([^"']+)["']/gi
 const CTA_PATH_RE = /^\/(?:contact|tools)(?:\/|$)/
-const H2_RE = /(^|\n)##\s|<h2/i
+const H2_RE = /(^|\n)##\s/
 
 /** Our own published figures, the only numbers a post may claim. */
 const ALLOWED_FIGURES = /\$3\.7\s?M\b|(?<![\d.,])2,200\s?%|(?<![\d.,])95\s?%/gi
@@ -118,25 +118,38 @@ function overlap(a: Set<string>, b: Set<string>): number {
 /** Titles this close are the same topic for a reader and for Google. */
 const TITLE_OVERLAP_LIMIT = 0.6
 
-function internalLinks(body: string): {
+/** A single-slash site path with no query, fragment or trailing slash. */
+const INTERNAL_PATH_RE = /^\/(?!\/)[^?#\\\s]*$/
+
+/**
+ * Every link in the body as the renderer sees it: marked lexes the markdown
+ * (inline, reference-style and autolinks alike) and each link token's href is
+ * checked. Raw HTML is reported separately and rejected outright, so no
+ * anchor can reach the page without passing through this list.
+ */
+function bodyLinks(body: string): {
 	internal: string[]
-	external: string[]
+	other: string[]
+	html: boolean
 } {
 	const internal: string[] = []
-	const external: string[] = []
-	const hrefs = [
-		...[...body.matchAll(MARKDOWN_LINK_RE)].map(m => m[1] ?? ''),
-		...[...body.matchAll(HREF_RE)].map(m => m[1] ?? '')
-	]
-	for (const href of hrefs) {
-		if (href.startsWith('/') && !href.startsWith('//')) {
-			const path = href.split(/[?#]/)[0] ?? href
-			internal.push(path.length > 1 ? path.replace(/\/$/, '') : path)
-		} else if (/^(?:https?:)?\/\//i.test(href)) {
-			external.push(href)
+	const other: string[] = []
+	let html = false
+	const md = new Marked()
+	md.walkTokens(md.lexer(body), token => {
+		if (token.type === 'html') {
+			html = true
+		} else if (token.type === 'link') {
+			const href = token.href.trim()
+			const path = href.length > 1 ? href.replace(/\/$/, '') : href
+			if (INTERNAL_PATH_RE.test(path)) {
+				internal.push(path)
+			} else {
+				other.push(href)
+			}
 		}
-	}
-	return { internal, external }
+	})
+	return { internal, other, html }
 }
 
 /**
@@ -203,9 +216,15 @@ export function validateGenerated(
 		}
 	}
 
-	const { internal, external } = internalLinks(post.body)
-	if (external.length > 0) {
-		err('GEN-links', `external links are not allowed: ${external.join(', ')}`)
+	const { internal, other, html } = bodyLinks(post.body)
+	if (html) {
+		err('GEN-html', 'raw HTML is not allowed; write markdown only')
+	}
+	if (other.length > 0) {
+		err(
+			'GEN-links',
+			`only internal site paths are allowed, got: ${other.join(', ')}`
+		)
 	}
 	const unknown = internal.filter(path => !linkTargets.has(path))
 	if (unknown.length > 0) {

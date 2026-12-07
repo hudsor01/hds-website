@@ -88,6 +88,28 @@ describe('validateGenerated', () => {
 		)
 	})
 
+	test('every link form the renderer accepts goes through the allowlist', () => {
+		for (const link of [
+			'[Run](javascript:alert(1))',
+			'[Mail](mailto:someone@example.com)',
+			'<https://example.com>',
+			'Visit https://example.com today.',
+			'[Ref][ext]\n\n[ext]: https://example.com',
+			'[Proto](//example.com/x)',
+			'[Query](/tools/cost-estimator?ref=x)'
+		]) {
+			expect(rules(withBody(link))).toContain('GEN-links')
+		}
+	})
+
+	test('raw HTML is rejected, quoted or not', () => {
+		expect(rules(withBody('<a href=https://example.com>x</a>'))).toContain(
+			'GEN-html'
+		)
+		expect(rules(withBody('<a href="/contact">x</a>'))).toContain('GEN-html')
+		expect(rules(withBody('<script>alert(1)</script>'))).toContain('GEN-html')
+	})
+
 	test('links must be internal, real and include a call to action', () => {
 		expect(rules(withBody('[Docs](https://example.com/guide)'))).toContain(
 			'GEN-links'
