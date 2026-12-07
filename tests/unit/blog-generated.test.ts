@@ -73,6 +73,15 @@ describe('validateGenerated', () => {
 		expect(rules(withBody('I watched an owner lose the job.'))).toContain(
 			'GEN-fabrication'
 		)
+		for (const claim of [
+			'Owners spend 20 hours a week on admin.',
+			'That is 800 hours a year.',
+			'You will get 40 leads.',
+			'Reply within 5 minutes.',
+			'It takes 2 to 3 weeks.'
+		]) {
+			expect(rules(withBody(claim))).toContain('GEN-fabrication')
+		}
 	})
 
 	test("Richard's own published figures are allowed", () => {

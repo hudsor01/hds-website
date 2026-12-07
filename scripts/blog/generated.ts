@@ -90,6 +90,12 @@ const H2_RE = /(^|\n)##\s/
 const ALLOWED_FIGURES = /\$3\.7\s?M\b|(?<![\d.,])2,200\s?%|(?<![\d.,])95\s?%/gi
 const DOLLAR_RE = /\$\s?\d/
 const PERCENT_RE = /\d\s?%|\d\s?percent\b/i
+/**
+ * A specific count of time, people or results ("20 hours a week", "40 leads").
+ * The model invents these as facts, so a generated post may not state one.
+ */
+const QUANTITY_RE =
+	/\b\d[\d,.]*\+?\s*(?:to\s+\d[\d,.]*\s*)?(?:hours?|hrs|minutes?|days?|weeks?|months?|years?|customers?|clients?|leads?|calls?|jobs?|bookings?|sales|visitors?|reviews?|times)\b/i
 /** Phrasings of a client story or first-hand result the model invents. */
 const ANECDOTE_RES: readonly RegExp[] = [
 	/\b(?:one|a|my|our)\s+(?:of\s+(?:my|our)\s+)?clients?\b/i,
@@ -210,6 +216,13 @@ export function validateGenerated(
 	}
 	if (PERCENT_RE.test(claims)) {
 		err('GEN-fabrication', 'states a percentage (no invented statistics)')
+	}
+	const quantity = claims.match(QUANTITY_RE)
+	if (quantity) {
+		err(
+			'GEN-fabrication',
+			`states a specific quantity as fact: "${quantity[0]}" (write it without the number)`
+		)
 	}
 	for (const re of ANECDOTE_RES) {
 		const hit = text.match(re)
