@@ -4,16 +4,23 @@
  */
 import type { GeneratedPost } from '../../scripts/blog/generated'
 
-const PARAGRAPH =
-	'A booking page has one job. It shows a visitor what the service covers, what happens after they ask for a time and how quickly someone answers. I build these pages so the next step is obvious on a phone, because most people book from a parking lot or a kitchen table. Keep the form short and ask only for what you need to call them back.'
+/** Four distinct sentences, so no sentence repeats across the body. */
+function paragraph(section: number, note: number): string {
+	return [
+		`In section ${section}, note ${note} says a booking page has one job: it shows a visitor what the service covers.`,
+		`Note ${note} of section ${section} explains what happens after they ask for a time and how quickly someone answers.`,
+		`For section ${section} I build the page so the next step is obvious on a phone at note ${note}.`,
+		`Section ${section} keeps the form short at note ${note} and asks only for what you need to call them back.`
+	].join(' ')
+}
 
-/** About 1,050 words: twelve sections of three paragraphs each. */
+/** About 1,300 words: twelve sections of two paragraphs each. */
 function body(): string {
 	const sections: string[] = [
 		'Start with the [cost estimator](/tools/cost-estimator) if you want a sense of scope first.'
 	]
 	for (let i = 1; i <= 12; i++) {
-		sections.push(`## Step ${i}`, PARAGRAPH, PARAGRAPH, PARAGRAPH)
+		sections.push(`## Step ${i}`, paragraph(i, 1), paragraph(i, 2))
 	}
 	sections.push(
 		'When you are ready, [send me a note](/contact) and I will take a look.'

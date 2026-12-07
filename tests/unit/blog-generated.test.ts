@@ -53,6 +53,16 @@ describe('validateGenerated', () => {
 		)
 	})
 
+	test('a sentence used twice is filler', () => {
+		expect(
+			rules(
+				withBody(
+					'This takes minutes to set up today. It is simple.\n\nAnother step. This takes minutes to set up today.'
+				)
+			)
+		).toContain('GEN-repetition')
+	})
+
 	test('AI tells and a comma before "and" are errors', () => {
 		expect(rules(withBody('We leverage the right tools.'))).toContain(
 			'GEN-voice'

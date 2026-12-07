@@ -118,6 +118,29 @@ const ANECDOTE_RES: readonly RegExp[] = [
 	/\b(?:a|one)\s+(?:Dallas|Fort Worth|Arlington|Lewisville|Plano|Frisco|Irving|Denton)[\w\s-]{0,40}?\s(?:owner|company|business|shop|practice|firm)\s+(?:I|we)\b/i
 ]
 
+/** Sentences this long that appear twice read as filler. */
+const REPEAT_MIN_CHARS = 25
+
+/** Every sentence (normalized) that the body uses more than once. */
+function repeatedSentences(body: string): string[] {
+	const seen = new Set<string>()
+	const repeated = new Set<string>()
+	const text = body
+		.replace(/^#+\s.*$/gm, ' ')
+		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+	for (const raw of text.split(/(?<=[.!?])\s+/)) {
+		const sentence = raw.trim().toLowerCase().replace(/\s+/g, ' ')
+		if (sentence.length < REPEAT_MIN_CHARS) {
+			continue
+		}
+		if (seen.has(sentence)) {
+			repeated.add(sentence)
+		}
+		seen.add(sentence)
+	}
+	return [...repeated]
+}
+
 /** Lowercase words of 3+ letters, for a rough topic overlap score. */
 function words(text: string): Set<string> {
 	return new Set(text.toLowerCase().match(/[a-z]{3,}/g) ?? [])
@@ -209,6 +232,14 @@ export function validateGenerated(
 	}
 	if (!H2_RE.test(post.body)) {
 		err('GEN-structure', 'no H2 section')
+	}
+
+	const repeats = repeatedSentences(post.body)
+	if (repeats.length > 0) {
+		err(
+			'GEN-repetition',
+			`repeats ${repeats.length} sentence(s), such as "${repeats[0]}"`
+		)
 	}
 
 	const tells = findAiTells(text)
