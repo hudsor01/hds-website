@@ -141,6 +141,21 @@ function repeatedSentences(body: string): string[] {
 	return [...repeated]
 }
 
+/**
+ * The words around the first match of `re`, so a rejection names the exact
+ * phrase and the model can fix it in place instead of rewriting the post.
+ */
+function quoted(text: string, re: RegExp): string | null {
+	const match = re.exec(text)
+	if (!match) {
+		return null
+	}
+	const start = Math.max(0, text.lastIndexOf(' ', match.index - 20) + 1)
+	const endSpace = text.indexOf(' ', match.index + match[0].length + 20)
+	const end = endSpace === -1 ? text.length : endSpace
+	return text.slice(start, end).replace(/\s+/g, ' ').trim()
+}
+
 /** Lowercase words of 3+ letters, for a rough topic overlap score. */
 function words(text: string): Set<string> {
 	return new Set(text.toLowerCase().match(/[a-z]{3,}/g) ?? [])
@@ -252,14 +267,19 @@ export function validateGenerated(
 	}
 
 	const claims = text.replace(ALLOWED_FIGURES, '')
-	if (DOLLAR_RE.test(claims)) {
+	const dollar = quoted(claims, DOLLAR_RE)
+	if (dollar) {
 		err(
 			'GEN-fabrication',
-			'states a dollar amount (no prices or invented costs)'
+			`states a dollar amount: "${dollar}" (no prices or invented costs)`
 		)
 	}
-	if (PERCENT_RE.test(claims) || WORD_PERCENT_RE.test(claims)) {
-		err('GEN-fabrication', 'states a percentage (no invented statistics)')
+	const percent = quoted(claims, PERCENT_RE) ?? quoted(claims, WORD_PERCENT_RE)
+	if (percent) {
+		err(
+			'GEN-fabrication',
+			`states a percentage: "${percent}" (no invented statistics)`
+		)
 	}
 	const quantity = claims.match(QUANTITY_RE) ?? claims.match(WORD_QUANTITY_RE)
 	if (quantity) {
