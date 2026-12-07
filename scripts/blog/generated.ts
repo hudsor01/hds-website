@@ -118,6 +118,17 @@ const ANECDOTE_RES: readonly RegExp[] = [
 	/\bI\s+(?:see|hear|get)\s+(?:this|it|that)\b[^.!?]{0,60}\bevery\s+(?:day|week|month)\b/i,
 	/\b(?:the|an?|every)\s+owners?\s+(?:tells?|told|says?|said)\s+me\b/i,
 	/\b(?:clients?|customers?|owners?)\s+(?:always\s+)?(?:tell|ask)\s+me\b/i,
+	// Track-record claims: Richard's only stated results are the revenue
+	// operations figures, so "I have seen", "for years" or "the results are
+	// consistent" invent experience the reader cannot check.
+	/\bI(?:'ve|\s+have)\s+(?:seen|watched|noticed)\b/i,
+	/\bI\s+see\s+(?:this|it|that)\s+(?:all\s+the\s+time|constantly|often|a\s+lot|again\s+and\s+again)\b/i,
+	/\bI(?:'ve|\s+have)\s+(?:done|been\s+doing)\s+this\s+(?:for|many|hundreds|dozens)\b/i,
+	/\bI(?:'ve|\s+have)\s+(?:got\s+)?the\s+(?:data|results|numbers|track\s+record|receipts)\b/i,
+	/\bresults\s+(?:are|have\s+been)\s+(?:consistent|proven)\b/i,
+	/\bin\s+my\s+experience\b/i,
+	/\btime\s+(?:and|after)\s+(?:time|again)\b|\bagain\s+and\s+again\b/i,
+	/\b(?:every|most|many)\s+(?:clients?|customers?|businesses|owners)\s+I\s+(?:work|worked|talk|talked|build|built|meet|met)\b/i,
 	/\b(?:a|one)\s+(?:Dallas|Fort Worth|Arlington|Lewisville|Plano|Frisco|Irving|Denton)[\w\s-]{0,40}?\s(?:owner|company|business|shop|practice|firm)\s+(?:I|we)\b/i
 ]
 

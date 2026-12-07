@@ -97,7 +97,17 @@ describe('validateGenerated', () => {
 		for (const story of [
 			'I see this in Dallas and Fort Worth every week.',
 			'The owner tells me the website looks professional.',
-			'Clients always ask me about speed.'
+			'Clients always ask me about speed.',
+			'I have seen this pattern in Dallas and Fort Worth enough times to know.',
+			"I've watched owners lose bookings to slow pages.",
+			'I have seen this work for local businesses across Dallas-Fort Worth.',
+			'The results are consistent.',
+			'I have done this for years.',
+			'I have the data to prove it.',
+			'I have the results to back it up.',
+			'In my experience, short forms win.',
+			'Time and again, the fix is the form.',
+			'Most owners I talk to skip this step.'
 		]) {
 			expect(rules(withBody(story))).toContain('GEN-fabrication')
 		}
@@ -126,7 +136,11 @@ describe('validateGenerated', () => {
 			)
 		).toEqual([])
 		expect(
-			rules(withBody('I have seen forecast accuracy hit ninety-five percent.'))
+			rules(
+				withBody(
+					'I hit ninety-five percent forecast accuracy in revenue operations.'
+				)
+			)
 		).toEqual([])
 		expect(
 			rules(
@@ -140,6 +154,13 @@ describe('validateGenerated', () => {
 		)
 		expect(
 			rules(withBody('One call is all it takes. Two choices remain.'))
+		).toEqual([])
+		expect(
+			rules(
+				withBody(
+					'What I learned in revenue operations is that accuracy comes from removing guesswork.'
+				)
+			)
 		).toEqual([])
 		expect(rules(withBody('Forecasts hit 195% of plan.'))).toContain(
 			'GEN-fabrication'
