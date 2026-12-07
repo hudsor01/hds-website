@@ -87,7 +87,8 @@ const CTA_PATH_RE = /^\/(?:contact|tools)(?:\/|$)/
 const H2_RE = /(^|\n)##\s/
 
 /** Our own published figures, the only numbers a post may claim. */
-const ALLOWED_FIGURES = /\$3\.7\s?M\b|(?<![\d.,])2,200\s?%|(?<![\d.,])95\s?%/gi
+const ALLOWED_FIGURES =
+	/\$3\.7\s?M\b|(?<![\d.,])2,200\s?%|(?<![\d.,])95\s?%|\bninety-five percent\b/gi
 const DOLLAR_RE = /\$\s?\d/
 const PERCENT_RE = /\d\s?%|\d\s?percent\b/i
 /**
@@ -96,6 +97,18 @@ const PERCENT_RE = /\d\s?%|\d\s?percent\b/i
  */
 const QUANTITY_RE =
 	/\b\d[\d,.]*\+?\s*(?:to\s+\d[\d,.]*\s*)?(?:hours?|hrs|minutes?|days?|weeks?|months?|years?|customers?|clients?|leads?|calls?|jobs?|bookings?|sales|visitors?|reviews?|times)\b/i
+/**
+ * The same claims with the number spelled out ("twenty percent", "fifty
+ * leads"). "One" is left out: "one call" and "one place" are plain English.
+ */
+const NUMBER_WORD =
+	'(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|dozen)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine|hundred|thousand))?'
+const WORD_PERCENT_RE = new RegExp(`\\b${NUMBER_WORD}\\s+percent\\b`, 'i')
+const WORD_QUANTITY_RE = new RegExp(
+	`\\b${NUMBER_WORD}\\s+(?:more\\s+|extra\\s+|new\\s+)?(?:hours?|minutes?|days?|weeks?|months?|years?|customers?|clients?|leads?|calls?|jobs?|bookings?|sales|visitors?|reviews?|times)\\b`,
+	'i'
+)
+
 /** Phrasings of a client story or first-hand result the model invents. */
 const ANECDOTE_RES: readonly RegExp[] = [
 	/\b(?:one|a|my|our)\s+(?:of\s+(?:my|our)\s+)?clients?\b/i,
@@ -214,10 +227,10 @@ export function validateGenerated(
 			'states a dollar amount (no prices or invented costs)'
 		)
 	}
-	if (PERCENT_RE.test(claims)) {
+	if (PERCENT_RE.test(claims) || WORD_PERCENT_RE.test(claims)) {
 		err('GEN-fabrication', 'states a percentage (no invented statistics)')
 	}
-	const quantity = claims.match(QUANTITY_RE)
+	const quantity = claims.match(QUANTITY_RE) ?? claims.match(WORD_QUANTITY_RE)
 	if (quantity) {
 		err(
 			'GEN-fabrication',

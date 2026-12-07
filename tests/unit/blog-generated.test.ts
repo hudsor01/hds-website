@@ -78,7 +78,12 @@ describe('validateGenerated', () => {
 			'That is 800 hours a year.',
 			'You will get 40 leads.',
 			'Reply within 5 minutes.',
-			'It takes 2 to 3 weeks.'
+			'It takes 2 to 3 weeks.',
+			'Revenue rose twenty percent.',
+			'A roofer gets fifty leads a month.',
+			'That is four hours lost every week.',
+			'Reply within five minutes.',
+			'It adds twenty-five new customers.'
 		]) {
 			expect(rules(withBody(claim))).toContain('GEN-fabrication')
 		}
@@ -91,6 +96,12 @@ describe('validateGenerated', () => {
 					'I scaled a partner network 2,200%, hit 95% forecast accuracy and drove $3.7M.'
 				)
 			)
+		).toEqual([])
+		expect(
+			rules(withBody('I have seen forecast accuracy hit ninety-five percent.'))
+		).toEqual([])
+		expect(
+			rules(withBody('One call is all it takes. Two choices remain.'))
 		).toEqual([])
 		expect(rules(withBody('Forecasts hit 195% of plan.'))).toContain(
 			'GEN-fabrication'
