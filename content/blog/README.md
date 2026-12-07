@@ -93,7 +93,7 @@ at `http://localhost:1234/v1`; Claude reviews every draft before commit.
 ## Generated posts (homelab model, once a week)
 
 The n8n workflow on the homelab writes one post a week with the local GPU model
-and POSTs it to `/api/blog/submit` (Bearer `ADMIN_SECRET`). Nobody reviews these
+and POSTs it to `/api/blog/submit` (Bearer `BLOG_SUBMIT_SECRET`). Nobody reviews these
 posts, so the route runs a stricter gate (`scripts/blog/generated.ts`) on top of
 the file rules: no AI-tell phrases, no comma before "and", no dollar amounts or
 percentages other than Richard's published figures, no client stories, internal

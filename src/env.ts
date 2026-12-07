@@ -85,6 +85,13 @@ export const env = createEnv({
 				'ADMIN_SECRET is required in production'
 			),
 
+		// Bearer token for /api/blog/submit (the homelab n8n workflow). Its own
+		// secret so n8n never holds ADMIN_SECRET; unset, the route answers 503.
+		BLOG_SUBMIT_SECRET: z
+			.string()
+			.min(32, 'BLOG_SUBMIT_SECRET must be at least 32 characters')
+			.optional(),
+
 		// Cron job authentication (required in Vercel production)
 		CRON_SECRET: z
 			.string()
@@ -186,6 +193,7 @@ export const env = createEnv({
 		VERCEL_REGION: process.env.VERCEL_REGION,
 		npm_package_version: process.env.npm_package_version,
 		ADMIN_SECRET: process.env.ADMIN_SECRET,
+		BLOG_SUBMIT_SECRET: process.env.BLOG_SUBMIT_SECRET,
 		CRON_SECRET: process.env.CRON_SECRET,
 		BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
 		BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,

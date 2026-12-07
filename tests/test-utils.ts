@@ -162,7 +162,11 @@ export function setupApiMocks() {
 	// would return 503 "authentication not configured".
 	const sharedEnv = (
 		globalThis as unknown as {
-			__TEST_ENV?: { ADMIN_SECRET?: unknown; CRON_SECRET?: unknown }
+			__TEST_ENV?: {
+				ADMIN_SECRET?: unknown
+				CRON_SECRET?: unknown
+				BLOG_SUBMIT_SECRET?: unknown
+			}
 		}
 	).__TEST_ENV
 
@@ -174,7 +178,8 @@ export function setupApiMocks() {
 			npm_package_version: '1.0.0',
 			CSRF_SECRET: 'test-csrf-secret-for-testing-only',
 			ADMIN_SECRET: sharedEnv?.ADMIN_SECRET,
-			CRON_SECRET: sharedEnv?.CRON_SECRET
+			CRON_SECRET: sharedEnv?.CRON_SECRET,
+			BLOG_SUBMIT_SECRET: sharedEnv?.BLOG_SUBMIT_SECRET
 		}
 	}))
 

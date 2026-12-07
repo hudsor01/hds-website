@@ -3,8 +3,8 @@
  *
  * @/lib/generated-posts is mocked completely (every export) so the
  * process-global mock.module registry never strips a name another file
- * imports. Authorization uses the real validateAdminAuth with a valid Bearer
- * token, the same way testimonials-route.test.ts does.
+ * imports. Authorization uses the real validateBlogSubmitAuth with a valid
+ * Bearer token, the same way testimonials-route.test.ts does.
  */
 import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import { NextRequest } from 'next/server'
@@ -14,7 +14,7 @@ import { cleanupMocks, setupApiMocks } from '../test-utils'
 const testEnv = (
 	globalThis as unknown as { __TEST_ENV: Record<string, unknown> }
 ).__TEST_ENV
-const VALID_ADMIN_SECRET = 'test-admin-secret-that-is-32-chars!!'
+const VALID_BLOG_SECRET = 'test-blog-submit-secret-32-chars-ok!!'
 
 let latestMock: ReturnType<typeof mock>
 let topicsMock: ReturnType<typeof mock>
@@ -41,7 +41,7 @@ function makeRequest(body: unknown, auth = true): NextRequest {
 		body: typeof body === 'string' ? body : JSON.stringify(body),
 		headers: {
 			'Content-Type': 'application/json',
-			...(auth ? { authorization: `Bearer ${VALID_ADMIN_SECRET}` } : {})
+			...(auth ? { authorization: `Bearer ${VALID_BLOG_SECRET}` } : {})
 		}
 	})
 }
@@ -53,7 +53,7 @@ function daysAgo(n: number): string {
 
 describe('POST /api/blog/submit', () => {
 	beforeEach(() => {
-		testEnv.ADMIN_SECRET = VALID_ADMIN_SECRET
+		testEnv.BLOG_SUBMIT_SECRET = VALID_BLOG_SECRET
 		setupApiMocks()
 		latestMock = mock(async () => null)
 		topicsMock = mock(async () => [])
@@ -66,10 +66,38 @@ describe('POST /api/blog/submit', () => {
 		cleanupMocks()
 	})
 
-	it('rejects a request without the admin token', async () => {
+	afterEach(() => {
+		delete testEnv.BLOG_SUBMIT_SECRET
+	})
+
+	it('rejects a request without the blog submit token', async () => {
 		const { POST } = await import('@/app/api/blog/submit/route')
 		const res = await POST(makeRequest(draft(), false))
 		expect(res.status).toBe(401)
+		expect(storeMock).not.toHaveBeenCalled()
+	})
+
+	it('rejects the admin secret, which this route does not accept', async () => {
+		const { POST } = await import('@/app/api/blog/submit/route')
+		const req = new NextRequest('http://localhost/api/blog/submit', {
+			method: 'POST',
+			body: JSON.stringify(draft()),
+			headers: {
+				'Content-Type': 'application/json',
+				authorization: `Bearer ${String(testEnv.ADMIN_SECRET)}`
+			}
+		})
+		expect((await POST(req)).status).toBe(401)
+		expect(storeMock).not.toHaveBeenCalled()
+	})
+
+	it('answers 503 until BLOG_SUBMIT_SECRET is set', async () => {
+		delete testEnv.BLOG_SUBMIT_SECRET
+		// Re-bake the @/env mock without the secret.
+		setupApiMocks()
+		mockGeneratedPosts()
+		const { POST } = await import('@/app/api/blog/submit/route')
+		expect((await POST(makeRequest(draft()))).status).toBe(503)
 		expect(storeMock).not.toHaveBeenCalled()
 	})
 
