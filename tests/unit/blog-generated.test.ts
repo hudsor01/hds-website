@@ -108,6 +108,10 @@ describe('validateGenerated', () => {
 		)
 		expect(rules(withBody('<a href="/contact">x</a>'))).toContain('GEN-html')
 		expect(rules(withBody('<script>alert(1)</script>'))).toContain('GEN-html')
+		expect(rules(withBody('![x](https://example.com/p.gif)'))).toContain(
+			'GEN-html'
+		)
+		expect(rules(withBody('![x](/logo.png)'))).toContain('GEN-html')
 	})
 
 	test('links must be internal, real and include a call to action', () => {

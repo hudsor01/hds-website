@@ -124,21 +124,26 @@ const INTERNAL_PATH_RE = /^\/(?!\/)[^?#\\\s]*$/
 /**
  * Every link in the body as the renderer sees it: marked lexes the markdown
  * (inline, reference-style and autolinks alike) and each link token's href is
- * checked. Raw HTML is reported separately and rejected outright, so no
- * anchor can reach the page without passing through this list.
+ * checked. Raw HTML and images are reported separately and rejected
+ * outright, so nothing that loads or links a URL reaches the page without
+ * passing through this list.
  */
 function bodyLinks(body: string): {
 	internal: string[]
 	other: string[]
 	html: boolean
+	images: number
 } {
 	const internal: string[] = []
 	const other: string[] = []
 	let html = false
+	let images = 0
 	const md = new Marked()
 	md.walkTokens(md.lexer(body), token => {
 		if (token.type === 'html') {
 			html = true
+		} else if (token.type === 'image') {
+			images++
 		} else if (token.type === 'link') {
 			const href = token.href.trim()
 			const path = href.length > 1 ? href.replace(/\/$/, '') : href
@@ -149,7 +154,7 @@ function bodyLinks(body: string): {
 			}
 		}
 	})
-	return { internal, other, html }
+	return { internal, other, html, images }
 }
 
 /**
@@ -216,9 +221,12 @@ export function validateGenerated(
 		}
 	}
 
-	const { internal, other, html } = bodyLinks(post.body)
+	const { internal, other, html, images } = bodyLinks(post.body)
 	if (html) {
 		err('GEN-html', 'raw HTML is not allowed; write markdown only')
+	}
+	if (images > 0) {
+		err('GEN-html', `${images} image(s); generated posts carry no images`)
 	}
 	if (other.length > 0) {
 		err(
