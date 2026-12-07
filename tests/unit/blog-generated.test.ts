@@ -53,6 +53,17 @@ describe('validateGenerated', () => {
 		)
 	})
 
+	test('a fabrication error quotes the phrase so the model can fix it', () => {
+		const messages = validateGenerated(
+			withBody('Shops that answer fast close 30% more of their quotes.'),
+			NONE,
+			LINKS
+		).map(v => v.message)
+		expect(
+			messages.some(m => m.includes('close 30% more of their quotes'))
+		).toBe(true)
+	})
+
 	test('a sentence used twice is filler', () => {
 		expect(
 			rules(
