@@ -49,3 +49,19 @@ export function validateCronAuth(request: NextRequest): NextResponse | null {
 	}
 	return validateBearerToken(request, env.CRON_SECRET)
 }
+
+/**
+ * Validate the homelab blog generator's Bearer token (BLOG_SUBMIT_SECRET).
+ * Returns a 401 response if unauthorized, null if authorized.
+ */
+export function validateBlogSubmitAuth(
+	request: NextRequest
+): NextResponse | null {
+	if (!env.BLOG_SUBMIT_SECRET) {
+		return NextResponse.json(
+			{ error: 'Blog submit authentication not configured' },
+			{ status: 503 }
+		)
+	}
+	return validateBearerToken(request, env.BLOG_SUBMIT_SECRET)
+}

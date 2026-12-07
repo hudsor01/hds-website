@@ -6,7 +6,8 @@
  *   422 -> the draft broke a rule; data.violations lists every one so the
  *          caller can regenerate with the reasons
  *
- * Admin auth via Bearer ADMIN_SECRET, no CSRF (server-to-server caller).
+ * Auth via Bearer BLOG_SUBMIT_SECRET, a secret only this route accepts, so
+ * the n8n workflow never holds ADMIN_SECRET. No CSRF (server-to-server).
  * An accepted draft is stored in generated_blog_posts dated today and a
  * production deploy is triggered; the build compiles it with content/blog,
  * so serving the post never queries the database.
@@ -19,7 +20,7 @@ import {
 	successResponse,
 	validationErrorResponse
 } from '@/lib/api/responses'
-import { validateAdminAuth } from '@/lib/auth/admin'
+import { validateBlogSubmitAuth } from '@/lib/auth/admin'
 import {
 	generatedTopics,
 	latestGeneratedDay,
@@ -45,7 +46,7 @@ function addDays(day: string, days: number): string {
 }
 
 async function handleSubmit(request: NextRequest) {
-	const authError = validateAdminAuth(request)
+	const authError = validateBlogSubmitAuth(request)
 	if (authError) {
 		return authError
 	}
