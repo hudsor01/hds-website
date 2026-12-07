@@ -129,6 +129,16 @@ describe('validateGenerated', () => {
 			rules(withBody('I have seen forecast accuracy hit ninety-five percent.'))
 		).toEqual([])
 		expect(
+			rules(
+				withBody(
+					'I grew a partner network by 2,200 percent and hit 95 percent accuracy.'
+				)
+			)
+		).toEqual([])
+		expect(rules(withBody('Calls rose 40 percent.'))).toContain(
+			'GEN-fabrication'
+		)
+		expect(
 			rules(withBody('One call is all it takes. Two choices remain.'))
 		).toEqual([])
 		expect(rules(withBody('Forecasts hit 195% of plan.'))).toContain(
