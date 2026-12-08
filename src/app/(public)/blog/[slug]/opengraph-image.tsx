@@ -150,7 +150,7 @@ export default async function Image({
 						color: C.footerMuted
 					}}
 				>
-					Websites that drive revenue, Dallas to Fort Worth
+					Websites that drive revenue for small businesses
 				</div>
 			</div>
 		</div>,

@@ -332,7 +332,6 @@ describe('proxy matcher', () => {
 			'/sitemap.xml',
 			'/sitemap-blog.xml',
 			'/sitemap-services.xml',
-			'/sitemap-locations.xml',
 			'/sitemap-core.xml',
 			'/manifest.json',
 			'/offline.html',

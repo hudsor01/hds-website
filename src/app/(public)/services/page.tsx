@@ -8,7 +8,7 @@ import { JsonLd } from '@/components/utilities/JsonLd'
 import { SERVICES } from '@/lib/constants/services'
 import { buildMetadata } from '@/lib/seo-config'
 import {
-	generateLocalBusinessSchema,
+	generateBusinessSchema,
 	generateServiceSchema,
 	toJsonLdGraph
 } from '@/lib/seo-utils'
@@ -45,7 +45,7 @@ export default function ServicesPage() {
 		<div className="min-h-screen bg-background">
 			<JsonLd
 				data={toJsonLdGraph([
-					generateLocalBusinessSchema(),
+					generateBusinessSchema(),
 					...SERVICES.map(generateServiceSchema)
 				])}
 			/>

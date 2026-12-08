@@ -12,20 +12,14 @@ export const BUSINESS_INFO = {
 	/** Primary contact email */
 	email: 'hello@hudsondigitalsolutions.com',
 
-	/** Business phone number */
-	phone: '(214) 843-0779',
-
-	/** Business location — used for NAP consistency in schema and email footers */
+	/**
+	 * Where the owner is based. The business works online for clients
+	 * anywhere and publishes no street address or phone number; this is
+	 * only the city line in email footers.
+	 */
 	location: {
-		streetAddress: '1301 Cherry Hill Ln',
 		city: 'Lewisville',
-		state: 'Texas',
-		stateCode: 'TX',
-		postalCode: '75067',
-		country: 'United States',
-		/** Approximate coords for Lewisville, TX 75067 */
-		latitude: 33.0462,
-		longitude: -96.9942
+		stateCode: 'TX'
 	},
 
 	/** Social media and web presence */

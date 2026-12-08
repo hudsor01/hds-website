@@ -18,7 +18,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
 			{
 				question: 'What website design services do you offer?',
 				answer:
-					'I build websites for small businesses in Dallas-Fort Worth that bring in work: custom design, fast, mobile-first and built to show up on Google. Once your site is live, I wire in booking, payments and customer follow-up so the leads it generates turn into paying customers.'
+					'I build websites for small businesses that bring in work: custom design, fast, mobile-first and built to show up on Google. Once your site is live, I wire in booking, payments and customer follow-up so the leads it generates turn into paying customers.'
 			},
 			{
 				question: 'How much does it cost to build a website?',
@@ -78,7 +78,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
 			{
 				question: 'Do you provide SEO services?',
 				answer:
-					'Every site I build is set up to be found: clean code, fast load times, proper meta tags, schema markup and a sitemap. Local SEO so DFW customers find you on Google is part of the work. For deep ongoing content and link building, I can point you to partners I trust.'
+					'Every site I build is set up to be found: clean code, fast load times, proper meta tags, schema markup and a sitemap. Local SEO so nearby customers find you on Google is part of the work. For deep ongoing content and link building, I can point you to partners I trust.'
 			},
 			{
 				question: 'Can you integrate with my existing systems?',

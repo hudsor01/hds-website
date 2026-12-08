@@ -25,8 +25,8 @@ import { getServiceBySlug, SERVICES } from '@/lib/constants/services'
 import { buildMetadata } from '@/lib/seo-config'
 import {
 	generateBreadcrumbSchema,
+	generateBusinessSchema,
 	generateFaqSchema,
-	generateLocalBusinessSchema,
 	generateServiceSchema,
 	toJsonLdGraph
 } from '@/lib/seo-utils'
@@ -80,7 +80,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 			<JsonLd
 				data={toJsonLdGraph([
 					generateServiceSchema(service),
-					generateLocalBusinessSchema(),
+					generateBusinessSchema(),
 					generateFaqSchema(service.faqs),
 					generateBreadcrumbSchema([
 						{ name: 'Home', url: SITE_URL },
@@ -139,7 +139,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 					<div className="text-center">
 						<p className="text-eyebrow mb-3">{service.title}</p>
 						<h1 className="text-page-title text-foreground text-balance mb-6">
-							<Headline text={service.headline} />
+							{service.headline}
 						</h1>
 						<p className="text-lead text-muted-foreground max-w-2xl mx-auto mb-10">
 							{service.description}
@@ -314,26 +314,5 @@ export default async function ServicePage({ params }: ServicePageProps) {
 				</div>
 			</section>
 		</div>
-	)
-}
-
-const REGION = 'Dallas-Fort Worth'
-
-/**
- * Keeps "Dallas-Fort Worth" on one line from the sm breakpoint up, so the
- * headline never breaks at the hyphen. Phones still wrap it, where the
- * whole name would overflow at page-title size.
- */
-function Headline({ text }: { text: string }) {
-	const [before, after] = text.split(REGION)
-	if (after === undefined) {
-		return text
-	}
-	return (
-		<>
-			{before}
-			<span className="sm:whitespace-nowrap">{REGION}</span>
-			{after}
-		</>
 	)
 }

@@ -13,12 +13,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { Glob } from 'bun'
 import { getAllCategorySlugs, getCategoryBySlug } from '@/lib/help-articles'
-import { LOCATIONS } from '@/lib/locations'
-import {
-	BRAND_SUFFIX,
-	MAX_TITLE_LENGTH,
-	qualifiedTitle
-} from '@/lib/seo-config'
+import { MAX_TITLE_LENGTH, qualifiedTitle } from '@/lib/seo-config'
 
 const EXCLUDED_DIRS = [
 	'src/app/(public)/blog/',
@@ -73,16 +68,6 @@ describe('site page titles', () => {
 // same data the page uses. DB-backed titles (showcase items, help articles)
 // go through qualifiedTitle, which drops the qualifier past 60 characters.
 describe('data-driven page titles', () => {
-	test('every location title fits in 60 characters', () => {
-		// Same string as generateMetadata in locations/[slug]/page.tsx.
-		const titles = LOCATIONS.map(
-			({ city, stateCode }) =>
-				`Website Design in ${city}, ${stateCode}${BRAND_SUFFIX}`
-		)
-		expect(titles.length).toBeGreaterThan(0)
-		expect(titles.filter(title => title.length > MAX_TITLE_LENGTH)).toEqual([])
-	})
-
 	test('every help category title fits in 60 characters', () => {
 		const titles = getAllCategorySlugs().map(slug =>
 			qualifiedTitle(getCategoryBySlug(slug)?.name ?? slug, 'Help Center')

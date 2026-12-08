@@ -9,7 +9,9 @@ const LOGO_URL = `${SITE_URL}/HDS-Logo.webp`
 
 // Stable node ids. Every page that mentions the business or its founder
 // points at the same @id, so search engines merge the mentions into one
-// entity instead of seeing a new business on every page.
+// entity instead of seeing a new business on every page. The id is an
+// opaque name kept from when the node was a LocalBusiness; changing it
+// would split the entity search engines already hold.
 export const BUSINESS_ID = `${SITE_URL}/#localbusiness`
 const FOUNDER_ID = `${SITE_URL}/about#founder`
 
@@ -56,8 +58,8 @@ export function generateOrganizationSchema() {
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'Organization',
-		// Same @id as the ProfessionalService node: one business, described
-		// site-wide here and in local detail on the pages that need it.
+		// Same @id as the OnlineBusiness node: one business, described
+		// site-wide here and in more detail on the pages that represent it.
 		'@id': BUSINESS_ID,
 		name: 'Hudson Digital Solutions',
 		url: SITE_URL,
@@ -66,19 +68,10 @@ export function generateOrganizationSchema() {
 		description:
 			'Professional website design and development for small businesses.',
 		foundingDate: '2020',
-		address: {
-			'@type': 'PostalAddress',
-			streetAddress: BUSINESS_INFO.location.streetAddress,
-			addressLocality: BUSINESS_INFO.location.city,
-			addressRegion: BUSINESS_INFO.location.stateCode,
-			postalCode: BUSINESS_INFO.location.postalCode,
-			addressCountry: 'US'
-		},
 		contactPoint: {
 			'@type': 'ContactPoint',
 			contactType: 'Customer Service',
 			email: BUSINESS_INFO.email,
-			telephone: BUSINESS_INFO.phone,
 			url: `${SITE_URL}/contact`,
 			availableLanguage: ['English']
 		},
@@ -88,49 +81,25 @@ export function generateOrganizationSchema() {
 }
 
 /**
- * Generate local business schema. Render only on routes that represent the
- * primary business entity (home, about, contact, services). Per-location
- * pages emit their own LocalBusiness via @/lib/locations.
+ * The business node for the routes that represent it (home, about, contact,
+ * services). The business works online for clients anywhere, with no
+ * storefront, street address or phone line, so it is an OnlineBusiness
+ * (a schema.org Organization subtype), not a LocalBusiness, which Google
+ * expects to have a physical address.
  */
-export function generateLocalBusinessSchema() {
+export function generateBusinessSchema() {
 	return {
 		'@context': 'https://schema.org',
-		// ProfessionalService is the schema.org LocalBusiness subtype for a
-		// service firm; it keeps every LocalBusiness property.
-		'@type': 'ProfessionalService',
+		'@type': 'OnlineBusiness',
 		'@id': BUSINESS_ID,
 		name: 'Hudson Digital Solutions',
 		url: SITE_URL,
+		logo: LOGO_URL,
 		image: LOGO_URL,
 		description:
 			'Professional website design and development for small businesses',
-		address: {
-			'@type': 'PostalAddress',
-			streetAddress: BUSINESS_INFO.location.streetAddress,
-			addressLocality: BUSINESS_INFO.location.city,
-			addressRegion: BUSINESS_INFO.location.stateCode,
-			postalCode: BUSINESS_INFO.location.postalCode,
-			addressCountry: 'US'
-		},
-		geo: {
-			'@type': 'GeoCoordinates',
-			latitude: BUSINESS_INFO.location.latitude,
-			longitude: BUSINESS_INFO.location.longitude
-		},
-		openingHoursSpecification: [
-			{
-				'@type': 'OpeningHoursSpecification',
-				dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-				opens: '09:00',
-				closes: '18:00'
-			}
-		],
-		telephone: BUSINESS_INFO.phone,
 		email: BUSINESS_INFO.email,
-		areaServed: {
-			'@type': 'AdministrativeArea',
-			name: 'Dallas-Fort Worth Metroplex'
-		},
+		areaServed: { '@type': 'Country', name: 'United States' },
 		founder: founderReference,
 		sameAs: [BUSINESS_INFO.links.facebook]
 	}
@@ -170,7 +139,7 @@ export function generateAboutPageSchema() {
 		name: 'About Hudson Digital Solutions',
 		url: `${SITE_URL}/about`,
 		description:
-			'I spent nearly a decade in revenue operations before building DFW small businesses a website that turns their reputation into booked customers.',
+			'I spent nearly a decade in revenue operations before building small businesses a website that turns their reputation into booked customers.',
 		mainEntity: { '@id': FOUNDER_ID },
 		about: { '@id': BUSINESS_ID }
 	}
@@ -201,10 +170,7 @@ export function generateServiceSchema(service: Service) {
 		description: service.description,
 		url: `${SITE_URL}/services/${service.slug}`,
 		provider: { '@id': BUSINESS_ID },
-		areaServed: {
-			'@type': 'AdministrativeArea',
-			name: 'Dallas-Fort Worth Metroplex'
-		}
+		areaServed: { '@type': 'Country', name: 'United States' }
 	}
 }
 
@@ -239,7 +205,7 @@ export function generateReviewSchema(
 	const ratings = testimonials.flatMap(t =>
 		t.rating === null ? [] : [t.rating]
 	)
-	const business: Record<string, unknown> = generateLocalBusinessSchema()
+	const business: Record<string, unknown> = generateBusinessSchema()
 	if (ratings.length > 0) {
 		const total = ratings.reduce((sum, rating) => sum + rating, 0)
 		business.aggregateRating = {

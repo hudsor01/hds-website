@@ -1,5 +1,5 @@
 /**
- * Responses for the sitemap index (/sitemap.xml) and its four section
+ * Responses for the sitemap index (/sitemap.xml) and its three section
  * children (/sitemap-<section>.xml).
  *
  * The children sit at the site root because a sitemap may only list URLs

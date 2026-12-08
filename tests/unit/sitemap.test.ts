@@ -11,7 +11,6 @@ import {
 } from '@/lib/blog'
 import { SERVICES } from '@/lib/constants/services'
 import { helpArticleDate } from '@/lib/help-articles'
-import { getAllLocationSlugs } from '@/lib/locations'
 import {
 	buildSitemapEntries,
 	loadSitemapSources,
@@ -99,7 +98,6 @@ describe('PAGE_DATES', () => {
 		'/tools',
 		'/services',
 		'/website-migration',
-		'/locations',
 		'/privacy',
 		'/terms'
 	]
@@ -131,12 +129,11 @@ describe('PAGE_DATES', () => {
 		}
 	})
 
-	it('dates every static page and every service, location and tool', () => {
+	it('dates every static page and every service and tool', () => {
 		// A new registry entry without a date fails here, before any deploy.
 		const paths = [
 			...STATIC_PATHS,
 			...SERVICES.map(service => `/services/${service.slug}`),
-			...getAllLocationSlugs().map(slug => `/locations/${slug}`),
 			...TOOLS.map(tool => tool.href)
 		]
 		for (const path of paths) {
@@ -175,9 +172,6 @@ function expectedSection(path: string): SitemapSection {
 		path === '/website-migration'
 	) {
 		return 'services'
-	}
-	if (path === '/locations' || path.startsWith('/locations/')) {
-		return 'locations'
 	}
 	return 'core'
 }
@@ -237,7 +231,6 @@ function fixtureSources(overrides: Partial<SitemapSources>): SitemapSources {
 			{ slug: 'local-seo', blogTag: 'seo' }
 		],
 		toolHrefs: [],
-		locationSlugs: [],
 		showcase: [],
 		helpCategorySlugs: [],
 		helpArticles: [],
@@ -263,19 +256,13 @@ const HAND_LISTED_PATHS = [
 	'/faq',
 	'/blog',
 	'/tools',
-	'/locations',
 	'/privacy',
 	'/terms'
 ]
 
 describe('sitemap sections', () => {
 	it('lists the sections in index order', () => {
-		expect([...SITEMAP_SECTIONS]).toEqual([
-			'blog',
-			'services',
-			'locations',
-			'core'
-		])
+		expect([...SITEMAP_SECTIONS]).toEqual(['blog', 'services', 'core'])
 	})
 
 	it('tags every no-DB entry with the section its path belongs to', async () => {
@@ -336,7 +323,6 @@ describe('sitemap no-DB URL set', () => {
 			...HAND_LISTED_PATHS,
 			...SERVICES.map(service => `/services/${service.slug}`),
 			...TOOLS.map(tool => tool.href),
-			...getAllLocationSlugs().map(slug => `/locations/${slug}`),
 			...(await getAllPosts()).map(post => `/blog/${post.slug}`),
 			...(await populatedTagSlugs()).map(slug => `/blog/tag/${slug}`),
 			...(await populatedAuthorSlugs()).map(slug => `/blog/author/${slug}`)
@@ -356,7 +342,6 @@ describe('sitemap no-DB URL set', () => {
 		const authors = await populatedAuthorSlugs()
 
 		expect(count('services')).toBe(2 + SERVICES.length)
-		expect(count('locations')).toBe(1 + getAllLocationSlugs().length)
 		expect(count('core')).toBe(8 + TOOLS.length)
 		expect(count('blog')).toBe(1 + posts.length + tags.length + authors.length)
 	})
@@ -384,11 +369,9 @@ describe('sitemap no-DB URL set', () => {
 			['/faq', 'monthly', 0.7],
 			['/blog', 'weekly', 0.8],
 			['/tools', 'monthly', 0.7],
-			['/locations', 'monthly', 0.8],
 			['/privacy', 'yearly', 0.3],
 			['/terms', 'yearly', 0.3],
 			['/tools/roi-calculator', 'monthly', 0.7],
-			['/locations/dallas', 'monthly', 0.7],
 			['/blog/tag/seo', 'weekly', 0.5],
 			['/blog/author/richard-hudson', 'weekly', 0.5]
 		]
@@ -563,8 +546,7 @@ describe('sitemap lastmod', () => {
 	it('dates hand-authored pages from PAGE_DATES', () => {
 		const entries = buildSitemapEntries(
 			fixtureSources({
-				toolHrefs: ['/tools/json-formatter'],
-				locationSlugs: ['dallas']
+				toolHrefs: ['/tools/json-formatter']
 			})
 		)
 		for (const path of [
@@ -572,8 +554,7 @@ describe('sitemap lastmod', () => {
 			'/about',
 			'/privacy',
 			'/website-migration',
-			'/tools/json-formatter',
-			'/locations/dallas'
+			'/tools/json-formatter'
 		]) {
 			expect(lastmodOf(entries, path)).toBe(pageDate(path).toISOString())
 		}
@@ -986,7 +967,6 @@ describe('sitemap XML', () => {
 		const children = [
 			{ loc: `${SITE_URL}/sitemap-blog.xml`, date: '2026-11-12' },
 			{ loc: `${SITE_URL}/sitemap-services.xml`, date: '2026-11-15' },
-			{ loc: `${SITE_URL}/sitemap-locations.xml`, date: '2026-11-14' },
 			{ loc: `${SITE_URL}/sitemap-core.xml`, date: '2026-11-16' }
 		].map(({ loc, date }) => ({
 			loc,
@@ -1041,7 +1021,6 @@ type SitemapRoute = { GET: () => Promise<Response> }
 const CHILD_ROUTES: Record<SitemapSection, () => Promise<SitemapRoute>> = {
 	blog: () => import('@/app/sitemap-blog.xml/route'),
 	services: () => import('@/app/sitemap-services.xml/route'),
-	locations: () => import('@/app/sitemap-locations.xml/route'),
 	core: () => import('@/app/sitemap-core.xml/route')
 }
 
@@ -1112,7 +1091,6 @@ describe('sitemap routes', () => {
 		expect(locsOf(xml)).toEqual([
 			`${SITE_URL}/sitemap-blog.xml`,
 			`${SITE_URL}/sitemap-services.xml`,
-			`${SITE_URL}/sitemap-locations.xml`,
 			`${SITE_URL}/sitemap-core.xml`
 		])
 	})

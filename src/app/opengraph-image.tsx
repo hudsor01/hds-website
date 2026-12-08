@@ -81,7 +81,7 @@ export default async function OGImage() {
 				}}
 			>
 				<div>hudsondigitalsolutions.com</div>
-				<div>Dallas-Fort Worth · TX</div>
+				<div>Small business websites</div>
 			</div>
 		</div>,
 		{ ...size }

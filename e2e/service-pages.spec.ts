@@ -10,8 +10,8 @@
 import { expect, test } from '@playwright/test'
 
 const SERVICE_PAGES = [
-	{ slug: 'web-design', heading: /Website Design for Dallas-Fort Worth/i },
-	{ slug: 'local-seo', heading: /Local SEO for Dallas-Fort Worth/i },
+	{ slug: 'web-design', heading: /Website Design for Small Businesses/i },
+	{ slug: 'local-seo', heading: /Local SEO for Small Businesses/i },
 	{ slug: 'booking-payments', heading: /Online Booking, Payments/i }
 ]
 

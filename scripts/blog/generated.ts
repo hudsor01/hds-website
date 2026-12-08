@@ -14,7 +14,6 @@ import { Marked } from 'marked'
 import { BLOG_TAGS } from '@/lib/constants/blog'
 import { ROUTES, TOOL_ROUTES } from '@/lib/constants/routes'
 import { SERVICES } from '@/lib/constants/services'
-import { LOCATIONS } from '@/lib/locations'
 import { type ParsedPost, type Violation, validatePost } from './lib'
 import { countCommaBeforeAnd, findAiTells } from './voice'
 
@@ -67,14 +66,13 @@ export function generatedToParsed(post: GeneratedPost): ParsedPost {
 
 /**
  * Every internal path a generated post may link to: the fixed pages, each
- * tool, service and location page, every tag page and the given live posts.
+ * tool and service page, every tag page and the given live posts.
  */
 export function siteLinkTargets(postSlugs: Iterable<string>): Set<string> {
 	const paths = new Set<string>([
 		...Object.values(ROUTES),
 		...Object.values(TOOL_ROUTES),
 		...SERVICES.map(s => `/services/${s.slug}`),
-		...LOCATIONS.map(l => `/locations/${l.slug}`),
 		...BLOG_TAGS.map(t => `/blog/tag/${t.slug}`)
 	])
 	for (const slug of postSlugs) {

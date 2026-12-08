@@ -1,12 +1,12 @@
-import { Clock, Mail, Phone } from 'lucide-react'
+import { Clock, Mail } from 'lucide-react'
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import { JsonLd } from '@/components/utilities/JsonLd'
 import { BUSINESS_INFO } from '@/lib/constants/business'
 import { buildMetadata } from '@/lib/seo-config'
 import {
+	generateBusinessSchema,
 	generateContactPageSchema,
-	generateLocalBusinessSchema,
 	toJsonLdGraph
 } from '@/lib/seo-utils'
 
@@ -37,15 +37,6 @@ function ContactFormSkeleton() {
 	)
 }
 
-function ServiceMapSkeleton() {
-	return (
-		<div
-			className="aspect-video max-w-3xl mx-auto rounded-xl bg-muted animate-pulse"
-			aria-hidden="true"
-		/>
-	)
-}
-
 // next/dynamic in a Server Component cannot use `ssr: false` (Next.js 16),
 // so we rely on its module-level code-splitting only — the skeleton fires
 // on the client during chunk download. The previous wrapping <Suspense>
@@ -54,23 +45,13 @@ const ContactForm = dynamic(() => import('@/components/forms/ContactForm'), {
 	loading: () => <ContactFormSkeleton />
 })
 
-// react-simple-maps + d3-geo + topojson-client. Code-split via dynamic
-// import; full SSR pass keeps content in HTML for crawlers.
-const ServiceAreaMapWrapper = dynamic(
-	() =>
-		import('@/components/utilities/ServiceAreaMapWrapper').then(
-			m => m.ServiceAreaMapWrapper
-		),
-	{ loading: () => <ServiceMapSkeleton /> }
-)
-
 export default function ContactPage() {
 	return (
 		<div className="min-h-screen bg-background">
 			<JsonLd
 				data={toJsonLdGraph([
 					generateContactPageSchema(),
-					generateLocalBusinessSchema()
+					generateBusinessSchema()
 				])}
 			/>
 
@@ -183,27 +164,6 @@ export default function ContactPage() {
 											</a>
 										</div>
 									</div>
-									{BUSINESS_INFO.phone && (
-										<div className="flex items-start gap-4">
-											<div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0">
-												<Phone
-													className="w-4 h-4 text-accent"
-													aria-hidden="true"
-												/>
-											</div>
-											<div>
-												<p className="font-semibold text-foreground text-sm">
-													Phone
-												</p>
-												<a
-													href={`tel:${BUSINESS_INFO.phone.replace(/\D/g, '')}`}
-													className="text-xs text-muted-foreground hover:text-accent-text transition-colors"
-												>
-													{BUSINESS_INFO.phone}
-												</a>
-											</div>
-										</div>
-									)}
 									<div className="flex items-start gap-4">
 										<div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0">
 											<Clock
@@ -227,32 +187,6 @@ export default function ContactPage() {
 							</div>
 						</div>
 					</div>
-				</div>
-			</section>
-
-			{/* Service Area Section */}
-			<section className="py-section-sm bg-card">
-				<div className="container-wide">
-					<div className="text-center mb-10">
-						<p className="text-eyebrow mb-3">Service Area</p>
-						{/* Brand positioning resolved in favor of the canonical
-						    LocalBusiness JSON-LD areaServed ("Dallas-Fort Worth
-						    Metroplex" in seo-utils.ts:61-99) and the canonical
-						    site-wide metadata title ("Dallas-Fort Worth Web Design"
-						    in app/layout.tsx + opengraph-image.tsx). Audit #248
-						    flagged the prior "Nationwide" claim as conflicting with
-						    those signals and with the site's TX-headquartered
-						    address (1301 Cherry Hill Ln, Lewisville, TX 75067). */}
-						<h2 className="text-h1 text-foreground mb-comfortable text-balance">
-							Based in Dallas-Fort Worth. Working across the South.
-						</h2>
-						<p className="text-lead text-muted-foreground max-w-2xl mx-auto">
-							I work local-first in the DFW metroplex and remote across TX, FL,
-							GA, OK and the states around them.
-						</p>
-					</div>
-
-					<ServiceAreaMapWrapper className="max-w-3xl mx-auto" />
 				</div>
 			</section>
 		</div>

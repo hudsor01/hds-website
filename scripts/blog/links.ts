@@ -2,9 +2,8 @@
  * Inbound link report (LINK-01): for every published post, the qualifying
  * links from other posts (see lib.ts qualifies), whether a service page shows
  * it as a related-post card and any hand-written links to it from the service
- * and location pages. Report only: link counts never fail it. It still exits 1
- * when a post fails validation or compile, or when a service or location
- * source path is missing, because the report would be wrong. Enforcement
+ * pages. Report only: link counts never fail it. It still exits 1 when a post
+ * fails validation or compile, or when a service source path is missing, because the report would be wrong. Enforcement
  * lives in blog:build and blog:validate.
  *   bun run blog:links                 # table on stdout, summary on stderr
  *   bun run blog:links > file.md       # captures only the report
@@ -22,7 +21,6 @@ const SERVICE_SOURCES = [
 	'src/app/(public)/services',
 	'src/lib/constants/services.ts'
 ]
-const LOCATION_SOURCES = ['src/lib/locations', 'src/app/(public)/locations']
 const BLOG_HREF_RE = /\/blog\/[^\s"'`)<>]+/g
 const HEADER = [
 	'slug',
@@ -31,8 +29,7 @@ const HEADER = [
 	'state',
 	'sources',
 	'service card',
-	'service links',
-	'location links'
+	'service links'
 ]
 
 function table(header: string[], rows: string[][]): string[] {
@@ -101,7 +98,6 @@ function main(): void {
 		}
 	}
 	const serviceLinks = pageLinks(SERVICE_SOURCES)
-	const locationLinks = pageLinks(LOCATION_SOURCES)
 
 	const published = posts
 		.filter(p => p.data.published === true)
@@ -123,8 +119,7 @@ function main(): void {
 		live ? 'live' : `held until ${post.data.publishedAt}`,
 		sources.length > 0 ? sources.join(', ') : '-',
 		serviceCards.get(post.slug)?.join(', ') ?? '-',
-		String(serviceLinks.get(post.slug) ?? 0),
-		String(locationLinks.get(post.slug) ?? 0)
+		String(serviceLinks.get(post.slug) ?? 0)
 	])
 
 	const bucket = (match: (n: number) => boolean, live?: boolean): number =>

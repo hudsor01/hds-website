@@ -50,13 +50,13 @@ export const SERVICES: readonly Service[] = [
 		serviceType: 'Web design',
 		description:
 			'A professional website built for your business from scratch: clean custom design, mobile-ready and fast. Comes with an admin panel so you control your content without calling a developer.',
-		headline: 'Website Design for Dallas-Fort Worth Small Businesses',
-		metaTitle: 'Small Business Web Design in DFW | Hudson Digital',
+		headline: 'Website Design for Small Businesses',
+		metaTitle: 'Small Business Web Design | Hudson Digital',
 		metaDescription:
-			'Custom website design for Dallas-Fort Worth small businesses: mobile-first, fast and built to bring in calls. Priced per project after a free plan call.',
+			'Custom website design for small businesses: mobile-first, fast and built to bring in calls. Priced per project after a free plan call.',
 		overviewHeading: 'What does a small business website need to do?',
 		overview: [
-			'It has to bring in work. I design and build custom websites for small businesses across Dallas-Fort Worth, built around the one thing the site exists for: getting a customer to call, book or buy. No template stretched to fit.',
+			'It has to bring in work. I design and build custom websites for small businesses, built around the one thing the site exists for: getting a customer to call, book or buy. No template stretched to fit.',
 			'A simple site usually takes 1 to 4 weeks. Add an online store or booking and it runs 8 to 12 weeks. Bigger builds with custom features take 3 to 6 months. I price every project after a free website plan call, once I know what it will take.'
 		],
 		included: [
@@ -112,13 +112,13 @@ export const SERVICES: readonly Service[] = [
 		serviceType: 'Local search engine optimization',
 		description:
 			'A great website only works if customers can find it. I build in the SEO, speed and local-search details that put your business in front of the people already searching for what you do.',
-		headline: 'Local SEO for Dallas-Fort Worth Businesses',
+		headline: 'Local SEO for Small Businesses',
 		metaTitle: 'Local SEO and Google Business Profile Setup | Hudson Digital',
 		metaDescription:
-			'Local SEO for Dallas-Fort Worth small businesses: Google Business Profile setup, fast pages and search-ready structure so nearby customers find you.',
+			'Local SEO for small businesses: Google Business Profile setup, fast pages and search-ready structure so nearby customers find you.',
 		overviewHeading: 'How do local customers find your business?',
 		overview: [
-			'They search. When someone in Dallas-Fort Worth looks up what you do, local SEO decides whether your business shows up or your competitor does. A great website only works if people can find it.',
+			'They search. When someone near you looks up what you do, local SEO decides whether your business shows up or your competitor does. A great website only works if people can find it.',
 			'I build the search basics into every site: fast pages, clean structure, schema markup, a sitemap and a Google Business Profile set up the right way. For deep ongoing content and link building, I can point you to partners I trust.'
 		],
 		included: [
@@ -152,7 +152,7 @@ export const SERVICES: readonly Service[] = [
 			{
 				question: 'Is SEO included with a new website?',
 				answer:
-					'Yes. Every site I build is set up to be found: clean code, fast load times, meta tags, schema markup and a sitemap. Local SEO so DFW customers find you on Google is part of the work.'
+					'Yes. Every site I build is set up to be found: clean code, fast load times, meta tags, schema markup and a sitemap. Local SEO so nearby customers find you on Google is part of the work.'
 			},
 			{
 				question: 'Do you do ongoing content or link building?',
@@ -177,7 +177,7 @@ export const SERVICES: readonly Service[] = [
 		headline: 'Online Booking, Payments and Lead Follow-Up',
 		metaTitle: 'Booking and Payments for Small Business | Hudson Digital',
 		metaDescription:
-			'Online booking, Stripe payments, calendar sync and automatic lead follow-up for Dallas-Fort Worth small businesses, wired into your website and CRM.',
+			'Online booking, Stripe payments, calendar sync and automatic lead follow-up for small businesses, wired into your website and CRM.',
 		overviewHeading: 'Why wire booking and payments into your website?',
 		overview: [
 			'So visits turn into revenue without you picking up the phone. Customers book a time, pay a deposit or the full amount and get a confirmation, day or night.',

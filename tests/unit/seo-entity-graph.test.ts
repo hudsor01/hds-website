@@ -11,9 +11,9 @@ import { buildLlmsTxt } from '@/lib/llms-txt'
 import {
 	generateAboutPageSchema,
 	generateAuthorSchema,
+	generateBusinessSchema,
 	generateContactPageSchema,
 	generateFounderSchema,
-	generateLocalBusinessSchema,
 	generateOrganizationSchema,
 	generateServiceSchema,
 	generateWebsiteSchema,
@@ -24,17 +24,21 @@ const BUSINESS_ID = 'https://hudsondigitalsolutions.com/#localbusiness'
 const FOUNDER_ID = 'https://hudsondigitalsolutions.com/about#founder'
 
 describe('entity graph', () => {
-	test('the business is a ProfessionalService with a stable @id and its founder', () => {
-		const business = generateLocalBusinessSchema()
-		expect(business['@type']).toBe('ProfessionalService')
+	test('the business is an OnlineBusiness with a stable @id and its founder', () => {
+		const business = generateBusinessSchema()
+		expect(business['@type']).toBe('OnlineBusiness')
 		expect(business['@id']).toBe(BUSINESS_ID)
 		expect(business.founder['@id']).toBe(FOUNDER_ID)
 	})
 
-	test('opening hours match the contact page: weekdays 9am to 6pm', () => {
-		const [hours] = generateLocalBusinessSchema().openingHoursSpecification
-		expect(hours).toMatchObject({ opens: '09:00', closes: '18:00' })
-		expect(hours?.dayOfWeek).toHaveLength(5)
+	test('no node claims a street address, phone or map position', () => {
+		const nodes = JSON.stringify([
+			generateBusinessSchema(),
+			generateOrganizationSchema()
+		])
+		for (const key of ['address', 'telephone', 'geo', 'streetAddress']) {
+			expect(nodes).not.toContain(`"${key}"`)
+		}
 	})
 
 	test('the site-wide organization is the same entity and names the founder', () => {
@@ -82,7 +86,7 @@ describe('entity graph', () => {
 
 	test('toJsonLdGraph keeps one outer @context and strips it from nodes', () => {
 		const graph = toJsonLdGraph([
-			generateLocalBusinessSchema(),
+			generateBusinessSchema(),
 			generateFounderSchema()
 		])
 		expect(graph['@context']).toBe('https://schema.org')
@@ -95,7 +99,7 @@ describe('entity graph', () => {
 
 	test('structured data text has no em or en dashes', () => {
 		const all = JSON.stringify([
-			generateLocalBusinessSchema(),
+			generateBusinessSchema(),
 			generateOrganizationSchema(),
 			generateFounderSchema(),
 			generateAboutPageSchema(),
@@ -197,7 +201,7 @@ describe('llms.txt', () => {
 
 	test('carries the real contact details and no em or en dashes', () => {
 		expect(txt).toContain(BUSINESS_INFO.email)
-		expect(txt).toContain(BUSINESS_INFO.phone)
+		expect(txt).not.toMatch(/\(\d{3}\) \d{3}-\d{4}|Cherry Hill/)
 		expect(txt).not.toMatch(/[–—]/)
 	})
 })

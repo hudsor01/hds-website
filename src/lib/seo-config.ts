@@ -4,7 +4,7 @@
  * Next.js merges metadata one top-level key at a time: a page that sets
  * `openGraph` replaces the root layout's whole `openGraph`, and a page that
  * sets no `twitter` inherits the root's homepage title. Hand-rolled metadata
- * drifted into exactly that (shares of /tools/*, /contact and /locations/*
+ * drifted into exactly that (shares of /tools/*, /contact and city pages
  * showed the homepage title on X, /privacy and tag pages on Facebook), so
  * every public page builds its metadata here and always emits a matching
  * canonical, Open Graph and Twitter block.

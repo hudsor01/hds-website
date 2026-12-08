@@ -4,7 +4,6 @@ import {
 	Code2,
 	Eye,
 	Lightbulb,
-	Phone,
 	Rocket,
 	Settings,
 	ShieldCheck,
@@ -15,12 +14,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { JsonLd } from '@/components/utilities/JsonLd'
-import { BUSINESS_INFO } from '@/lib/constants/business'
 import { buildMetadata } from '@/lib/seo-config'
 import {
 	generateAboutPageSchema,
+	generateBusinessSchema,
 	generateFounderSchema,
-	generateLocalBusinessSchema,
 	toJsonLdGraph
 } from '@/lib/seo-utils'
 
@@ -28,10 +26,10 @@ import {
 export const metadata: Metadata = buildMetadata({
 	title: 'Web Designer Who Gets Small Business | Hudson Digital',
 	description:
-		'I spent nearly a decade in revenue operations before building websites. Now I build DFW small businesses a site that brings in real customers.',
+		'I spent nearly a decade in revenue operations before building websites. Now I build small businesses a site that brings in real customers.',
 	path: '/about',
 	socialDescription:
-		'Former revenue operations operator who builds DFW small businesses a website that brings in real customers instead of sitting there as a brochure.'
+		'Former revenue operations operator who builds small businesses a website that brings in real customers instead of sitting there as a brochure.'
 })
 
 // Hardcoded "Sarah Mitchell" + "Marcus Holt" testimonials were dropped
@@ -50,7 +48,7 @@ export default function AboutPage() {
 				data={toJsonLdGraph([
 					generateAboutPageSchema(),
 					generateFounderSchema(),
-					generateLocalBusinessSchema()
+					generateBusinessSchema()
 				])}
 			/>
 
@@ -71,8 +69,8 @@ export default function AboutPage() {
 					</h1>
 					<p className="text-lead text-muted-foreground max-w-2xl mx-auto mt-6">
 						I spent nearly a decade in revenue operations before I built
-						websites. Now I build DFW small businesses a site that earns its
-						keep and does justice to the reputation you already have.
+						websites. Now I build small businesses a site that earns its keep
+						and does justice to the reputation you already have.
 					</p>
 				</div>
 			</section>
@@ -308,7 +306,7 @@ export default function AboutPage() {
 							</p>
 
 							<p className="text-base">
-								I kept seeing great DFW businesses with glowing reviews and no
+								I kept seeing great small businesses with glowing reviews and no
 								website, or one so dated it was costing them customers. That is
 								the gap I fill. Hudson Digital Solutions exists to fix it:{' '}
 								<strong className="text-accent-text">
@@ -443,15 +441,6 @@ export default function AboutPage() {
 								<Button asChild variant="outline-strong" size="xl">
 									<Link href="/services">View Services</Link>
 								</Button>
-
-								{BUSINESS_INFO.phone && (
-									<Button asChild variant="outline-strong" size="xl">
-										<a href={`tel:${BUSINESS_INFO.phone.replace(/\D/g, '')}`}>
-											<Phone className="w-5 h-5" />
-											{BUSINESS_INFO.phone}
-										</a>
-									</Button>
-								)}
 							</div>
 						</div>
 					</div>
