@@ -12,7 +12,7 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2024-12-01'
-updatedAt: '2026-11-24'
+updatedAt: '2026-12-08'
 published: true
 featured: true
 featureImage: ''
@@ -35,7 +35,7 @@ Every one of those matters. None of them tells you whether the site is paying fo
 
 A site can pass that whole list and still lose most of the people who land on it. The headline says "Welcome to our website." The phone number is an image you can't tap. The form asks for nine fields. The submission lands in a shared inbox nobody checks until Tuesday. Technically, it all works. Practically, it's a brochure with a URL.
 
-The other problem is that "just works" is invisible. You can't see the visitor who left after four seconds because they couldn't tell if you serve Plano. You only see the leads that made it through, so the site always looks better than it is. [Five signs your website is costing you customers](/blog/5-signs-your-website-is-costing-you-customers) pairs each hidden leak with a check you can run yourself.
+The other problem is that "just works" is invisible. You can't see the visitor who left after four seconds because they couldn't tell if you serve their area. You only see the leads that made it through, so the site always looks better than it is. [Five signs your website is costing you customers](/blog/5-signs-your-website-is-costing-you-customers) pairs each hidden leak with a check you can run yourself.
 
 ## The Question I Ask Instead
 
@@ -119,4 +119,4 @@ Either way, decide with numbers. My [ROI calculator](/tools/roi-calculator) lets
 
 A website that just works keeps the lights on. A website that generates leads keeps the calendar full. You can prove it because every lead has a source and a timestamp.
 
-That's the kind of site I build for small businesses across Dallas-Fort Worth: fast, easy to act on from a phone and wired into the systems that make sure nobody falls through the cracks. If you want a second set of eyes on yours, [get in touch](/contact) and tell me what you're seeing. I'll tell you plainly whether it needs a tune-up or a rebuild.
+That's the kind of site I build for small businesses: fast, easy to act on from a phone and wired into the systems that make sure nobody falls through the cracks. If you want a second set of eyes on yours, [get in touch](/contact) and tell me what you're seeing. I'll tell you plainly whether it needs a tune-up or a rebuild.

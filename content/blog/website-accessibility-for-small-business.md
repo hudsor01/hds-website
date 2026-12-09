@@ -11,7 +11,7 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2026-11-17'
-updatedAt: '2026-11-17'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -26,7 +26,7 @@ This post covers why it matters, the checks you can run yourself in about 20 min
 
 ## Why Website Accessibility Is a Revenue Issue
 
-Think about who visits a plumber's site in Plano or a med spa in Southlake. Some of them are older and zoom their browser to 200% because the default text is too small. Some are colorblind. Some have a tremor and use the keyboard instead of a mouse. Some are blind and use a screen reader that reads the page out loud. Plenty are just standing in a bright parking lot squinting at a phone with the brightness down.
+Think about who visits a plumber's site or a med spa's site. Some of them are older and zoom their browser to 200% because the default text is too small. Some are colorblind. Some have a tremor and use the keyboard instead of a mouse. Some are blind and use a screen reader that reads the page out loud. Plenty are just standing in a bright parking lot squinting at a phone with the brightness down.
 
 Every one of those people is a potential customer with money to spend. When your site fights them, they call the next company on the list.
 
@@ -54,7 +54,7 @@ I'm not telling you this to scare you. I'm telling you because the cheapest defe
 
 WCAG stands for Web Content Accessibility Guidelines. It's published by the W3C, the group that sets web standards. The current version is 2.2, which builds on 2.1 and adds several new success criteria. It's organized around four principles. People have to be able to perceive the content, operate the controls and understand what they're reading. The code also has to hold up across browsers and assistive technology like screen readers.
 
-You don't need to read the whole spec. Level AA is the target most businesses aim for. The checks below cover the failures I see most often on small business sites around DFW.
+You don't need to read the whole spec. Level AA is the target most businesses aim for. The checks below cover the failures I see most often on small business sites.
 
 ## The 20-Minute Accessibility Check
 
@@ -115,7 +115,7 @@ My take from the systems side: an overlay is a dashboard that reports green whil
 
 ## What Fixing It Actually Looks Like
 
-For most small business sites, the work isn't dramatic. It's a pass through the templates to fix heading order, add real alt text, tighten contrast in the color palette, label every form field and make focus states visible. On a well-built site, that's a modest project. On a cluttered template site with a page builder stacked on top of plugins, it can be cheaper to rebuild than to patch. If you end up comparing designers for that rebuild, ask each one how they handle accessibility; my guide on [how to choose a web designer in DFW](/blog/how-to-choose-a-web-designer-in-dfw) lists the other questions worth asking.
+For most small business sites, the work isn't dramatic. It's a pass through the templates to fix heading order, add real alt text, tighten contrast in the color palette, label every form field and make focus states visible. On a well-built site, that's a modest project. On a cluttered template site with a page builder stacked on top of plugins, it can be cheaper to rebuild than to patch. If you end up comparing designers for that rebuild, ask each one how they handle accessibility; my guide on [how to choose a web designer](/blog/how-to-choose-a-web-designer) lists the other questions worth asking.
 
 Then keep it fixed. Accessibility breaks the same way tracking breaks: someone uploads a new photo without alt text, adds a new form, drops in a third-party widget. Put a quick check into your normal routine, the same way you'd review a [website performance audit checklist](/blog/website-performance-audit-checklist-small-business) every quarter.
 

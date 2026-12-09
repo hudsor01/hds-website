@@ -20,13 +20,13 @@ readingTime: 0
 
 Most owners pick their business email once and never think about it again. That's fine until a new hire needs a shared calendar, a customer opens a spreadsheet that won't render or the CRM refuses to log a single email. Google Workspace vs Microsoft 365 is the decision under all of that. Both put email on your own domain. Both include a calendar, cloud storage and video calls. They still feel very different to run day to day. The wrong pick costs hours every week in small frictions nobody tracks.
 
-Every CRM I ever worked in sat on top of somebody's inbox. Here's how I'd choose for a small team in Dallas-Fort Worth, without the sales pitch from either side.
+Every CRM I ever worked in sat on top of somebody's inbox. Here's how I'd choose for a small team, without the sales pitch from either side.
 
 ## First, Get Off the Free Address
 
 Before the comparison, the bigger mistake. If your truck, your yard sign or your business card says `smithroofing@gmail.com` or a Yahoo address, fix that first. Either platform below is a huge step up.
 
-Here's why it costs you. Anyone can create a free Gmail account in two minutes with any name they like. A quote from a free address looks exactly like the scam emails they delete every day. When a homeowner in McKinney gets two bids, one from `mike@mikesroofingdfw.com` and one from `mikesroofing1987@yahoo.com`, the first one reads like a company. The second reads like a guy.
+Here's why it costs you. Anyone can create a free Gmail account in two minutes with any name they like. A quote from a free address looks exactly like the scam emails they delete every day. When a homeowner gets two bids, one from `mike@mikesroofing.com` and one from `mikesroofing1987@yahoo.com`, the first one reads like a company. The second reads like a guy.
 
 It also breaks your tools. Yahoo publishes a strict email policy that tells other inboxes to reject mail claiming to be from yahoo.com unless Yahoo's own servers sent it. So when your invoicing app or CRM tries to send "from" your Yahoo address, a lot of that mail never arrives. You can't fix that, because you don't own yahoo.com. You do own your domain.
 
@@ -126,9 +126,9 @@ When you compare, price it like an operator:
 
 ## A Quick Way to Decide
 
-Say a Plano HVAC company has four techs in the field, one office manager and an owner who quotes from his phone. Nobody touches desktop Excel. That's a Google Workspace shop.
+Say an HVAC company has four techs in the field, one office manager and an owner who quotes from his phone. Nobody touches desktop Excel. That's a Google Workspace shop.
 
-Now say a Fort Worth accounting practice has five staff who live in Excel and swap Word documents with clients all day. That's Microsoft 365, on a plan with desktop apps.
+Now say an accounting practice has five staff who live in Excel and swap Word documents with clients all day. That's Microsoft 365, on a plan with desktop apps.
 
 Most teams fall clearly on one side once they answer three questions. Where does the team work, browser or desktop? What file formats do customers and vendors send? Who's going to run the admin console? Answer those honestly and the choice mostly makes itself.
 

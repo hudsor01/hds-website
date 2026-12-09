@@ -1,13 +1,12 @@
 ---
-title: How to Choose a Web Designer in DFW
-slug: how-to-choose-a-web-designer-in-dfw
+title: How to Choose a Web Designer for Your Small Business
+slug: how-to-choose-a-web-designer
 excerpt: >-
-  Before you hire a web designer in Dallas-Fort Worth, ask who owns the site,
-  what happens after launch, how pricing works and which red flags to avoid.
+  Before you hire a web designer for your small business, ask who owns the
+  site, what happens after launch, how pricing works and which red flags to avoid.
 targetKeyword: web designer
 pillar: 8
 tags:
-  - dallas-fort-worth
   - web-design
   - small-business
 author: richard-hudson
@@ -19,7 +18,7 @@ featureImage: ''
 readingTime: 0
 ---
 
-Finding a web designer in Dallas-Fort Worth is easy. Finding the right one is where owners get burned. Search "web designer near me" from Frisco or Fort Worth and you get a wall of agencies, freelancers and builder resellers who all promise a beautiful site. Beautiful is the floor. What you actually need to know is who controls the site when the project ends, what it costs to keep running and whether it will make your phone ring.
+Finding a web designer is easy. Finding the right one is where owners get burned. Search "web designer near me" and you get a wall of agencies, freelancers and builder resellers who all promise a beautiful site. Beautiful is the floor. What you actually need to know is who controls the site when the project ends, what it costs to keep running and whether it will make your phone ring.
 
 I spent nearly a decade in revenue operations before I built websites. I worked inside Salesforce, HubSpot, Power BI and Workato. The habit that stuck with me is simple: judge a system by what it does after go-live. A website is a system.
 
@@ -50,7 +49,7 @@ Launch day is the start of the expensive part. Software needs updates. Forms bre
 
 Ask every web designer you interview what the first ninety days after launch look like. Good answers are specific: who you call, how fast they respond, what a monthly plan includes and what gets billed hourly. Bad answers sound like "we'll be around if you need anything." Whether you need a monthly plan at all is a separate call, covered in [when a retainer beats a one-time build](/blog/website-retainer-vs-one-time-build).
 
-Then ask what you can change yourself. If updating your holiday hours takes a support ticket and a two-day wait, you'll stop updating your site. A stale site in a market as crowded as DFW is a slow leak. Your competitor in Plano posts this week's special while yours still shows last spring's promo.
+Then ask what you can change yourself. If updating your holiday hours takes a support ticket and a two-day wait, you'll stop updating your site. A stale site is a slow leak. Your competitor posts this week's special while yours still shows last spring's promo.
 
 Maintenance isn't a scam. It should be itemized, though. I broke down the real line items in [website maintenance costs explained](/blog/website-maintenance-costs-explained) so you can tell a fair retainer from padding.
 
@@ -76,7 +75,7 @@ A designer who thinks in revenue will talk about form tracking, call tracking an
 
 Price alone tells you very little. Structure tells you a lot.
 
-You'll run into three common models around the Metroplex:
+You'll run into three common models:
 
 1. **Fixed project price.** You pay a set amount for a defined scope. Clear, as long as the scope is written down.
 2. **Hourly.** Fine for small fixes. Risky for a full build unless there's a cap.
@@ -117,7 +116,7 @@ Need something to compare against? The free [contract generator](/tools/contract
 
 ## What a Good Fit Looks Like
 
-The best web designer for your business asks you more questions than you ask them. They want to know how leads come in today, what happens after someone submits a form, which services make you the most money and which parts of the metro you serve. A tile contractor in McKinney and a small law office in downtown Fort Worth need very different sites. A good designer can explain why.
+The best web designer for your business asks you more questions than you ask them. They want to know how leads come in today, what happens after someone submits a form, which services make you the most money and which areas you serve. A tile contractor and a small downtown law office need very different sites. A good designer can explain why.
 
 They also tell you no. Ask for an autoplay video slider on the homepage and a good partner pushes back, then explains what it will cost you in speed.
 

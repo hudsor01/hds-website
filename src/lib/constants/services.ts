@@ -247,7 +247,6 @@ const TAG_TO_SERVICE: Record<string, Service['slug']> = {
 	'website-performance': 'web-design',
 	seo: 'local-seo',
 	'local-marketing': 'local-seo',
-	'dallas-fort-worth': 'local-seo',
 	'business-automation': 'booking-payments',
 	'conversion-optimization': 'booking-payments'
 }

@@ -93,7 +93,7 @@ Not every move needs an expert. Here's my honest split.
 
 A small site with a few dozen URLs, a careful owner and a free weekend can be moved with the checklist. Make the URL map, set the redirects, verify both sites in Search Console, submit the sitemap and watch the reports for a few weeks. If you're organized, you can do this.
 
-Hire it out when the site has years of URLs behind it, runs paid ads, takes bookings or payments, feeds leads into a CRM or ranks for terms that bring in real jobs. That's where one missed redirect or one broken form costs more than the help would have. Picture a Fort Worth roofing company with hundreds of old blog and city pages, an ad account and a booking widget. That move has too many moving parts for a weekend.
+Hire it out when the site has years of URLs behind it, runs paid ads, takes bookings or payments, feeds leads into a CRM or ranks for terms that bring in real jobs. That's where one missed redirect or one broken form costs more than the help would have. Picture a roofing company with hundreds of old blog and city pages, an ad account and a booking widget. That move has too many moving parts for a weekend.
 
 If the move comes with a rebuild, the new site is its own cost. [Estimate the website cost first](/blog/how-to-estimate-website-cost) so you know what the build should run on the market before anyone bundles it with the migration.
 

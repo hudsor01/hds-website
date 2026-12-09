@@ -3,7 +3,7 @@ title: 'How I Build Fast Websites: The Stack'
 slug: how-we-build-fast-websites-the-stack
 excerpt: >-
   I engineer fast websites built on measurable revenue systems, not static
-  brochures. DFW businesses get speed that converts visitors into booked
+  brochures. Small businesses get speed that converts visitors into booked
   appointments.
 targetKeyword: fast websites
 pillar: 10
@@ -11,7 +11,7 @@ tags:
   - web-development
 author: richard-hudson
 publishedAt: '2026-06-19'
-updatedAt: '2026-11-27'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -23,9 +23,9 @@ Most local businesses treat a website like a digital billboard instead of a reve
 
 ## Why Core Web Vitals Matter Less Than Conversion Velocity
 
-Google still pushes Core Web Vitals and they count as a page experience signal in search. They do not pay your payroll. Picture a roofing company in Plano sitting on a beautifully designed site that loads in 3.2 seconds while its competitors book calls through a stripped down, sub second interface. The design does not win the work. The routing speed does. When a prospect lands on your page from a Facebook ad or a Google search, they give you a few seconds before their thumb scrolls to the next result. If your stack forces them to wait for heavy JavaScript bundles or unoptimized images, you just handed a qualified lead to the business down the street.
+Google still pushes Core Web Vitals and they count as a page experience signal in search. They do not pay your payroll. Picture a roofing company sitting on a beautifully designed site that loads in 3.2 seconds while its competitors book calls through a stripped down, sub second interface. The design does not win the work. The routing speed does. When a prospect lands on your page from a Facebook ad or a Google search, they give you a few seconds before their thumb scrolls to the next result. If your stack forces them to wait for heavy JavaScript bundles or unoptimized images, you just handed a qualified lead to the business down the street.
 
-I treat page load time as a conversion constraint, not an aesthetic goal. That means I strip out every third party script that does not directly track a lead or process a payment. I defer non critical CSS, inline the above fold styles and serve images in WebP or AVIF formats. I serve static assets from a CDN edge, route API calls through edge functions and keep the main thread clear for user interaction. The result is a site that renders fast on a 4G connection in Fort Worth and loads just as fast for an investor reviewing your proposal at a Dallas airport lounge.
+I treat page load time as a conversion constraint, not an aesthetic goal. That means I strip out every third party script that does not directly track a lead or process a payment. I defer non critical CSS, inline the above fold styles and serve images in WebP or AVIF formats. I serve static assets from a CDN edge, route API calls through edge functions and keep the main thread clear for user interaction. The result is a site that renders fast on a 4G connection and loads just as fast for an investor reviewing your proposal at an airport lounge.
 
 ## The Stack I Actually Ship
 
@@ -54,10 +54,10 @@ I hit 95% forecast accuracy in revenue operations by refusing to ignore numbers 
 
 People always ask how much a custom site runs. I give them the hard truth upfront because hidden fees destroy margins faster than bad code. A template site from a big agency looks cheap until you need to change a single field and they bill you for the privilege. Every build is priced to what you actually need, so the number comes down to page count, custom integrations and timeline. That price includes full source code ownership, environment parity from staging to production and a documented runbook your internal team can follow. Maintenance stays lean because I automate backups, monitor dependency updates and patch security vulnerabilities through CI/CD pipelines instead of manual server access.
 
-You can get a planning range for your project before anyone writes a single line of logic. Run my [cost estimator](/tools/cost-estimator) to get an illustrative cost range, a planning timeline and an optional monthly maintenance figure based on your page count and the features you pick. It's a planning model, not a quote. When you compare that to the visitors a bloated template site loses before the page even paints, the math writes itself. Fast websites pay for themselves through higher conversion rates and lower support ticket volume. Say you run a contracting company in Arlington with a five megabyte homepage. Cutting it down does not require hiring more sales reps. The same traffic just reaches your form faster.
+You can get a planning range for your project before anyone writes a single line of logic. Run my [cost estimator](/tools/cost-estimator) to get an illustrative cost range, a planning timeline and an optional monthly maintenance figure based on your page count and the features you pick. It's a planning model, not a quote. When you compare that to the visitors a bloated template site loses before the page even paints, the math writes itself. Fast websites pay for themselves through higher conversion rates and lower support ticket volume. Say you run a contracting company with a five megabyte homepage. Cutting it down does not require hiring more sales reps. The same traffic just reaches your form faster.
 
 ## How I Start Your Build
 
-I do not sell design packages or SEO retainers that promise rankings you cannot verify. I build systems that generate predictable revenue. If you run a service business in Dallas, Fort Worth, Plano or Frisco and you are tired of watching competitors win bids because their site books calls while yours asks visitors to fill out a generic form, we should talk. I will audit your current stack, map your lead flow and show you exactly where the leakage happens. You will get a clear roadmap, not a vague proposal full of buzzwords.
+I do not sell design packages or SEO retainers that promise rankings you cannot verify. I build systems that generate predictable revenue. If you run a service business and you are tired of watching competitors win bids because their site books calls while yours asks visitors to fill out a generic form, we should talk. I will audit your current stack, map your lead flow and show you exactly where the leakage happens. You will get a clear roadmap, not a vague proposal full of buzzwords.
 
 Check my [services](/services) page to see how I structure builds for local SEO, automated payments and CRM routing. If you want to move forward, fill out the form on [my contact page](/contact). I reply within two hours and follow up with a technical scope and timeline. I personally review every architecture diagram before a line of code ships. Your website should work as hard as your best sales rep and I build systems that prove it with data instead of promises.

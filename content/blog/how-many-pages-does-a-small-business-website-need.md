@@ -11,7 +11,7 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2026-06-19'
-updatedAt: '2026-12-04'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -29,7 +29,7 @@ Most small business websites drown in unnecessary pages. They add a twenty-item 
 
 ### 1. The Core Pages That Actually Move Revenue
 
-I map every site to a baseline structure that covers awareness, consideration and action. Anything outside that foundation gets vetted against revenue impact. If a page does not capture an email, book a call or push a lead into your CRM, it waits for approval. Here is the baseline I deploy for DFW service businesses:
+I map every site to a baseline structure that covers awareness, consideration and action. Anything outside that foundation gets vetted against revenue impact. If a page does not capture an email, book a call or push a lead into your CRM, it waits for approval. Here is the baseline I deploy for service businesses:
 
 - Homepage with a clear value proposition and primary call to action
 - Dedicated service pages that match your actual pricing tiers or packages
@@ -41,9 +41,9 @@ That is five pages. Sometimes you need six if you run separate divisions. You ra
 
 ### 2. When Extra Pages Add Cost Instead of Cash
 
-Think about your DFW market. You are competing in Plano, Frisco and Arlington against agencies that throw up fifty-page sites filled with stock photography and generic copy. Those sites look impressive until you open the analytics. They spend their entire budget on page views instead of qualified meetings. It is easy for an HVAC contractor or a commercial cleaning firm to sink four to six thousand dollars into pages that never generate a single booked appointment.
+Think about your market. You are competing against agencies that throw up fifty-page sites filled with stock photography and generic copy. Those sites look impressive until you open the analytics. They spend their entire budget on page views instead of qualified meetings. It is easy for an HVAC contractor or a commercial cleaning firm to sink four to six thousand dollars into pages that never generate a single booked appointment.
 
-Extra pages only make sense when they capture specific search intent or feed a content strategy that compounds over time. A dental practice in Addison might need separate pages for Invisalign, veneers and emergency care because those terms drive distinct traffic pools. A commercial roofing company in Irving needs location pages if they service Denton, McKinney and Richardson. But those pages must track separately in your CRM. If you cannot tie a page to a lead source, it is just digital real estate taking up server space.
+Extra pages only make sense when they capture specific search intent or feed a content strategy that compounds over time. A dental practice might need separate pages for Invisalign, veneers and emergency care because those terms drive distinct traffic pools. A commercial roofing company needs location pages if they service several surrounding cities. But those pages must track separately in your CRM. If you cannot tie a page to a lead source, it is just digital real estate taking up server space.
 
 I run a cost estimate through my internal model before approving any new page. The math is straightforward. You are paying for design, development, QA testing, on-page SEO and ongoing maintenance. That usually runs between one hundred fifty and three hundred dollars per hour of work. You also pay for hosting, CDN setup and maybe a premium plugin license. If the page does not produce at least three qualified leads per month, you are burning cash. I use a simple ROI calculator to model payback periods before I write a single line of HTML. You can run your own numbers in my [ROI calculator](/tools/roi-calculator) if you want to stress test a new service page before committing budget.
 
@@ -57,7 +57,7 @@ You also need automated follow-up sequences tied to page behavior. If someone re
 
 ### 4. How to Measure What Matters
 
-I stopped counting page views years ago. Page views do not pay payroll. I track three metrics that actually move the needle for DFW small businesses. First, cost per qualified meeting. I calculate this by dividing total site acquisition spend by the number of booked appointments that pass your gatekeeping criteria. Second, lead source attribution. I map every UTM to a CRM stage and track conversion rates by channel. Third, customer lifetime value against site acquisition cost. If your average client brings in four thousand dollars over twelve months, you can afford to spend up to one thousand two hundred dollars acquiring them. The site is just the entry point.
+I stopped counting page views years ago. Page views do not pay payroll. I track three metrics that actually move the needle for small businesses. First, cost per qualified meeting. I calculate this by dividing total site acquisition spend by the number of booked appointments that pass your gatekeeping criteria. Second, lead source attribution. I map every UTM to a CRM stage and track conversion rates by channel. Third, customer lifetime value against site acquisition cost. If your average client brings in four thousand dollars over twelve months, you can afford to spend up to one thousand two hundred dollars acquiring them. The site is just the entry point.
 
 You need to audit your pages quarterly. I pull a report from Power BI that shows traffic volume, conversion rate, average time on page and revenue attribution per URL. I sort by bottom performers and look for patterns. Are you targeting keywords that attract tire kickers? Is your form asking for too many fields? Are you sending traffic to a cold page instead of a sales-ready landing page? The fixes are usually small. Shortening a form from eight fields to four removes friction at the exact moment someone is ready to act. Moving your primary call to action above the fold puts the next step in front of every visitor, not only the ones who scroll. Changing a generic submit button to "Book Your Free Audit" shifts the tone from transactional to consultative.
 
@@ -65,7 +65,7 @@ Pick a website type in my [cost estimator](/tools/cost-estimator) and you can se
 
 ### 5. When to Scale and When to Consolidate
 
-The line between a lean site and a bloated one is your revenue target. If you are pulling in fifty thousand dollars per month with a team of four, five tightly optimized pages will outperform a twenty-page brochure every time. You scale when your current pages hit conversion ceilings, not when your ego wants more content. Picture a B2B consultant in Dallas with five pages and a flat conversion rate. Stripping out fluff, adding trust signals and wiring the booking system to Stripe and Calendly will do more for that site than ten new pages. Revenue climbs when the existing assets finally work together. Even five pages beat a Facebook page alone, for reasons I lay out in [Facebook page vs website](/blog/do-i-need-a-website-if-i-have-a-facebook-page).
+The line between a lean site and a bloated one is your revenue target. If you are pulling in fifty thousand dollars per month with a team of four, five tightly optimized pages will outperform a twenty-page brochure every time. You scale when your current pages hit conversion ceilings, not when your ego wants more content. Picture a B2B consultant with five pages and a flat conversion rate. Stripping out fluff, adding trust signals and wiring the booking system to Stripe and Calendly will do more for that site than ten new pages. Revenue climbs when the existing assets finally work together. Even five pages beat a Facebook page alone, for reasons I lay out in [Facebook page vs website](/blog/do-i-need-a-website-if-i-have-a-facebook-page).
 
 Consolidation is just as important as expansion. I merge overlapping service pages when they share sixty percent or more keyword overlap. I combine team bios into a single [about page](/blog/how-to-write-an-about-page) with clear role descriptions and direct contact links. I archive case studies that are older than three years unless they still drive organic traffic. Every page you remove is one less page to keep current, one less page competing with your own keywords and one less row of noise in your analytics. It also shortens your menu, the first step toward [navigation that routes visitors to a booking](/blog/website-navigation-best-practices-small-business).
 

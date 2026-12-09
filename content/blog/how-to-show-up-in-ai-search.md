@@ -12,14 +12,14 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2026-11-12'
-updatedAt: '2026-11-16'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
 readingTime: 0
 ---
 
-Somebody in Frisco types "who fixes garage doors near me on a Sunday" into ChatGPT. They get three names back. No ten blue links, no map pack, no ads to scroll past. Just three businesses and a sentence about each. If you are not one of the three, you never had a shot. That is AI search. People already use it to pick local businesses the same way they used to scroll Google. The businesses getting named are not doing anything mysterious. They do the basics so cleanly that a machine can repeat their facts with confidence.
+Somebody types "who fixes garage doors near me on a Sunday" into ChatGPT. They get three names back. No ten blue links, no map pack, no ads to scroll past. Just three businesses and a sentence about each. If you are not one of the three, you never had a shot. That is AI search. People already use it to pick local businesses the same way they used to scroll Google. The businesses getting named are not doing anything mysterious. They do the basics so cleanly that a machine can repeat their facts with confidence.
 
 I spent nearly a decade in revenue operations working in Salesforce, HubSpot and Power BI. The lesson that carried over: systems trust clean data. A CRM with three phone numbers for one account produces garbage reports. An AI model reading three versions of your business produces no answer, or the wrong one.
 
@@ -47,7 +47,7 @@ While you are there, set up Bing Webmaster Tools. It is free and covers the inde
 
 ## Make Your Business Facts Impossible to Misread
 
-AI models are pattern matchers. When they see the same name, address, phone number, hours and service list repeated across your site, your Google Business Profile, Yelp, the BBB and the Plano Chamber directory, they treat it as settled. When the facts disagree, they hedge or skip you.
+AI models are pattern matchers. When they see the same name, address, phone number, hours and service list repeated across your site, your Google Business Profile, Yelp, the BBB and your local chamber directory, they treat it as settled. When the facts disagree, they hedge or skip you.
 
 This is the same problem I wrote about in [NAP consistency and local SEO](/blog/nap-consistency-local-seo), with higher stakes. A traditional search engine can still rank you with a messy citation profile. A model writing a one-paragraph answer has to commit to a single phone number. If it cannot tell which one is right, the easier move is to name your competitor.
 
@@ -59,7 +59,7 @@ Here is the minimum I want to see on every local service site:
 - Hours that match your profile, including holiday changes
 - A plain list of the cities you serve, written as text, not buried in an image of a map
 
-That last one matters more than people expect. "We serve Dallas, Plano, Frisco, McKinney, Allen and Richardson" is a sentence a model can quote. A pretty graphic of a shaded county map is invisible to it.
+That last one matters more than people expect. A sentence that names every city you serve is one a model can quote. A pretty graphic of a shaded county map is invisible to it.
 
 ### Your Google Business Profile is a source, not a listing
 
@@ -83,7 +83,7 @@ You don't need a developer to get started. My free [schema generator](/tools/sch
 
 ## Write Pages That Answer First
 
-AI answers get built from passages, not whole pages. A model looking for "how much does a water heater replacement cost in Fort Worth" wants a clear sentence it can lift. If your page spends four paragraphs on your company's founding story before mentioning price, the model moves on to a page that gets to the point.
+AI answers get built from passages, not whole pages. A model looking for "how much does a water heater replacement cost near me" wants a clear sentence it can lift. If your page spends four paragraphs on your company's founding story before mentioning price, the model moves on to a page that gets to the point.
 
 So I write service pages like this. The question is the heading. The direct answer is the first sentence under it. Then the detail, the caveats and the reasons. A homeowner on a phone gets the answer in five seconds. A model gets a clean passage to cite.
 
@@ -91,11 +91,11 @@ Three habits I hold every page to:
 
 - **Use the words customers use.** "AC not blowing cold air" beats "HVAC system performance diagnostics." My [local keyword research workflow](/blog/local-keyword-research-for-service-businesses) is how I find those words.
 - **Give ranges when you can.** A real range with the factors that move it is more useful than "call for a quote." You don't have to commit to a number you can't stand behind.
-- **Name the place.** "We replace roofs in Southlake and Keller" tells a model where you work. "We serve the area" tells it nothing.
+- **Name the place.** A sentence that names the towns you work in tells a model where you work. "We serve the area" tells it nothing.
 
 ### The questions you already get are the content plan
 
-Every question your front desk answers by phone is a section waiting to be written. Do you service Rockwall? Do you charge for estimates? Write those answers on your site in plain language. That is the content AI search wants most.
+Every question your front desk answers by phone is a section waiting to be written. Do you service the next town over? Do you charge for estimates? Write those answers on your site in plain language. That is the content AI search wants most.
 
 ## Reviews and Mentions Are the Trust Layer
 
@@ -103,7 +103,7 @@ Models don't just repeat what you say about yourself. They weigh what others say
 
 Reviews are the first piece. Volume matters, recency matters and the actual words in reviews matter. A review that says "they fixed our AC in Arlington the same afternoon" carries a city, a service and a speed claim a model can pick up. You can't script reviews, but you can ask consistently and make it easy. I covered the mechanics in [how to get more Google reviews](/blog/how-to-get-more-google-reviews).
 
-The second piece is mentions on sites the models already trust. For a DFW business that means things like:
+The second piece is mentions on sites the models already trust. For a local business that means things like:
 
 - Your local chamber of commerce member directory
 - Trade association listings for your industry

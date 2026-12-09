@@ -11,7 +11,7 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2026-02-19'
-updatedAt: '2026-11-16'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -41,7 +41,7 @@ The better long-term answer is to stop relying on an email notification as the o
 
 ## Sign 2: Mobile Visitors Can't Reach You in One Tap
 
-Think about how people actually find a plumber in Plano or a med spa in Southlake. They're on a phone, often in a hurry, sometimes standing in a flooded laundry room. They don't want to read your story. They want to call.
+Think about how people actually find a plumber or a med spa. They're on a phone, often in a hurry, sometimes standing in a flooded laundry room. They don't want to read your story. They want to call.
 
 If your phone number is an image, they can't tap it. If it sits in the footer, they have to scroll past five screens to find it. If the "Book Now" button is hidden behind a hamburger menu, a good chunk of them will hit the back button and call the next result instead.
 

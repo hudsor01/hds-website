@@ -11,14 +11,14 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2026-12-01'
-updatedAt: '2026-12-04'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
 readingTime: 0
 ---
 
-Most small businesses I talk to have Google Analytics 4 installed. Almost none of them use it. Somebody pasted the tag in at launch. The owner logged in once, saw a wall of charts about users and sessions, then closed the tab for good. That's a shame, because a plumber in Arlington or a med spa in Southlake doesn't need most of what GA4 offers. You need about five setups and three reports. Get those right and the tool answers the only question that matters: which pages and channels are making the phone ring?
+Most small businesses I talk to have Google Analytics 4 installed. Almost none of them use it. Somebody pasted the tag in at launch. The owner logged in once, saw a wall of charts about users and sessions, then closed the tab for good. That's a shame, because a plumber or a med spa doesn't need most of what GA4 offers. You need about five setups and three reports. Get those right and the tool answers the only question that matters: which pages and channels are making the phone ring?
 
 I spent nearly a decade in revenue operations, living in Salesforce, HubSpot and Power BI. The lesson that carried over to websites is simple. A report is only worth opening if it changes what you do next week. Everything below passes that test.
 
@@ -73,7 +73,7 @@ The fix has two steps:
 1. In Admin, open Data streams, select your web stream, open Configure tag settings, then **Define internal traffic**. Add a rule with your office IP address.
 2. In Admin, open Data collection and modification, then **Data filters**. You'll find an Internal Traffic filter that GA4 created for you. It starts in Testing state, which means it labels the traffic but doesn't remove it. Switch it to **Active**.
 
-Two caveats. Filters aren't retroactive. And home internet IP addresses can change, so if you work from home in McKinney or Fort Worth, recheck your IP every few months.
+Two caveats. Filters aren't retroactive. And home internet IP addresses can change, so if you work from home, recheck your IP every few months.
 
 ## Connect Search Console
 
@@ -120,7 +120,7 @@ If you want a broader view of measuring a site, including speed and Core Web Vit
 
 ## A 15-Minute Monthly Routine
 
-Here's the routine I'd give any owner in Frisco or Grapevine who wants to stay on top of this without becoming an analyst:
+Here's the routine I'd give any owner who wants to stay on top of this without becoming an analyst:
 
 1. Open Traffic acquisition. Note leads by channel. Compare to last month.
 2. Open Landing page. Find the page with the most traffic and the fewest key events. That's your one fix for the month.

@@ -12,7 +12,7 @@ tags:
   - web-development
 author: richard-hudson
 publishedAt: '2026-02-19'
-updatedAt: '2026-11-16'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -61,7 +61,7 @@ That usually means:
 
 - **A home page** that says what you do, where you do it and how to reach you, all on the first screen.
 - **One page per core service.** "Water heater replacement" gets its own page. So does "drain cleaning." A single "Services" page that lists everything tends to rank for nothing in particular.
-- **Location signals.** The cities you serve, named plainly. If you cover Frisco, Plano and McKinney, say so.
+- **Location signals.** The cities you serve, named plainly. If you cover three suburbs, name all three.
 - **Proof.** Reviews, photos of real work, licenses or certifications your trade requires.
 - **A contact page** that makes reaching you trivial.
 

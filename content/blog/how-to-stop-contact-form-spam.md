@@ -19,7 +19,7 @@ featureImage: ''
 readingTime: 0
 ---
 
-Picture this: twelve new leads come in overnight. Eleven are selling SEO packages, crypto or "business funding." One is a real homeowner in McKinney who wants a quote. That's what contact form spam does. It doesn't just annoy you. It buries the one lead that matters under a pile of junk and quietly wrecks every number you use to run the business. Dirty lead data ruins a CRM faster than almost anything. A spammed web form is one of the fastest ways to create it.
+Picture this: twelve new leads come in overnight. Eleven are selling SEO packages, crypto or "business funding." One is a real homeowner who wants a quote. That's what contact form spam does. It doesn't just annoy you. It buries the one lead that matters under a pile of junk and quietly wrecks every number you use to run the business. Dirty lead data ruins a CRM faster than almost anything. A spammed web form is one of the fastest ways to create it.
 
 The good news: you can stop most of it without making real customers solve a puzzle. Here's how I approach it, layer by layer.
 
@@ -31,13 +31,13 @@ Most owners treat form spam as an inbox chore. Delete, delete, delete. The real 
 
 **Your ad spend gets steered by bots.** This is the expensive one. If Google Ads counts a conversion every time someone lands on your thank-you page, a bot submission looks exactly like a customer. Smart bidding then optimizes toward whatever traffic produced those "conversions." You end up paying to attract more junk. The fix is to fire the conversion only after your server accepts the submission as real. My guide to [Google Analytics 4 for small business](/blog/google-analytics-4-for-small-business) covers setting up conversion events.
 
-**Your response time slips.** When the inbox is 80% garbage, people stop checking it fast. The real lead from Frisco waits until tomorrow. By then they've called someone else. I wrote about why speed matters so much in [CRM automation that stops losing leads](/blog/crm-automation-stop-losing-leads).
+**Your response time slips.** When the inbox is 80% garbage, people stop checking it fast. The real lead waits until tomorrow. By then they've called someone else. I wrote about why speed matters so much in [CRM automation that stops losing leads](/blog/crm-automation-stop-losing-leads).
 
 **Your email reputation takes hits.** More on that below. It's the side effect almost nobody sees coming.
 
 ## Why Your Form Gets Hit in the First Place
 
-You didn't do anything wrong. Bots crawl the web looking for anything with a `<form>` tag and a submit button. They don't care what you sell. A contact form on a Denton landscaping site is just as attractive as one on a national retailer's site, because the goal is usually to get a link or a pitch in front of a human.
+You didn't do anything wrong. Bots crawl the web looking for anything with a `<form>` tag and a submit button. They don't care what you sell. A contact form on a local landscaping site is just as attractive as one on a national retailer's site, because the goal is usually to get a link or a pitch in front of a human.
 
 Most of them are dumb. They fill in every field, submit instantly and hit the same form over and over. That predictability is what makes them easy to catch. The smarter ones run a real browser, which is why you stack defenses instead of relying on one.
 
@@ -76,13 +76,13 @@ Here's what I validate on the server for a typical service business form:
 - **The message has a link limit.** Real leads almost never paste URLs into a "how can we help" box. Spam almost always does. I either reject messages with links or allow one at most.
 - **Obvious junk patterns get flagged**, like HTML tags or the same text pasted into every field.
 
-The link rule alone does a lot of work. Think about who fills out a form on a Fort Worth roofer's site. They describe a leak. They don't send three URLs.
+The link rule alone does a lot of work. Think about who fills out a form on a roofer's site. They describe a leak. They don't send three URLs.
 
 ## Layer 4: Rate Limiting by IP
 
 A bot that finds a working form will hit it hundreds of times. Rate limiting caps how many submissions one IP address can send in a window of time, say a handful per hour. After that the server says no.
 
-Two cautions. First, many people share one IP address. A whole office or a mobile carrier's customers in Arlington can appear as one address. Set the limit loose enough that two coworkers can both reach you. Second, rate limiting has to live on the server or at your hosting edge. It does nothing if it runs in the visitor's browser.
+Two cautions. First, many people share one IP address. A whole office or a mobile carrier's customers in the same area can appear as one address. Set the limit loose enough that two coworkers can both reach you. Second, rate limiting has to live on the server or at your hosting edge. It does nothing if it runs in the visitor's browser.
 
 This layer won't stop a bot network spread across thousands of addresses. It stops the one machine that found your form and decided to hammer it, which is a common pattern.
 

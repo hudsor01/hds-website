@@ -11,7 +11,7 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2024-11-01'
-updatedAt: '2026-11-27'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -44,7 +44,7 @@ A website quote is a bundle of separate jobs. When you can see the jobs, you can
 
 ### Design and Build
 
-This is the part everyone pictures: layout, pages, mobile responsiveness, speed. A five-page service business site and a forty-page multi-location site are not the same job, even if they share a template. Page count drives cost, but so does how custom each page is. A unique service page for every city you cover in DFW takes real work. A single "Areas We Serve" list doesn't.
+This is the part everyone pictures: layout, pages, mobile responsiveness, speed. A five-page service business site and a forty-page multi-location site are not the same job, even if they share a template. Page count drives cost, but so does how custom each page is. A unique service page for every city you cover takes real work. A single "Areas We Serve" list doesn't.
 
 Speed belongs in this line item too. A fast site is mostly a decision made during the build: lean code, compressed images, no pile of plugins. Fixing a slow site after launch costs more than building it fast the first time.
 
@@ -111,7 +111,7 @@ A good developer answers all seven without squirming. If someone can't tell you 
 
 **Just starting out, testing an idea:** a single focused landing page with a working form and call tracking. Get proof of demand before you pay for a full site.
 
-**Established local service business:** a full business site with a page for each service, a page for each core area you serve, a form connected to your CRM and tracking on every conversion. This is the sweet spot for most DFW service businesses, whether you're in Frisco or Fort Worth.
+**Established local service business:** a full business site with a page for each service, a page for each core area you serve, a form connected to your CRM and tracking on every conversion. This is the sweet spot for most local service businesses.
 
 **Selling online or taking deposits:** add booking and payments. The added cost pays back fast when customers can book and pay at 10pm without calling you.
 

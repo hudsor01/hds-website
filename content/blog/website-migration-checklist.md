@@ -3,14 +3,14 @@ title: 'Website Migration Checklist: Move Without Losing SEO'
 slug: website-migration-checklist
 excerpt: >-
   A website migration checklist that protects your SEO, preserves revenue
-  tracking and cuts downtime. Built for DFW businesses moving platforms.
+  tracking and cuts downtime. Built for small businesses moving platforms.
 targetKeyword: website migration checklist
 pillar: 6
 tags:
   - website-migration
 author: richard-hudson
 publishedAt: '2026-06-19'
-updatedAt: '2026-11-23'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -22,7 +22,7 @@ Most site moves tank revenue before the new domain even points to DNS. I treat a
 
 ## Pre-Migration Audit and Baseline Mapping
 
-You cannot protect what you have not mapped. I start every site migration with a full crawl using Screaming Frog or Sitebulb. I pull the URL inventory, export it to Power BI and run a baseline against your current conversion paths. I look for the pages that actually move revenue, not just the ones that get vanity traffic. You need to log every inbound link from local directories, partner sites and press mentions across the DFW metroplex. I also export your existing Open Graph tags, schema markup and canonical tags because search engines use them to understand context. If you skip this step you will spend months rebuilding authority that already existed in your old stack.
+You cannot protect what you have not mapped. I start every site migration with a full crawl using Screaming Frog or Sitebulb. I pull the URL inventory, export it to Power BI and run a baseline against your current conversion paths. I look for the pages that actually move revenue, not just the ones that get vanity traffic. You need to log every inbound link from local directories, partner sites and press mentions. I also export your existing Open Graph tags, schema markup and canonical tags because search engines use them to understand context. If you skip this step you will spend months rebuilding authority that already existed in your old stack.
 
 A small set of pages usually drives most of your conversions. Those get priority routing. I run a spreadsheet comparing old URLs to new structures, flagging any parameter-heavy tracking links that your analytics platform relies on. I also check your robots.txt and sitemap.xml files against the new environment before deployment. You want zero crawl errors on day one. I set up a staging domain, push the build there and run a full redirect mapping test using a Python script or a bulk CSV import into your URL manager. If a single high-traffic page points to a 404, your forecast accuracy drops and your sales team starts chasing ghosts. I verify load times on staging too, because slow pages lose mobile visitors before they ever become leads.
 
@@ -56,7 +56,7 @@ I run migrations on a strict sequence to avoid scope creep and technical debt. H
 
 I never push a major migration on a Friday. A Monday or Tuesday launch gives your team the rest of the work week to catch issues before the weekend traffic surge. I freeze content updates at least seventy-two hours before deployment and take a full database backup with exportable media libraries. I point DNS to the new server only after SSL certificates are active, CDN caching is configured and all redirects pass validation. I watch Core Web Vitals in real time on launch day so a slow template gets caught in hours, not weeks.
 
-Once live, I watch crawl stats, index coverage and server response codes for fourteen days straight. I check bounce rates on high-value pages to catch broken trust signals or missing content blocks. I run a fresh SEO audit using Ahrefs and SEMrush to compare backlink profiles before and after the move. I also verify that your local business schema matches your Dallas-Fort Worth NAP details exactly, because Google uses those signals to rank you in the map pack. If a metric drifts, I roll back the specific route or fix the template without touching the whole build. I keep your marketing team out of the technical weeds so they can focus on outreach and closing deals.
+Once live, I watch crawl stats, index coverage and server response codes for fourteen days straight. I check bounce rates on high-value pages to catch broken trust signals or missing content blocks. I run a fresh SEO audit using Ahrefs and SEMrush to compare backlink profiles before and after the move. I also verify that your local business schema matches your NAP details exactly, because Google uses those signals to rank you in the map pack. If a metric drifts, I roll back the specific route or fix the template without touching the whole build. I keep your marketing team out of the technical weeds so they can focus on outreach and closing deals.
 
 ## Cost, Time and ROI Reality
 
@@ -64,7 +64,7 @@ Site migrations cost money and they take time. I estimate labor based on the siz
 
 You do not need a bloated agency retainer to execute this properly. I build lean migration workflows that focus on traffic preservation, revenue routing and technical stability. I handle the heavy lifting so your marketing team stops firefighting broken forms and starts closing deals. I track every metric that matters, from index growth to pipeline velocity. Then I adjust the build until the numbers align with your forecast. I also document every routing rule and tracking event in a shared knowledge base so your internal team can troubleshoot without waiting on external support. That kind of operational clarity compounds over time and keeps the next change from turning into another fire drill.
 
-## Next Steps for Your DFW Business
+## Next Steps for Your Business
 
 If you are planning a platform shift or a full rebuild, do not guess at the routing. If you would rather hire the move out, here is [how to vet a website migration expert](/blog/how-to-choose-a-website-migration-expert) before you sign anything. I will walk you through the exact migration steps, map your redirects and lock in your tracking before I touch production traffic. See what a migration project includes on [my services](/services) page. When you book a call I will put together a custom migration timeline, cost breakdown and risk assessment. I work to protect your rankings and your pipeline while you focus on selling.
 

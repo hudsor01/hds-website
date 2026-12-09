@@ -10,7 +10,7 @@ tags:
   - website-migration
 author: richard-hudson
 publishedAt: '2026-06-19'
-updatedAt: '2026-12-04'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -18,7 +18,7 @@ readingTime: 0
 bodyFormat: markdown
 ---
 
-Your domain is a revenue asset, not a digital decoration. Move it wrong and it will bleed your pipeline. Rush a DNS switch without exporting your records or checking SPF and your inbound email and form leads can stop for days before anyone notices. When you plan to transfer your domain, treat it like a server migration, not a website update. I spent nearly a decade in revenue operations tracking attribution across Salesforce and HubSpot. A broken domain breaks the entire chain. You lose cookies, you break UTM tracking and your forecast stops meaning anything. If you run a DFW business that cannot afford downtime during a peak sales cycle, this is the order of operations. I will walk you through the exact steps to keep your traffic flowing and your revenue intact while ownership changes hands.
+Your domain is a revenue asset, not a digital decoration. Move it wrong and it will bleed your pipeline. Rush a DNS switch without exporting your records or checking SPF and your inbound email and form leads can stop for days before anyone notices. When you plan to transfer your domain, treat it like a server migration, not a website update. I spent nearly a decade in revenue operations tracking attribution across Salesforce and HubSpot. A broken domain breaks the entire chain. You lose cookies, you break UTM tracking and your forecast stops meaning anything. If you run a business that cannot afford downtime during a peak sales cycle, this is the order of operations. I will walk you through the exact steps to keep your traffic flowing and your revenue intact while ownership changes hands.
 
 ## Why Most Domain Transfers Fail (and Cost You Revenue)
 
@@ -30,13 +30,13 @@ I hit 95 percent forecast accuracy in revenue operations by keeping data pipelin
 
 Google Analytics 4 and your marketing stack rely on consistent domain names to stitch together user journeys. If you migrate without implementing precise 301 redirects, every historic link points to a server error. Bounce rates spike immediately. Conversion tracking resets. You lose the historical baseline that justifies your ad spend. Move hosts without mapping old URLs to new ones and you can end up rebuilding your GA4 configuration and pausing Meta ads while the algorithm relearns from fresh conversion signals. Owners leaving an all-in-one platform face the same risk, which is why [my plan for leaving Thryv with every URL redirected](/blog/how-to-leave-thryv-without-losing-rankings) starts with the URL map.
 
-UTM parameters compound the problem. Your team probably runs URL tags across partner referrals, email campaigns and local directories. Those tags survive a domain change only if you preserve the exact slug structure or redirect them intelligently. I configure redirect rules that pass referral data through to the new domain without breaking attribution windows. Your pipeline stays intact and your forecast remains reliable. Now say you run a software company in Plano and the migration drops an alias record. Every referral link pointed at that alias goes dead and partner-sourced leads quietly stop until someone notices.
+UTM parameters compound the problem. Your team probably runs URL tags across partner referrals, email campaigns and local directories. Those tags survive a domain change only if you preserve the exact slug structure or redirect them intelligently. I configure redirect rules that pass referral data through to the new domain without breaking attribution windows. Your pipeline stays intact and your forecast remains reliable. Now say you run a software company and the migration drops an alias record. Every referral link pointed at that alias goes dead and partner-sourced leads quietly stop until someone notices.
 
 ### DNS Propagation and Email Routing
 
 DNS changes do not flip instantly. Resolvers respect Time To Live values, which dictate how long caching networks hold older records. If you leave TTL at 86400 seconds, a common default, a change takes twenty-four hours to ripple across global resolvers. I lower TTL to 300 seconds at least forty-eight hours before the handoff. That way, when the switch happens during off-peak hours, cached records expire in about five minutes.
 
-Email routing breaks just as easily. MX records point to your inbox provider. If you update nameservers without exporting those entries, outgoing messages queue up and bounce. Say you run an accounting firm in Fort Worth and switch nameservers over a weekend without copying the MX records. Client email bounces and nobody notices until clients ask why they never heard back. I map MX records, SPF identifiers and DKIM signatures before touching the registrar. Email stays live while DNS propagates elsewhere. You keep your calendar bookings, payment confirmations and follow-up sequences running without interruption. If you haven't picked that provider yet, compare [Google Workspace and Microsoft 365](/blog/google-workspace-vs-microsoft-365-for-small-business).
+Email routing breaks just as easily. MX records point to your inbox provider. If you update nameservers without exporting those entries, outgoing messages queue up and bounce. Say you run an accounting firm and switch nameservers over a weekend without copying the MX records. Client email bounces and nobody notices until clients ask why they never heard back. I map MX records, SPF identifiers and DKIM signatures before touching the registrar. Email stays live while DNS propagates elsewhere. You keep your calendar bookings, payment confirmations and follow-up sequences running without interruption. If you haven't picked that provider yet, compare [Google Workspace and Microsoft 365](/blog/google-workspace-vs-microsoft-365-for-small-business).
 
 ## The Step by Step Protocol I Use for Every Migration
 
@@ -61,7 +61,7 @@ Cross-reference the list against your tech stack so nothing slips through the cr
 
 You request the transfer authorization code from your current provider. Some registrars email it within seconds while others require manual approval or two-factor authentication. I always add a buffer day to the timeline so support tickets do not delay the window. You paste that code into the new registrar portal and confirm payment if required. The receiving provider initiates a verification email to the administrative contact on file. Click that link immediately. I watch for expiration windows because some codes invalidate after seventy-two hours.
 
-The registrar moves the domain through a waiting period that can run up to five days for most generic TLDs, depending on the registrar and how fast each side approves. I schedule the final nameserver switch during a Tuesday or Wednesday at 2 AM Central Time. DFW service providers see minimal traffic then. Few bookings come in while DNS flips. I monitor propagation with a global DNS checker and watch Cloudflare status pages for edge node updates. The switch completes in under ten minutes when TTL was lowered correctly.
+The registrar moves the domain through a waiting period that can run up to five days for most generic TLDs, depending on the registrar and how fast each side approves. I schedule the final nameserver switch during a Tuesday or Wednesday at 2 AM in your local time zone. Service providers see minimal traffic then. Few bookings come in while DNS flips. I monitor propagation with a global DNS checker and watch Cloudflare status pages for edge node updates. The switch completes in under ten minutes when TTL was lowered correctly.
 
 ### Post-Transfer Validation
 

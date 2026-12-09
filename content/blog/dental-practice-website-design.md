@@ -19,7 +19,7 @@ featureImage: ''
 readingTime: 0
 ---
 
-A dental website has one job. Someone in Frisco cracks a molar on a Tuesday night, searches "dentist near me" on their phone and picks whoever makes it easiest to get an appointment. That's the whole game. It isn't the logo or the slider or the stock photo of a stranger with perfect teeth. It's whether a new patient can answer three questions in under a minute: do you take my insurance, can you fix my problem and when can I come in?
+A dental website has one job. Someone cracks a molar on a Tuesday night, searches "dentist near me" on their phone and picks whoever makes it easiest to get an appointment. That's the whole game. It isn't the logo or the slider or the stock photo of a stranger with perfect teeth. It's whether a new patient can answer three questions in under a minute: do you take my insurance, can you fix my problem and when can I come in?
 
 I spent nearly a decade in revenue operations before I started building websites. I lived in Salesforce, HubSpot and Power BI, tracing every lead from first touch to closed deal. When I look at a dental practice site, I see the same thing I saw in those pipelines: a funnel with leaks. Most practices don't need more traffic. They need to stop losing what they have.
 
@@ -68,7 +68,7 @@ Each page should answer what a patient would ask in the chair:
 - What does recovery look like?
 - How do I book this specific treatment?
 
-This structure does double duty. Google matches a search like "dental implants Plano" to a page about dental implants, not to a list that mentions implants once. Patients who land on that page find exactly what they searched for, with a booking button that already knows which treatment they want. If you're unsure how many pages your site really needs, I cover the math in [how many pages a small business website needs](/blog/how-many-pages-does-a-small-business-website-need).
+This structure does double duty. Google matches a search like "dental implants near me" to a page about dental implants, not to a list that mentions implants once. Patients who land on that page find exactly what they searched for, with a booking button that already knows which treatment they want. If you're unsure how many pages your site really needs, I cover the math in [how many pages a small business website needs](/blog/how-many-pages-does-a-small-business-website-need).
 
 ## Real Photos of Your Real Team
 
@@ -123,4 +123,4 @@ Same discipline I used in revenue operations: find the biggest leak, fix it, mea
 
 If your current dental website is missing more than two items on this list, fix booking first, then insurance, then treatment pages. Those three answer the questions that decide whether a patient books. Photos, reviews, location pages and speed come next.
 
-If you'd rather have someone build it right the first time, I build sites for businesses across Dallas-Fort Worth that book appointments and keep patient data where it belongs. [Tell me about your practice](/contact) and I'll walk you through what your site is missing.
+If you'd rather have someone build it right the first time, I build sites for small businesses that book appointments and keep patient data where it belongs. [Tell me about your practice](/contact) and I'll walk you through what your site is missing.
