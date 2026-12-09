@@ -17,34 +17,25 @@
  *  4. 500 path: `handleUpload` throws -> route surfaces a
  *     user-friendly error.
  *
- * mock.module() registrations leak across test files per
- * oven-sh/bun#7823, so `next/navigation` is mocked only through
- * mockNextNavigation(), which spreads the real module (with a throwing
- * `redirect` override here), AND `@/lib/admin/auth` is mocked directly
- * so the route never needs to follow the real import graph.
+ * `@/lib/admin/auth` is mocked so the route never follows the real
+ * session import graph.
  */
-import { beforeEach, describe, expect, it, mock } from 'bun:test'
-import { mockNextNavigation } from '../test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { POST } from '@/app/api/admin/images/upload/route'
 
-const testEnv = (
-	globalThis as unknown as { __TEST_ENV: Record<string, unknown> }
-).__TEST_ENV
+const { mockHandleUpload } = vi.hoisted(() => ({ mockHandleUpload: vi.fn() }))
 
-// Pre-register mocks that must survive across imports in this file.
-// next/navigation is shared by many modules; a no-op redirect keeps
-// requireAdminSession's import chain resolvable in case anything
-// reaches for the real module despite our @/lib/admin/auth mock.
-mockNextNavigation({
-	redirect: () => {
-		throw new Error('REDIRECT — not expected in upload route tests')
-	}
-})
+vi.mock('@vercel/blob/client', () => ({ handleUpload: mockHandleUpload }))
 
-mock.module('@/lib/admin/auth', () => ({
+vi.mock('@/lib/admin/auth', () => ({
 	requireAdminSession: async () => ({
 		user: { id: 'u1', role: 'admin' as const }
 	})
 }))
+
+const testEnv = (
+	globalThis as unknown as { __TEST_ENV: Record<string, unknown> }
+).__TEST_ENV
 
 function makeRequest(body: unknown): Request {
 	return new Request('http://localhost:3000/api/admin/images/upload', {
@@ -58,29 +49,16 @@ describe('POST /api/admin/images/upload', () => {
 	beforeEach(() => {
 		testEnv.BLOB_READ_WRITE_TOKEN = undefined
 		// Default handleUpload stub — individual tests can override.
-		mock.module('@vercel/blob/client', () => ({
-			handleUpload: async () => ({
-				type: 'blob.generate-client-token',
-				clientToken: 'fake'
-			})
-		}))
-		// Re-apply navigation + auth mocks; tests/setup.ts runs
-		// mock.restore() in beforeEach which clears mock.module
-		// for some Bun versions.
-		mockNextNavigation({
-			redirect: () => {
-				throw new Error('REDIRECT')
-			}
+		mockHandleUpload.mockResolvedValue({
+			type: 'blob.generate-client-token',
+			clientToken: 'fake'
 		})
-		mock.module('@/lib/admin/auth', () => ({
-			requireAdminSession: async () => ({
-				user: { id: 'u1', role: 'admin' as const }
-			})
-		}))
+		return () => {
+			testEnv.BLOB_READ_WRITE_TOKEN = undefined
+		}
 	})
 
 	it('returns 503 with an actionable JSON error when BLOB_READ_WRITE_TOKEN is unset', async () => {
-		const { POST } = await import('@/app/api/admin/images/upload/route')
 		const response = await POST(
 			makeRequest({ type: 'probe' }) as unknown as Parameters<typeof POST>[0]
 		)
@@ -91,7 +69,6 @@ describe('POST /api/admin/images/upload', () => {
 
 	it('returns 400 when the request body is not valid JSON', async () => {
 		testEnv.BLOB_READ_WRITE_TOKEN = 'fake-token-for-test'
-		const { POST } = await import('@/app/api/admin/images/upload/route')
 		const badRequest = new Request(
 			'http://localhost:3000/api/admin/images/upload',
 			{
@@ -110,14 +87,11 @@ describe('POST /api/admin/images/upload', () => {
 
 	it('delegates to handleUpload and returns its JSON when token is set and body parses', async () => {
 		testEnv.BLOB_READ_WRITE_TOKEN = 'fake-token-for-test'
-		mock.module('@vercel/blob/client', () => ({
-			handleUpload: async () => ({
-				type: 'blob.generate-client-token',
-				clientToken: 'minted-test-token'
-			})
-		}))
+		mockHandleUpload.mockResolvedValue({
+			type: 'blob.generate-client-token',
+			clientToken: 'minted-test-token'
+		})
 
-		const { POST } = await import('@/app/api/admin/images/upload/route')
 		const response = await POST(
 			makeRequest({
 				type: 'blob.generate-client-token',
@@ -136,13 +110,8 @@ describe('POST /api/admin/images/upload', () => {
 
 	it('returns 500 when handleUpload throws', async () => {
 		testEnv.BLOB_READ_WRITE_TOKEN = 'fake-token-for-test'
-		mock.module('@vercel/blob/client', () => ({
-			handleUpload: async () => {
-				throw new Error('Boom — simulated failure')
-			}
-		}))
+		mockHandleUpload.mockRejectedValue(new Error('Boom — simulated failure'))
 
-		const { POST } = await import('@/app/api/admin/images/upload/route')
 		const response = await POST(
 			makeRequest({ type: 'probe' }) as unknown as Parameters<typeof POST>[0]
 		)

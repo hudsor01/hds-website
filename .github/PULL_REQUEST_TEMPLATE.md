@@ -6,7 +6,7 @@
 
 - [ ] `bun run typecheck` clean
 - [ ] `bun run lint` clean
-- [ ] `bun test tests/` passes
+- [ ] `bun run test:unit` passes
 - [ ] `next build --webpack` succeeds (if production code changed)
 - [ ] Manual smoke test on affected pages (if UI changed)
 

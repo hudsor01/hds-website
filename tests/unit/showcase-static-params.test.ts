@@ -5,7 +5,7 @@
  * must fail the build rather than ship a deploy where every page 404s.
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
 	SHOWCASE_PLACEHOLDER_SLUG,
 	showcaseStaticParams

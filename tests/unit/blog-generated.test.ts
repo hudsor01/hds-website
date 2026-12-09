@@ -2,10 +2,11 @@
  * The gate a homelab-model post must pass before /api/blog/submit stores it
  * (scripts/blog/generated.ts), and how a stored row joins the build.
  */
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { runBuild } from '../../scripts/blog/build'
 import { rowToPost, shouldLoadDatabasePosts } from '../../scripts/blog/db-posts'
 import {

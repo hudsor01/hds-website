@@ -5,7 +5,7 @@
  * bonus and any future service-specific scoring branch must be added
  * explicitly (audit #277).
  */
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import {
 	type ContactFormData,
 	scoreLeadFromContactData

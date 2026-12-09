@@ -5,6 +5,10 @@
  * content/blog. Every run is also checked for key material, the signed
  * assertion and the access token in stdout, stderr and the written report.
  */
+
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import {
 	afterEach,
 	beforeAll,
@@ -12,10 +16,7 @@ import {
 	describe,
 	expect,
 	test
-} from 'bun:test'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+} from 'vitest'
 import {
 	ANALYTICS_URL,
 	INSPECT_URL,

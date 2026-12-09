@@ -10,12 +10,13 @@
  *   be produced by at least one driven message, so a new message that
  *   nobody drives here fails the test.
  */
-import { describe, expect, test } from 'bun:test'
+
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 // TypeScript 7 ships no JS compiler API; the TS 6 API is installed under
 // the typescript6 alias (Microsoft's side-by-side guidance) for this parser.
 import * as ts from 'typescript6'
+import { describe, expect, test } from 'vitest'
 import { countCommaBeforeAnd } from '../../scripts/blog/voice'
 import {
 	buildAssertion,
@@ -41,8 +42,11 @@ import {
 	serviceAccountJson
 } from './gsc-fixtures'
 
-const DOC_PATH = join(import.meta.dir, '../../docs/gsc-weekly-report-setup.md')
-const GSC_DIR = join(import.meta.dir, '../../scripts/gsc')
+const DOC_PATH = join(
+	import.meta.dirname,
+	'../../docs/gsc-weekly-report-setup.md'
+)
+const GSC_DIR = join(import.meta.dirname, '../../scripts/gsc')
 // render.ts builds the issue body, not error lines.
 const NON_MESSAGE_FILES = new Set(['render.ts'])
 const CLIENT_EMAIL = 'gsc-report@hds-test.iam.gserviceaccount.com'

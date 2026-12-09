@@ -1,4 +1,5 @@
 ---
+
 title: "Fixture Regular Post One"
 slug: fixture-regular-one
 excerpt: "Fixture post 4 for the visual regression baselines. Fixed text so the blog index renders the same page on every run."

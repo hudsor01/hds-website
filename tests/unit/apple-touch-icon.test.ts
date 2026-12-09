@@ -3,8 +3,9 @@
  * reading the head, and it was a 404 (QA-12). public/apple-touch-icon.png is
  * a static 180x180 opaque PNG of the same design as src/app/apple-icon.tsx.
  */
-import { describe, expect, it } from 'bun:test'
+
 import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
 
 const PNG_SIGNATURE = Buffer.from([
 	0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a

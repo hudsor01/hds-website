@@ -1,7 +1,7 @@
-import { afterEach, describe, expect, it, mock } from 'bun:test'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -14,7 +14,7 @@ import { Textarea } from '@/components/ui/textarea'
 
 afterEach(() => {
 	cleanup()
-	mock.restore()
+	vi.restoreAllMocks()
 })
 
 describe('Button Component', () => {
@@ -69,7 +69,7 @@ describe('Button Component', () => {
 	})
 
 	it('should handle click events', () => {
-		const handleClick = mock()
+		const handleClick = vi.fn()
 
 		render(<Button onClick={handleClick}>Click Me</Button>)
 

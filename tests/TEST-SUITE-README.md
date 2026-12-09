@@ -316,10 +316,10 @@ test('should sanitize HTML in message', () => {
 
 ```bash
 # All API tests
-bun test tests/unit/api-routes.test.ts
+bun run test:unit tests/unit/api-routes.test.ts
 
 # Specific test
-bun test tests/unit/api-routes.test.ts -t "should validate"
+bun run test:unit tests/unit/api-routes.test.ts -t "should validate"
 
 # With coverage
 bun run test:unit:coverage
@@ -416,7 +416,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v1
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
 
       - name: Install dependencies
         run: bun install
@@ -469,13 +472,13 @@ bun run test:e2e --grep "test name" --debug
 
 ```bash
 # Run single test file
-bun test tests/unit/api-routes.test.ts
+bun run test:unit tests/unit/api-routes.test.ts
 
 # Watch mode
 bun run test:unit:watch
 
 # Verbose output
-bun test --verbose
+bun run test:unit --reporter=verbose
 ```
 
 ---

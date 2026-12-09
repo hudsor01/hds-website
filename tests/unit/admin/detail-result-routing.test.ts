@@ -5,17 +5,14 @@
  * applies to its `AdminDetailResult` before deciding whether to `notFound()`,
  * render `<AdminErrorState>`, or render the row. The mapping is pure (no DB, no
  * React, no `next/navigation`), so it is asserted here with plain input ->
- * output checks -- NO `mock.module`, NO JSX, NO page-module imports. This keeps
- * the global module registry clean (a prior attempt poisoned unrelated tests by
- * mocking `next/navigation` / `@/lib/constants/business` from a detail-page
- * test) while still locking the behavior down.
+ * output checks: no module mocks, no JSX, no page-module imports.
  *
  * The load-bearing assertion is the regression guard: `errResult()` (a caught
  * DB failure) must route to `{ kind: 'error' }` and NEVER to
  * `{ kind: 'not-found' }`. A DB error is never a 404 -- this test pins that
  * contract so the mapping cannot silently regress.
  */
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { routeDetailResult } from '@/lib/admin/detail-result-routing'
 import { errResult, found, notFoundResult } from '@/lib/admin/query-result'
 

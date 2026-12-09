@@ -2,13 +2,11 @@
  * Security Utilities Tests
  * Tests for CSRF token handling, rate limiting, and admin authentication
  *
- * NOTE: This file relies on the env mock from tests/setup.ts preload.
- * Do NOT add file-level mock.module() calls here as they can conflict
- * with the preload mocks and cause import failures in CI.
+ * Relies on the @/env mock from tests/setup.ts.
  */
 
-import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import type { NextRequest } from 'next/server'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 // Import types for use in tests (type-only imports don't load modules)
 import type * as CsrfTypes from '@/lib/csrf'
 import type * as RateLimiterTypes from '@/lib/rate-limiter'
@@ -276,7 +274,7 @@ describe('Rate Limiter', () => {
 			// the leftmost is whatever the client sent and is attacker-controlled.
 			const mockRequest = {
 				headers: {
-					get: mock((name: string) => {
+					get: vi.fn((name: string) => {
 						if (name === 'x-forwarded-for') {
 							return '192.168.1.1, 10.0.0.1'
 						}
@@ -292,7 +290,7 @@ describe('Rate Limiter', () => {
 		it('should extract IP from x-real-ip header', () => {
 			const mockRequest = {
 				headers: {
-					get: mock((name: string) => {
+					get: vi.fn((name: string) => {
 						if (name === 'x-real-ip') {
 							return '192.168.1.2'
 						}
@@ -308,7 +306,7 @@ describe('Rate Limiter', () => {
 		it('should return localhost when no IP headers present', () => {
 			const mockRequest = {
 				headers: {
-					get: mock(() => null)
+					get: vi.fn(() => null)
 				}
 			} as unknown as NextRequest
 
@@ -319,7 +317,7 @@ describe('Rate Limiter', () => {
 		it('should handle empty x-forwarded-for header', () => {
 			const mockRequest = {
 				headers: {
-					get: mock((name: string) => {
+					get: vi.fn((name: string) => {
 						if (name === 'x-forwarded-for') {
 							return ''
 						}

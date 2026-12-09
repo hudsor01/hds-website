@@ -3,7 +3,7 @@
  * Locks the behavior of src/lib/list-formatter.ts.
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { commaSeparate, countItems, tokenizeList } from '@/lib/list-formatter'
 
 describe('commaSeparate', () => {

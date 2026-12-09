@@ -7,12 +7,13 @@
  * nuqs requires a Suspense + adapter wrapper at render time; tests use
  * the test adapter from `nuqs/adapters/testing`.
  */
-import { describe, expect, it } from 'bun:test'
+
 import { act, fireEvent, render, waitFor } from '@testing-library/react'
 import {
 	NuqsTestingAdapter,
 	type OnUrlUpdateFunction
 } from 'nuqs/adapters/testing'
+import { describe, expect, it } from 'vitest'
 import { SearchInput } from '@/components/admin/SearchInput'
 
 function renderWithNuqs(

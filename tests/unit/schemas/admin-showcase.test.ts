@@ -13,7 +13,7 @@
  *    when omitted from the form payload.
  *  - updateShowcaseSchema only differs from create by requiring `id`.
  */
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import {
 	createShowcaseSchema,
 	updateShowcaseSchema

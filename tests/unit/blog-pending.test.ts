@@ -3,7 +3,7 @@
  * publish-scheduled-posts workflow polls after a rebuild. fetch and sleep are
  * injected, so no network or global mock is involved.
  */
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
 	isOnSite,
 	MAX_ATTEMPTS,

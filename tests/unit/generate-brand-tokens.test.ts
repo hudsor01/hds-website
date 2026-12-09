@@ -7,7 +7,7 @@
  *
  * To regenerate references: `bun run scripts/_compute-references.ts`
  */
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { oklchToHex } from '../../scripts/generate-brand-tokens'
 
 describe('oklchToHex (Bjorn Ottosson formulas)', () => {

@@ -1,7 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { cleanupMocks, setupNextMocks } from '../test-utils'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { setupNextMocks } from '../test-utils'
 
 /**
  * Unit tests for navigation components
@@ -11,10 +11,6 @@ import { cleanupMocks, setupNextMocks } from '../test-utils'
 describe('NavbarLight Component', () => {
 	beforeEach(() => {
 		setupNextMocks()
-	})
-
-	afterEach(() => {
-		cleanupMocks()
 	})
 
 	it('should render navigation links', async () => {
@@ -77,10 +73,6 @@ describe('NavbarLight Component', () => {
 describe('Footer Component', () => {
 	beforeEach(() => {
 		setupNextMocks()
-	})
-
-	afterEach(() => {
-		cleanupMocks()
 	})
 
 	it('should render footer content', async () => {
@@ -281,12 +273,8 @@ describe('Navbar Polish — COMP-04', () => {
 		setupNextMocks()
 	})
 
-	afterEach(() => {
-		cleanupMocks()
-	})
-
 	it('inactive desktop link class does NOT include hover:bg-accent (amber fill bug fix)', async () => {
-		// Test the class logic directly — avoids mock.module fragility across Bun versions.
+		// Test the class logic directly.
 		// This mirrors Navbar's linkClass: cn(base, pathname === href ? active : inactive)
 		const { cn } = await import('@/lib/utils')
 		const inactiveClass = cn(

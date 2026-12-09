@@ -13,9 +13,9 @@
  * is enough to prevent the silent typo failure mode.
  */
 
-import { describe, expect, it } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
 import { BUILD_PLACEHOLDER_ID } from '@/lib/admin/build-placeholder'
 
 const ADMIN_ROOT = join(process.cwd(), 'src/app/(admin)/admin')

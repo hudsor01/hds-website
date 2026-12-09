@@ -2,9 +2,10 @@
  * Blog listing pagination (QA-03): /blog is page 1, /blog/page/N the rest,
  * every post reachable through plain links, out-of-range pages not listed.
  */
-import { describe, expect, test } from 'bun:test'
+
 import type { ReactNode } from 'react'
 import { renderToReadableStream } from 'react-dom/server'
+import { describe, expect, test } from 'vitest'
 import {
 	generateMetadata,
 	generateStaticParams,

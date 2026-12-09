@@ -10,7 +10,7 @@
  *  - Non-string values (admin forms never upload files per D-04, but the
  *    helper must not crash) are stringified via `String(value)`.
  */
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import { formDataToObject } from '@/lib/admin/form-data'
 
 describe('formDataToObject', () => {

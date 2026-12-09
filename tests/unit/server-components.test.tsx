@@ -5,9 +5,9 @@
  */
 
 import '@testing-library/jest-dom/vitest'
-import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
 import { render, screen } from '@testing-library/react'
-import { cleanupMocks, setupNextMocks } from '../test-utils'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { setupNextMocks } from '../test-utils'
 
 // ================================
 // Services Page Tests
@@ -16,10 +16,6 @@ import { cleanupMocks, setupNextMocks } from '../test-utils'
 describe('Services Page (Server Component)', () => {
 	beforeEach(() => {
 		setupNextMocks()
-	})
-
-	afterEach(() => {
-		cleanupMocks()
 	})
 
 	it('should render with heading and sections', async () => {
@@ -66,10 +62,6 @@ describe('Contact Page (Server Component)', () => {
 	// warning then throws the ALS invariant once proxy.test.ts has run.
 	beforeEach(() => {
 		setupNextMocks()
-	})
-
-	afterEach(() => {
-		cleanupMocks()
 	})
 
 	it('should render with heading and content sections', async () => {

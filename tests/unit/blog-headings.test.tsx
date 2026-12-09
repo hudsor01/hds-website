@@ -4,9 +4,10 @@
  * author page (unchanged, already valid) is covered by e2e/blog.spec.ts:
  * its priority next/image preload needs a real URL base.
  */
-import { describe, expect, test } from 'bun:test'
+
 import type { ReactNode } from 'react'
 import { renderToReadableStream } from 'react-dom/server'
+import { describe, expect, test } from 'vitest'
 import BlogPage from '@/app/(public)/blog/page'
 import TagPage from '@/app/(public)/blog/tag/[slug]/page'
 import { getTagsWithCounts } from '@/lib/blog'

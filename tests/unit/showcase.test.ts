@@ -2,43 +2,25 @@
  * Showcase Data Layer Tests
  * Tests the unified showcase system that combines portfolio and case studies
  */
-import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
-import { restoreRealDb } from '../test-utils'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 // Mock the database module before importing showcase
-const mockSelect = mock(() => ({
-	from: mock(() => ({
-		where: mock(() => ({
-			orderBy: mock(() => ({
-				limit: mock(() => Promise.resolve([]))
+const mockDb = vi.hoisted(() => ({
+	select: vi.fn(() => ({
+		from: vi.fn(() => ({
+			where: vi.fn(() => ({
+				orderBy: vi.fn(() => ({
+					limit: vi.fn(() => Promise.resolve([]))
+				})),
+				limit: vi.fn(() => Promise.resolve([]))
 			})),
-			limit: mock(() => Promise.resolve([]))
-		})),
-		orderBy: mock(() => Promise.resolve([]))
+			orderBy: vi.fn(() => Promise.resolve([]))
+		}))
 	}))
 }))
 
-const mockDb = {
-	select: mockSelect
-}
-
-mock.module('@/lib/db', () => ({
+vi.mock('@/lib/db', () => ({
 	db: mockDb
-}))
-
-// Mock the schema
-mock.module('@/lib/schema', () => ({
-	showcase: {
-		id: 'id',
-		slug: 'slug',
-		title: 'title',
-		description: 'description',
-		published: 'published',
-		featured: 'featured',
-		showcaseType: 'showcase_type',
-		displayOrder: 'display_order',
-		createdAt: 'created_at'
-	}
 }))
 
 // Import after mocks
@@ -49,15 +31,9 @@ import {
 	type ShowcaseType
 } from '@/lib/showcase'
 
-// mock.module('@/lib/db') outlives this file (mock.restore() never undoes
-// it), so hand later files the real no-op db.
-afterAll(() => {
-	restoreRealDb()
-})
-
 describe('Showcase Data Layer', () => {
 	beforeEach(() => {
-		mock.restore()
+		vi.restoreAllMocks()
 	})
 
 	describe('ShowcaseItem Type', () => {

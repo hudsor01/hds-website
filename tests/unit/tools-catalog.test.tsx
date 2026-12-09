@@ -1,5 +1,5 @@
-import { describe, expect, test } from 'bun:test'
 import { render, screen, within } from '@testing-library/react'
+import { describe, expect, test } from 'vitest'
 import ToolsCatalog from '@/app/(public)/tools/ToolsCatalog'
 import { TOOLS } from '@/app/(public)/tools/tools-data'
 

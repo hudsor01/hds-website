@@ -40,12 +40,11 @@
  * empty value.
  */
 
-import { describe, expect, test } from 'bun:test'
-import { readFile } from 'node:fs/promises'
+import { glob, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/postcss'
-import { Glob } from 'bun'
 import postcss, { type AtRule, type Root, type Rule } from 'postcss'
+import { describe, expect, test } from 'vitest'
 
 const GLOBALS_CSS = 'src/app/globals.css'
 const TAILWIND_THEME = 'node_modules/tailwindcss/theme.css'
@@ -230,7 +229,7 @@ async function scan(): Promise<Scan> {
 		defs.add(name)
 	}
 
-	for await (const file of new Glob(SRC_GLOB).scan()) {
+	for await (const file of glob(SRC_GLOB)) {
 		if (EXCLUDE_PATHS.some(skip => file.includes(skip))) {
 			continue
 		}

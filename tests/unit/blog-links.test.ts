@@ -5,8 +5,9 @@
  * in-memory ParsedPost objects; the fixture dir and real content blocks read
  * posts from disk. Nothing is written.
  */
-import { describe, expect, test } from 'bun:test'
+
 import { join } from 'node:path'
+import { describe, expect, test } from 'vitest'
 import { loadPosts } from '../../scripts/blog/build'
 import {
 	type BlogFrontmatter,
@@ -571,9 +572,8 @@ describe('publishedAt dates (UTC calendar days)', () => {
 				validatePost(target).filter(v => v.message.includes('publishedAt'))
 					.length
 			])
-		// Capture the effective zone and restore it by assignment. Deleting
-		// process.env.TZ removes Bun's TZ accessor, which freezes ICU at the
-		// last zone set below (Asia/Tokyo) for the rest of the run.
+		// Capture the effective zone and restore it by assignment, so the
+		// last zone set below (Asia/Tokyo) never outlives this test.
 		const original =
 			process.env.TZ ?? Intl.DateTimeFormat().resolvedOptions().timeZone
 		try {
@@ -891,8 +891,8 @@ const REAL_CONTENT_TIMEOUT_MS = 30_000
 describe('real content', () => {
 	// Errors only: a post at 1 qualifying inbound is a warning by design, so
 	// this never asserts that the full violation list is empty.
-	// Reads and lexes every post, so it scales with the blog and runs well
-	// past bun's 5s default under coverage on CI. REAL_CONTENT_TIMEOUT_MS
+	// Reads and lexes every post, so it scales with the blog and can run
+	// past the 5s default under coverage on CI. REAL_CONTENT_TIMEOUT_MS
 	// leaves headroom as posts are added.
 	test(
 		'content/blog has no link errors',

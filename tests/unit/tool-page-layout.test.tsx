@@ -2,7 +2,6 @@
 // Tests will fail until Plan 02 creates src/components/layout/ToolPageLayout.tsx
 // This file defines the acceptance criteria for TOOL-01, TOOL-02, and TOOL-03.
 
-import { afterEach, describe, expect, it, spyOn } from 'bun:test'
 import {
 	cleanup,
 	fireEvent,
@@ -11,6 +10,7 @@ import {
 	waitFor
 } from '@testing-library/react'
 import { toast } from 'sonner'
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { CalculatorInput } from '@/components/calculators/CalculatorInput'
 import { ToolPageLayout } from '@/components/layout/ToolPageLayout'
 
@@ -233,10 +233,10 @@ describe('ToolPageLayout: actions', () => {
 	})
 
 	it('copies copyText, toasts success and then runs onClick', async () => {
-		const writeText = spyOn(navigator.clipboard, 'writeText').mockResolvedValue(
-			undefined
-		)
-		const success = spyOn(toast, 'success')
+		const writeText = vi
+			.spyOn(navigator.clipboard, 'writeText')
+			.mockResolvedValue(undefined)
+		const success = vi.spyOn(toast, 'success')
 		let clicked = 0
 		render(
 			<ToolPageLayout
@@ -268,11 +268,19 @@ describe('ToolPageLayout: actions', () => {
 	})
 
 	it('toasts an error when the copy fails and skips onClick', async () => {
-		const writeText = spyOn(navigator.clipboard, 'writeText').mockRejectedValue(
-			new Error('denied')
-		)
-		const execCommand = spyOn(document, 'execCommand').mockReturnValue(false)
-		const failure = spyOn(toast, 'error')
+		const writeText = vi
+			.spyOn(navigator.clipboard, 'writeText')
+			.mockRejectedValue(new Error('denied'))
+		// happy-dom has no document.execCommand, the component's copy fallback
+		const execCommand = vi.fn(() => false)
+		Object.defineProperty(document, 'execCommand', {
+			configurable: true,
+			value: execCommand
+		})
+		onTestFinished(() => {
+			Reflect.deleteProperty(document, 'execCommand')
+		})
+		const failure = vi.spyOn(toast, 'error')
 		let clicked = 0
 		render(
 			<ToolPageLayout
@@ -298,7 +306,6 @@ describe('ToolPageLayout: actions', () => {
 		await waitFor(() => expect(failure).toHaveBeenCalledTimes(1))
 		expect(clicked).toBe(0)
 		writeText.mockRestore()
-		execCommand.mockRestore()
 		failure.mockRestore()
 	})
 

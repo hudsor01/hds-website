@@ -9,7 +9,7 @@
  * `Key (slug)=(jirahshop)...`). The predicate matches by code AND by the
  * literal `column` substring appearing in either field.
  */
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import { isUniqueViolation } from '@/lib/admin/db-errors'
 
 describe('isUniqueViolation', () => {

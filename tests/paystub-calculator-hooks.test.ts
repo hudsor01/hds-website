@@ -1,5 +1,5 @@
-import { describe, expect, it, mock } from 'bun:test'
 import { act, renderHook } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 import { usePaystubCalculations } from '@/hooks/use-paystub-calculations'
 import { usePaystubForm } from '@/hooks/use-paystub-form'
 import { usePaystubValidation } from '@/hooks/use-paystub-validation'
@@ -14,10 +14,10 @@ import { DEFAULT_WITHHOLDING, type PaystubData } from '@/types/paystub'
 describe('Paystub Calculator Hooks', () => {
 	describe('usePaystubCalculations', () => {
 		it('should calculate pay periods correctly', () => {
-			const mockSetPaystubData = mock()
-			const mockSetResultsVisible = mock()
-			const mockSetDocumentType = mock()
-			const mockSetSelectedPeriod = mock()
+			const mockSetPaystubData = vi.fn()
+			const mockSetResultsVisible = vi.fn()
+			const mockSetDocumentType = vi.fn()
+			const mockSetSelectedPeriod = vi.fn()
 
 			const mockData: PaystubData = {
 				employeeName: 'John Doe',
@@ -82,10 +82,10 @@ describe('Paystub Calculator Hooks', () => {
 		})
 
 		it('should handle overtime calculations', () => {
-			const mockSetPaystubData = mock()
-			const mockSetResultsVisible = mock()
-			const mockSetDocumentType = mock()
-			const mockSetSelectedPeriod = mock()
+			const mockSetPaystubData = vi.fn()
+			const mockSetResultsVisible = vi.fn()
+			const mockSetDocumentType = vi.fn()
+			const mockSetSelectedPeriod = vi.fn()
 
 			const mockData: PaystubData = {
 				employeeName: 'Jane Smith',

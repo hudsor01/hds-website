@@ -2,8 +2,9 @@
  * /favicon.ico is requested by browsers and crawlers by default; Crawl stats
  * showed it as a 404. The file is an ICO wrapping the 32x32 PNG from icon.tsx.
  */
-import { describe, expect, it } from 'bun:test'
+
 import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
 
 describe('src/app/favicon.ico', () => {
 	const ico = readFileSync('src/app/favicon.ico')

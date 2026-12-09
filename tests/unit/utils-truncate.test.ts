@@ -4,7 +4,7 @@
  * new edge cases come up — the function intentionally has no I/O so
  * round-trips stay fast.
  */
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import { truncateAtWord } from '@/lib/utils'
 
 describe('truncateAtWord', () => {

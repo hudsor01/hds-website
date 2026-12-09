@@ -7,7 +7,7 @@
  * collapse into a single dash; leading and trailing dashes are stripped.
  * Pure function, no DB call, no async.
  */
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import { slugify } from '@/lib/admin/slugify'
 
 describe('slugify', () => {

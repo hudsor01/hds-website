@@ -6,12 +6,11 @@
  *  - empty tokens are rejected outright
  */
 
-import { beforeEach, describe, expect, it, mock } from 'bun:test'
-import { cleanupMocks } from '../test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 describe('unsubscribe-token', () => {
 	beforeEach(() => {
-		mock.module('@/env', () => ({
+		vi.doMock('@/env', () => ({
 			env: {
 				NODE_ENV: 'test',
 				CSRF_SECRET: 'test-csrf-secret-for-testing-only-32chars'
@@ -25,7 +24,6 @@ describe('unsubscribe-token', () => {
 		const b = await generateUnsubscribeToken('user@example.com')
 		expect(a).toBe(b)
 		expect(a.length).toBeGreaterThan(40) // SHA-256 hex
-		cleanupMocks()
 	})
 
 	it('treats email casing/whitespace as the same identity', async () => {
@@ -33,7 +31,6 @@ describe('unsubscribe-token', () => {
 		const a = await generateUnsubscribeToken('user@example.com')
 		const b = await generateUnsubscribeToken('  USER@example.com  ')
 		expect(a).toBe(b)
-		cleanupMocks()
 	})
 
 	it('issues a different token for a different email', async () => {
@@ -41,7 +38,6 @@ describe('unsubscribe-token', () => {
 		const a = await generateUnsubscribeToken('one@example.com')
 		const b = await generateUnsubscribeToken('two@example.com')
 		expect(a).not.toBe(b)
-		cleanupMocks()
 	})
 
 	it('verifyUnsubscribeToken accepts a freshly-issued token', async () => {
@@ -50,7 +46,6 @@ describe('unsubscribe-token', () => {
 		)
 		const token = await generateUnsubscribeToken('user@example.com')
 		expect(await verifyUnsubscribeToken('user@example.com', token)).toBe(true)
-		cleanupMocks()
 	})
 
 	it('verifyUnsubscribeToken rejects a tampered token', async () => {
@@ -64,13 +59,11 @@ describe('unsubscribe-token', () => {
 		expect(await verifyUnsubscribeToken('user@example.com', flipped)).toBe(
 			false
 		)
-		cleanupMocks()
 	})
 
 	it('verifyUnsubscribeToken rejects an empty token', async () => {
 		const { verifyUnsubscribeToken } = await import('@/lib/unsubscribe-token')
 		expect(await verifyUnsubscribeToken('user@example.com', '')).toBe(false)
-		cleanupMocks()
 	})
 
 	it('verifyUnsubscribeToken rejects another email`s token', async () => {
@@ -79,7 +72,6 @@ describe('unsubscribe-token', () => {
 		)
 		const token = await generateUnsubscribeToken('one@example.com')
 		expect(await verifyUnsubscribeToken('two@example.com', token)).toBe(false)
-		cleanupMocks()
 	})
 
 	it('buildUnsubscribeUrl embeds email + token in canonical URL', async () => {
@@ -88,6 +80,5 @@ describe('unsubscribe-token', () => {
 		expect(url).toMatch(/^https:\/\/hudsondigitalsolutions\.com\/unsubscribe\?/)
 		expect(url).toContain('email=user%40example.com')
 		expect(url).toMatch(/&token=[0-9a-f]{40,}/)
-		cleanupMocks()
 	})
 })

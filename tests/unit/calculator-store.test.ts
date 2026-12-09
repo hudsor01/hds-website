@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'bun:test'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { useCalculatorStore } from '@/stores/calculator-store'
 import type { CalculationResults } from '@/types/ttl-types'
 

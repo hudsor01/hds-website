@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it, mock } from 'bun:test'
 import { cleanup, render } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 /**
  * Homepage structural assertions — Phase 57 Hero Redesign
@@ -17,12 +17,12 @@ import { cleanup, render } from '@testing-library/react'
 
 // Mock NewsletterSignup (uses client hooks: useAppForm, useNewsletterSubscription via react-query)
 // Must be declared before any imports that resolve the module
-mock.module('@/components/forms/NewsletterSignup', () => ({
+vi.mock('@/components/forms/NewsletterSignup', () => ({
 	NewsletterSignup: () => null
 }))
 
 // Mock next/link to render a plain anchor — required in happy-dom test environment
-mock.module('next/link', () => ({
+vi.mock('next/link', () => ({
 	default: ({
 		href,
 		children,

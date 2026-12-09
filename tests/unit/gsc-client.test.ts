@@ -4,7 +4,7 @@
  * messages (D7, D8, D15 C1, WR-01). Fetch and
  * clock are injected, so retries and backoff run with zero real waiting.
  */
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
 	classifyGoogleError,
 	createInspector,

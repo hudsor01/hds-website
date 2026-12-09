@@ -10,11 +10,11 @@
  * through.
  */
 
-import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import { NextRequest } from 'next/server'
-import { cleanupMocks, setupApiMocks } from '../test-utils'
+import { beforeEach, describe, expect, it, type Mock, vi } from 'vitest'
+import { setupApiMocks } from '../test-utils'
 
-const reportErrorSpy = mock()
+const reportErrorSpy = vi.fn()
 
 function makeRequest(body: unknown): NextRequest {
 	return new NextRequest('http://localhost/api/error-report', {
@@ -27,22 +27,18 @@ function makeRequest(body: unknown): NextRequest {
 // `@/lib/logger` is the complete mock from tests/setup.ts, re-applied in its
 // beforeEach (a fresh instance per test). Read the CURRENT instance at assert
 // time so this sees the same spy the route's live import binding resolves to.
-async function currentLoggerError(): Promise<ReturnType<typeof mock>> {
+async function currentLoggerError(): Promise<Mock> {
 	const { logger } = await import('@/lib/logger')
-	return logger.error as ReturnType<typeof mock>
+	return logger.error as Mock
 }
 
 describe('POST /api/error-report', () => {
 	beforeEach(() => {
 		setupApiMocks()
 		reportErrorSpy.mockClear()
-		mock.module('@/lib/error-tracking', () => ({
+		vi.doMock('@/lib/error-tracking', () => ({
 			reportError: reportErrorSpy
 		}))
-	})
-
-	afterEach(() => {
-		cleanupMocks()
 	})
 
 	it('returns 204 for a well-formed report and captures it', async () => {

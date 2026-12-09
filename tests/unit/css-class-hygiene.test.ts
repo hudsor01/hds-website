@@ -27,9 +27,8 @@
  * explicit allowlist entry below with the rationale, or rename the utility.
  */
 
-import { describe, expect, test } from 'bun:test'
-import { readFile } from 'node:fs/promises'
-import { Glob } from 'bun'
+import { glob, readFile } from 'node:fs/promises'
+import { describe, expect, test } from 'vitest'
 
 const SRC_GLOB = 'src/**/*.{ts,tsx,css}'
 const GLOBALS_CSS = 'src/app/globals.css'
@@ -85,8 +84,7 @@ interface Violation {
 
 async function findMatches(pattern: RegExp): Promise<Violation[]> {
 	const violations: Violation[] = []
-	const glob = new Glob(SRC_GLOB)
-	for await (const file of glob.scan()) {
+	for await (const file of glob(SRC_GLOB)) {
 		if (EXCLUDE_PATHS.some(skip => file.includes(skip))) {
 			continue
 		}

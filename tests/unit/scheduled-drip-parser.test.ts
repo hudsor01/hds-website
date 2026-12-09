@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { parseContent } from '@/emails/_components/scheduled-drip-parser'
 
 describe('scheduled-drip parseContent', () => {

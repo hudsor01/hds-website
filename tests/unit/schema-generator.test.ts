@@ -3,7 +3,7 @@
  * Locks src/lib/schema-generator.ts.
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
 	buildLocalBusinessSchema,
 	LOCAL_BUSINESS_TYPES,

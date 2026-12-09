@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 
 /**
  * ContactWelcome's render logic boils down to one piece of pure logic:

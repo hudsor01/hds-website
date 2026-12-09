@@ -5,7 +5,7 @@
  * Graph and Twitter block, all pointing at the same URL.
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
 	absoluteUrl,
 	BRAND_SUFFIX,

@@ -4,8 +4,8 @@
  * name), and the shortcut stays discoverable through aria-keyshortcuts.
  */
 
-import { describe, expect, mock, test } from 'bun:test'
 import { fireEvent, render, within } from '@testing-library/react'
+import { describe, expect, test, vi } from 'vitest'
 import CommandPaletteTrigger from '@/components/cmdk/CommandPaletteTrigger'
 
 describe('CommandPaletteTrigger', () => {
@@ -19,7 +19,7 @@ describe('CommandPaletteTrigger', () => {
 	})
 
 	test('opens the palette on click', () => {
-		const listener = mock(() => {})
+		const listener = vi.fn(() => {})
 		window.addEventListener('palette:open', listener)
 		try {
 			const { container } = render(<CommandPaletteTrigger />)

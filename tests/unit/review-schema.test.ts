@@ -3,7 +3,7 @@
  * No reviews must mean no rating claim at all.
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { BUSINESS_ID, generateReviewSchema } from '@/lib/seo-utils'
 import type { Testimonial } from '@/types/testimonials'
 

@@ -3,14 +3,13 @@
  * reported when the page is hidden, and a plain fetch is cancelled then.
  * Automated browsers report nothing, so bots do not skew the stored p75.
  */
-import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { storeWebVital } from '@/components/utilities/WebVitalsReporting'
 
 const testEnv = (globalThis as { __TEST_ENV?: Record<string, unknown> })
 	.__TEST_ENV as Record<string, unknown>
 
 describe('storeWebVital', () => {
-	const originalFetch = globalThis.fetch
 	const originalNodeEnv = testEnv.NODE_ENV
 	let calls: { url: string; init: RequestInit | undefined }[] = []
 
@@ -25,17 +24,16 @@ describe('storeWebVital', () => {
 	beforeEach(() => {
 		calls = []
 		setWebdriver(false)
-		globalThis.fetch = (async (
-			input: string | URL | Request,
-			init?: RequestInit
-		) => {
-			calls.push({ url: String(input), init })
-			return new Response(null, { status: 204 })
-		}) as typeof fetch
+		vi.stubGlobal(
+			'fetch',
+			async (input: string | URL | Request, init?: RequestInit) => {
+				calls.push({ url: String(input), init })
+				return new Response(null, { status: 204 })
+			}
+		)
 	})
 
 	afterEach(() => {
-		globalThis.fetch = originalFetch
 		testEnv.NODE_ENV = originalNodeEnv
 		setWebdriver(originalWebdriver)
 	})

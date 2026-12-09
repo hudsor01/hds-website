@@ -1,6 +1,6 @@
 /**
- * Shared fakes for the gsc-*.test.ts files. Not a .test.ts, so bun does not
- * run it. Fetch and clock are injected as arguments (no mock.module), and
+ * Shared fakes for the gsc-*.test.ts files. Not a .test.ts, so Vitest does
+ * not run it. Fetch and clock are injected as arguments (no module mocks), and
  * RSA keys are generated at runtime so no real key ever enters the repo.
  */
 import { generateKeyPairSync } from 'node:crypto'

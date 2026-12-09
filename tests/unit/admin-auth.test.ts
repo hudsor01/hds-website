@@ -9,14 +9,10 @@
  * CI when admin.ts loads before this file's beforeEach). We mutate the
  * shared `env` object directly so the live binding inside admin.ts reflects
  * each test's setup.
- *
- * Per oven-sh/bun#7823, `mock.module()` registrations leak across test
- * files (mock.restore() does NOT unregister them). For the real admin.ts
- * to be visible here, NO other test file may `mock.module('@/lib/auth/admin', ...)`.
  */
 
-import { beforeEach, describe, expect, it } from 'bun:test'
 import { NextRequest } from 'next/server'
+import { beforeEach, describe, expect, it } from 'vitest'
 
 const VALID_ADMIN_SECRET = 'test-admin-secret-that-is-32-chars!!'
 

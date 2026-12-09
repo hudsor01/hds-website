@@ -3,7 +3,7 @@
  * producer of blog data for the site. Fixtures are written to a temp dir so
  * the real content/blog tree is never touched.
  */
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+
 import {
 	existsSync,
 	mkdtempSync,
@@ -13,6 +13,7 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import {
 	compileAll,
 	compilePosts,
@@ -467,8 +468,8 @@ describe('no compiled <a> points at a post that is not live', () => {
 		expect(onTheDay).toEqual({ offenders: [], postLinks: FORMS.length })
 	})
 
-	// Compiles every real post, so it scales with the blog and runs past
-	// bun's 5s default under coverage on CI.
+	// Compiles every real post, so it scales with the blog and can run past
+	// the 5s default under coverage on CI.
 	test('real content: no compiled <a> resolves to a non-live post', () => {
 		const now = new Date()
 		const posts = loadPosts()

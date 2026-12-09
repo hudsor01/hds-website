@@ -1,17 +1,9 @@
-import {
-	afterAll,
-	afterEach,
-	beforeEach,
-	describe,
-	expect,
-	it,
-	mock
-} from 'bun:test'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ReactElement } from 'react'
-import { mockNextNavigation, restoreRealDb } from '../test-utils'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { mockNextNavigation } from '../test-utils'
 
 const renderWithQueryClient = (ui: ReactElement) => {
 	const queryClient = new QueryClient({
@@ -34,12 +26,6 @@ const renderWithQueryClient = (ui: ReactElement) => {
 // Set database environment variables for testing
 process.env.DATABASE_URL = 'postgresql://test:test@localhost:5432/test'
 
-// mock.module('@/lib/db') outlives this file (mock.restore() never undoes
-// it), so hand later files the real no-op db.
-afterAll(() => {
-	restoreRealDb()
-})
-
 describe('ContactForm Component', () => {
 	beforeEach(() => {
 		// Stub the client hooks on top of the real module (never a partial
@@ -47,18 +33,18 @@ describe('ContactForm Component', () => {
 		mockNextNavigation()
 
 		// Mock database client
-		mock.module('@/lib/db', () => ({
+		vi.doMock('@/lib/db', () => ({
 			db: {
-				select: mock().mockReturnValue({
-					from: mock().mockReturnValue({
-						where: mock().mockReturnValue({
-							limit: mock().mockResolvedValue([])
+				select: vi.fn().mockReturnValue({
+					from: vi.fn().mockReturnValue({
+						where: vi.fn().mockReturnValue({
+							limit: vi.fn().mockResolvedValue([])
 						})
 					})
 				}),
-				insert: mock().mockReturnValue({
-					values: mock().mockReturnValue({
-						returning: mock().mockResolvedValue([])
+				insert: vi.fn().mockReturnValue({
+					values: vi.fn().mockReturnValue({
+						returning: vi.fn().mockResolvedValue([])
 					})
 				})
 			}
@@ -67,7 +53,7 @@ describe('ContactForm Component', () => {
 
 	afterEach(() => {
 		cleanup()
-		mock.restore()
+		vi.restoreAllMocks()
 	})
 
 	it('should render all form fields', async () => {
