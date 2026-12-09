@@ -181,7 +181,7 @@ describe('Footer Component', () => {
 			'Solutions',
 			'Company',
 			'Resources',
-			'Rather just talk?'
+			'Rather just email?'
 		])
 		expect(screen.getByText('HDS')).toBeInTheDocument()
 	})

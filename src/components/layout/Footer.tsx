@@ -184,14 +184,14 @@ export default function Footer() {
 						    which duplicated the closing-CTA card immediately above
 						    in the homepage's last section (audit #272). Repurposed
 						    as a direct-contact panel so the section earns its own
-						    keep — email and phone are the unique value vs. the
+						    keep — direct email is the unique value vs. the
 						    form-routing CTA card above. */}
 						<div className="md:col-span-1">
 							<h2 className="text-foreground font-semibold mb-heading">
-								Rather just talk?
+								Rather just email?
 							</h2>
 							<p className="text-xs text-muted-foreground mb-heading">
-								Email or call me. Fastest way to a quote with no form to fill
+								Write me directly. Fastest way to a quote with no form to fill
 								out.
 							</p>
 
