@@ -1,7 +1,6 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"framework": "nextjs",
-	"bunVersion": "1.x",
 	"installCommand": "rm -rf node_modules && bun install --frozen-lockfile",
 	"buildCommand": "bun run build",
 	"rewrites": [
