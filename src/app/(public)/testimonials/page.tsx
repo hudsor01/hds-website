@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 	return buildMetadata({
 		title: 'Client Reviews | Hudson Digital',
 		description:
-			'Reviews from Dallas-Fort Worth small business owners I have built websites for, published in their own words after the project.',
+			'Reviews from small business owners I have built websites for, published in their own words after the project.',
 		path: '/testimonials',
 		// An empty review page is thin content: index it once a real
 		// review is published.

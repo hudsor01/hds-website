@@ -1,5 +1,5 @@
 /**
- * Sitemap lastmod for hand-authored pages: static, legal, service, location
+ * Sitemap lastmod for hand-authored pages: static, legal, service
  * and tool pages. Blog listings are dated by their posts, never from here.
  *
  * Each value is the UTC calendar date of the page's last significant
@@ -38,13 +38,6 @@ export const PAGE_DATES = {
 	'/services/local-seo': '2026-11-14',
 	'/services/booking-payments': '2026-11-14',
 	'/website-migration': '2026-11-15',
-
-	// Locations section
-	'/locations': '2026-11-14',
-	'/locations/lewisville': '2026-11-14',
-	'/locations/dallas': '2026-11-13',
-	'/locations/fort-worth': '2026-11-13',
-	'/locations/arlington': '2026-11-13',
 
 	// Tools
 	'/tools/roi-calculator': '2026-11-23',

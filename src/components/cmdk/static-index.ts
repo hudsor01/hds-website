@@ -84,14 +84,6 @@ const PAGE_ENTRIES: readonly PaletteEntry[] = [
 		keywords: ['questions', 'help']
 	},
 	{
-		id: 'page:locations',
-		label: 'Locations',
-		description: 'Service areas I cover',
-		href: ROUTES.LOCATIONS,
-		group: 'Pages',
-		keywords: ['areas', 'cities', 'regions']
-	},
-	{
 		id: 'page:website-migration',
 		label: 'Website Migration',
 		description: 'Move an existing site without losing search rankings',

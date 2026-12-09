@@ -16,12 +16,12 @@ import { ExitIntentModal } from '@/components/utilities/ExitIntentModal'
 import { JsonLd } from '@/components/utilities/JsonLd'
 import { ROUTES, TOOL_ROUTES } from '@/lib/constants/routes'
 import { buildMetadata } from '@/lib/seo-config'
-import { generateLocalBusinessSchema } from '@/lib/seo-utils'
+import { generateBusinessSchema } from '@/lib/seo-utils'
 
 export const metadata: Metadata = buildMetadata({
-	title: 'Hudson Digital Solutions | Dallas-Fort Worth Web Design',
+	title: 'Hudson Digital Solutions | Small Business Web Design',
 	description:
-		'Dallas-Fort Worth web design from Hudson Digital Solutions. I build fast, mobile-ready websites for small businesses, made to turn visitors into leads.',
+		'Small business web design from Hudson Digital Solutions. I build fast, mobile-ready websites for small businesses anywhere, made to turn visitors into leads.',
 	path: '/'
 })
 
@@ -68,7 +68,7 @@ const solutions = [
 		Icon: TrendingUp,
 		title: 'Found When Customers Search',
 		description:
-			'Built to show up when people in DFW search for what you do. Real local SEO, fast load times and the details Google looks for, so your reputation gets seen by the people nearby.',
+			'Built to show up when people search for what you do. Real local SEO, fast load times and the details Google looks for, so your reputation gets seen by the customers near you.',
 		stat: 'Built in',
 		statLabel: 'local SEO',
 		ctaLabel: 'Read My SEO Approach',
@@ -89,7 +89,7 @@ const solutions = [
 export default function HomePage() {
 	return (
 		<div className="min-h-screen bg-background">
-			<JsonLd data={generateLocalBusinessSchema()} />
+			<JsonLd data={generateBusinessSchema()} />
 			{/* ── HERO ──────────────────────────────────────────── */}
 			<section className="relative overflow-hidden bg-background">
 				<div
@@ -112,7 +112,7 @@ export default function HomePage() {
 							<p className="text-lead text-muted-foreground max-w-lg text-balance">
 								You&apos;ve got the 5-star ratings and the word-of-mouth. But
 								when someone Googles you, there&apos;s no website to send them
-								to, or one that doesn&apos;t do you justice. I build DFW small
+								to, or one that doesn&apos;t do you justice. I build small
 								businesses a fast, professional website that turns your
 								reputation into booked customers.
 							</p>

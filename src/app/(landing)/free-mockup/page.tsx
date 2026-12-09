@@ -1,4 +1,4 @@
-import { CheckCircle, Phone } from 'lucide-react'
+import { CheckCircle, Mail } from 'lucide-react'
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 	alternates: { canonical: '/free-mockup' },
 	title: 'Free Website Mockup for Your Business | Hudson Digital',
 	description:
-		'See your new website before you pay anything. I design a free custom mockup for Dallas-Fort Worth small businesses, no cost and no obligation.',
+		'See your new website before you pay anything. I design a free custom mockup for your small business, no cost and no obligation.',
 	openGraph: {
 		title: 'See Your New Website Before You Pay | Hudson Digital',
 		description:
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const BENEFITS = [
 	'Completely free, with no obligation',
 	'See your design before you commit a dollar',
-	'Built for Dallas-Fort Worth small businesses'
+	'Built for small businesses'
 ]
 
 const STEPS = [
@@ -80,11 +80,11 @@ export default function FreeMockupPage() {
 						/>
 					</Link>
 					<a
-						href={`tel:${BUSINESS_INFO.phone.replace(/\D/g, '')}`}
+						href={`mailto:${BUSINESS_INFO.email}`}
 						className="flex items-center gap-2 text-sm text-muted-foreground hover:text-accent-text transition-colors"
 					>
-						<Phone className="h-4 w-4" aria-hidden="true" />
-						<span>{BUSINESS_INFO.phone}</span>
+						<Mail className="h-4 w-4" aria-hidden="true" />
+						<span>{BUSINESS_INFO.email}</span>
 					</a>
 				</div>
 			</header>

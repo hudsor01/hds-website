@@ -13,10 +13,10 @@ import FaqClient from './FaqClient'
 export const metadata: Metadata = buildMetadata({
 	title: 'Frequently Asked Questions | Hudson Digital',
 	description:
-		'Real answers about my small business web design in Dallas-Fort Worth: pricing, process, timelines and what every site I build includes.',
+		'Real answers about my small business web design: pricing, process, timelines and what every site I build includes.',
 	path: '/faq',
 	socialDescription:
-		'Questions about my small business web design in Dallas-Fort Worth: pricing, process, timelines and what every project I take on includes.'
+		'Questions about my small business web design: pricing, process, timelines and what every project I take on includes.'
 })
 
 export default function FAQPage() {

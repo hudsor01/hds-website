@@ -12,7 +12,7 @@ import { getShowcaseItems } from '@/lib/showcase'
 export const metadata: Metadata = buildMetadata({
 	title: 'Showcase | Hudson Digital',
 	description:
-		'Websites I built for DFW small businesses that turn traffic into booked jobs and paid invoices. See the work, the numbers and how it gets done.',
+		'Websites I built for small businesses that turn traffic into booked jobs and paid invoices. See the work, the numbers and how it gets done.',
 	path: '/showcase'
 })
 
@@ -200,8 +200,8 @@ export default function ShowcasePage() {
 						Real Projects. Real Results.
 					</h1>
 					<p className="text-lead text-muted-foreground max-w-2xl mx-auto mt-6 mb-10">
-						Websites I built for DFW small businesses. Each one gets the
-						business found, books the work and gets it paid. Here is the proof.
+						Websites I built for small businesses. Each one gets the business
+						found, books the work and gets it paid. Here is the proof.
 					</p>
 
 					<div className="flex flex-col sm:flex-row gap-3 justify-center">

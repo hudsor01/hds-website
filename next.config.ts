@@ -1,6 +1,5 @@
 import { withSentryConfig } from '@sentry/nextjs/config'
 import type { NextConfig } from 'next'
-import { RETIRED_LOCATION_SLUGS } from './src/lib/locations/retired'
 
 const nextConfig: NextConfig = {
 	compress: true,
@@ -68,12 +67,20 @@ const nextConfig: NextConfig = {
 				destination: '/testimonials',
 				statusCode: 301
 			},
-			// Out-of-area city pages, retired for good (see the file's note).
-			...RETIRED_LOCATION_SLUGS.map(slug => ({
-				source: `/locations/${slug}`,
-				destination: '/locations',
+			// City pages, retired for good. The business works online for
+			// clients anywhere and has no street address, so per-city pages
+			// were doorway pages. The four DFW pages went 2026-12-08, the
+			// out-of-area ones on 2026-11-14; all land on the services hub.
+			{
+				source: '/locations',
+				destination: '/services',
 				permanent: true
-			}))
+			},
+			{
+				source: '/locations/:slug*',
+				destination: '/services',
+				permanent: true
+			}
 		]
 	},
 

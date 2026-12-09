@@ -23,12 +23,12 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-	title: 'Hudson Digital Solutions | Dallas-Fort Worth Web Design',
+	title: 'Hudson Digital Solutions | Small Business Web Design',
 	description:
 		'Professional website design and development for small businesses. Fast, mobile-ready websites built to turn visitors into customers.',
 	metadataBase: new URL('https://hudsondigitalsolutions.com'),
 	openGraph: {
-		title: 'Hudson Digital Solutions | Dallas-Fort Worth Web Design',
+		title: 'Hudson Digital Solutions | Small Business Web Design',
 		description:
 			'Professional website design and development for small businesses. Fast, mobile-ready websites built to turn visitors into customers.',
 		url: 'https://hudsondigitalsolutions.com',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 	},
 	twitter: {
 		card: 'summary_large_image',
-		title: 'Hudson Digital Solutions | Dallas-Fort Worth Web Design',
+		title: 'Hudson Digital Solutions | Small Business Web Design',
 		description:
 			'Professional website design and development for small businesses. Fast, mobile-ready websites built to turn visitors into customers.'
 	},
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
 	// No `alternates.canonical` here: Next.js inherits non-title metadata
 	// fields (alternates included) into every child page that does not set
 	// its own. A canonical declared on the root layout therefore cascades
-	// to /showcase, /contact, all /tools/*, /locations, /help/* etc. as a
+	// to /showcase, /contact, all /tools/*, /help/* etc. as a
 	// self-defeating "duplicate of the homepage" signal that drops them
 	// from the index. The homepage sets its own self-canonical in
 	// src/app/(public)/page.tsx; every other indexable route declares its

@@ -2,10 +2,10 @@
  * Content Pages E2E Tests — Structural Scaffold
  * =============================================================================
  *
- * Wave 0 structural assertions for all 4 content pages:
+ * Wave 0 structural assertions for the content pages:
  * - Services (/services) — PAGE-01
  * - About (/about) — PAGE-02
- * - Location slug (/locations/dallas) — PAGE-03
+ * - Retired city pages (/locations/*) redirect to /services — PAGE-03
  * - Contact (/contact) — PAGE-04
  *
  * Strategy: structural layout assertions only. Tests verify headings, sections,
@@ -96,36 +96,19 @@ test.describe('About page', () => {
 })
 
 // ---------------------------------------------------------------------------
-// Location Slug Page — PAGE-03
+// Retired city pages — PAGE-03
 // ---------------------------------------------------------------------------
 
-test.describe('Location slug page (Dallas)', () => {
-	test.beforeEach(async ({ page }) => {
-		await page.goto('/locations/dallas')
-		await page.waitForLoadState('networkidle')
-	})
-
-	test('has h1 visible', async ({ page }) => {
-		await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-	})
-
-	test('makes no per-city client or project claims', async ({ page }) => {
-		// The page used to show "10+ Local Businesses Served, 40+ Projects
-		// Completed, 100% Client Satisfaction" for every city, none of it real.
-		await expect(page.getByText(/Projects Completed/i)).toHaveCount(0)
-		await expect(page.getByText(/Client Satisfaction/i)).toHaveCount(0)
-	})
-
-	test('has services section', async ({ page }) => {
-		// Location pages list what is built for that area
-		await expect(
-			page.getByRole('heading', { name: /What I Build in Dallas/i })
-		).toBeVisible()
-	})
-
-	test('has closing CTA button linking to /contact', async ({ page }) => {
-		const contactLinks = page.locator('a[href="/contact"]')
-		await expect(contactLinks.first()).toBeVisible()
+test.describe('Retired city pages', () => {
+	test('every /locations URL lands on /services', async ({ page }) => {
+		for (const path of [
+			'/locations',
+			'/locations/dallas',
+			'/locations/denver'
+		]) {
+			await page.goto(path)
+			await expect(page).toHaveURL(/\/services$/)
+		}
 	})
 })
 

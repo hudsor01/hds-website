@@ -4,14 +4,12 @@ import {
 	Check,
 	Clock,
 	Globe,
-	Phone,
 	Shield,
 	Zap
 } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { BUSINESS_INFO } from '@/lib/constants/business'
 import { ROUTES } from '@/lib/constants/routes'
 import { buildMetadata } from '@/lib/seo-config'
 
@@ -150,14 +148,6 @@ export default function WebsiteMigrationPage() {
 								<ArrowRight className="w-4 h-4" />
 							</Link>
 						</Button>
-						{BUSINESS_INFO.phone && (
-							<Button asChild variant="outline-strong" size="xl">
-								<a href={`tel:${BUSINESS_INFO.phone.replace(/\D/g, '')}`}>
-									<Phone className="w-4 h-4" />
-									{BUSINESS_INFO.phone}
-								</a>
-							</Button>
-						)}
 					</div>
 				</div>
 			</section>
@@ -383,15 +373,6 @@ export default function WebsiteMigrationPage() {
 										<ArrowRight className="w-5 h-5" />
 									</Link>
 								</Button>
-
-								{BUSINESS_INFO.phone && (
-									<Button asChild variant="outline-strong" size="xl">
-										<a href={`tel:${BUSINESS_INFO.phone.replace(/\D/g, '')}`}>
-											<Phone className="w-5 h-5" />
-											Call {BUSINESS_INFO.phone}
-										</a>
-									</Button>
-								)}
 							</div>
 						</div>
 					</div>

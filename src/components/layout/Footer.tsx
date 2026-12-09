@@ -1,6 +1,6 @@
 'use client'
 
-import { CheckCircle, Clock, Mail, Phone, Rocket } from 'lucide-react'
+import { CheckCircle, Clock, Mail, Rocket } from 'lucide-react'
 import Link from 'next/link'
 import { BUSINESS_INFO } from '@/lib/constants/business'
 import { ROUTES } from '@/lib/constants/routes'
@@ -31,7 +31,6 @@ const footerLinks = {
 	// only via the sitemap or the JS-only command palette.
 	resources: [
 		{ name: 'Blog', href: ROUTES.BLOG },
-		{ name: 'Service Areas', href: ROUTES.LOCATIONS },
 		{ name: 'FAQ', href: ROUTES.FAQ },
 		{ name: 'Testimonials', href: ROUTES.TESTIMONIALS }
 	]
@@ -88,7 +87,7 @@ export default function Footer() {
 									<p className="text-h4 font-display text-foreground">HDS</p>
 								</div>
 								<p className="text-accent-text text-xs font-semibold mb-subheading">
-									Websites built like revenue systems for DFW small businesses.
+									Websites built like revenue systems for small businesses.
 								</p>
 								<p className="text-xs text-muted-foreground">
 									I spent nearly a decade in revenue operations before I built
@@ -185,14 +184,14 @@ export default function Footer() {
 						    which duplicated the closing-CTA card immediately above
 						    in the homepage's last section (audit #272). Repurposed
 						    as a direct-contact panel so the section earns its own
-						    keep — email and phone are the unique value vs. the
+						    keep — direct email is the unique value vs. the
 						    form-routing CTA card above. */}
 						<div className="md:col-span-1">
 							<h2 className="text-foreground font-semibold mb-heading">
-								Rather just talk?
+								Rather just email?
 							</h2>
 							<p className="text-xs text-muted-foreground mb-heading">
-								Email or call me. Fastest way to a quote with no form to fill
+								Write me directly. Fastest way to a quote with no form to fill
 								out.
 							</p>
 
@@ -213,18 +212,6 @@ export default function Footer() {
 										{BUSINESS_INFO.email}
 									</span>
 								</a>
-
-								{BUSINESS_INFO.phone && (
-									<a
-										href={`tel:${BUSINESS_INFO.phone.replace(/\D/g, '')}`}
-										className="flex items-center justify-center gap-tight w-full min-w-0 px-4 py-3 rounded-md border border-border text-muted-foreground hover:text-foreground hover:border-accent hover:bg-accent/5 transition-smooth"
-									>
-										<Phone className="h-4 w-4 shrink-0" />
-										<span className="text-xs truncate">
-											{BUSINESS_INFO.phone}
-										</span>
-									</a>
-								)}
 							</div>
 						</div>
 					</div>

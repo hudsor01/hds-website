@@ -1,5 +1,5 @@
 /**
- * The sitemap entry list: one builder shared by the sitemap index, the four
+ * The sitemap entry list: one builder shared by the sitemap index, the three
  * section children and the tests, so within one render they agree about
  * which URLs exist, which section each belongs to and when each last
  * changed. Each route loads and revalidates its sources on its own, so after
@@ -9,7 +9,6 @@
  * Sections:
  * - blog: /blog, every post, every tag page, every author page
  * - services: /services, every /services/<slug>, /website-migration
- * - locations: /locations, every /locations/<slug>
  * - core: everything else (home, about, contact, faq, showcase and its items,
  *   tools, help hub/categories/articles, testimonials, legal pages)
  *
@@ -44,7 +43,6 @@ import {
 	getAllCategorySlugs,
 	getAllPublishedArticles
 } from '@/lib/help-articles'
-import { getAllLocationSlugs } from '@/lib/locations'
 import { logger } from '@/lib/logger'
 import { absoluteUrl } from '@/lib/seo-config'
 import { getShowcaseItems } from '@/lib/showcase'
@@ -83,7 +81,6 @@ export interface SitemapSources {
 	authorSlugs: readonly string[]
 	services: readonly { slug: string; blogTag: string }[]
 	toolHrefs: readonly string[]
-	locationSlugs: readonly string[]
 	showcase: readonly {
 		slug: string
 		updatedAt: Date | null
@@ -130,7 +127,6 @@ export async function loadSitemapSources(): Promise<SitemapSources> {
 		authorSlugs: authors.map(author => author.slug),
 		services: SERVICES.map(({ slug, blogTag }) => ({ slug, blogTag })),
 		toolHrefs: TOOLS.map(tool => tool.href),
-		locationSlugs: getAllLocationSlugs(),
 		showcase,
 		helpCategorySlugs: getAllCategorySlugs(),
 		helpArticles: help,
@@ -285,17 +281,12 @@ export function buildSitemapEntries(sources: SitemapSources): SitemapEntry[] {
 			0.8
 		),
 		entry('/tools', 'core', pageDate('/tools'), 'monthly', 0.7),
-		entry('/locations', 'locations', pageDate('/locations'), 'monthly', 0.8),
 		entry('/privacy', 'core', pageDate('/privacy'), 'yearly', 0.3),
 		entry('/terms', 'core', pageDate('/terms'), 'yearly', 0.3),
 		// Derived from the TOOLS registry (public tools only).
 		...sources.toolHrefs.map(href =>
 			entry(href, 'core', pageDate(href), 'monthly', 0.7)
 		),
-		...sources.locationSlugs.map(slug => {
-			const path = `/locations/${slug}`
-			return entry(path, 'locations', pageDate(path), 'monthly', 0.7)
-		}),
 		...(helpHubDate
 			? [entry('/help', 'core', helpHubDate, 'monthly', 0.6)]
 			: []),

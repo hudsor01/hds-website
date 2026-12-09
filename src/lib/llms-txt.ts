@@ -73,11 +73,6 @@ const KEY_PAGES: readonly LinkEntry[] = [
 
 const SECONDARY_PAGES: readonly LinkEntry[] = [
 	{
-		title: 'Locations',
-		href: '/locations',
-		description: 'Local web design pages by city.'
-	},
-	{
 		title: 'RSS feed',
 		href: '/rss',
 		description: 'The 20 newest blog posts.'
@@ -99,15 +94,14 @@ function section(heading: string, entries: readonly LinkEntry[]): string {
 }
 
 export function buildLlmsTxt({ services, tools, posts }: LlmsTxtInput): string {
-	const { location } = BUSINESS_INFO
 	const intro = [
 		`# ${BUSINESS_INFO.name}`,
 		'',
-		`> Web design studio in ${location.city}, ${location.stateCode}, run by founder Richard Hudson. It builds fast, mobile-ready websites for Dallas-Fort Worth small businesses, then wires in local search, online booking, payments and lead follow-up so the site brings in work.`,
+		'> Online web design studio run by founder Richard Hudson. It builds fast, mobile-ready websites for small businesses anywhere in the United States, then wires in local search, online booking, payments and lead follow-up so the site brings in work.',
 		'',
-		'Richard spent nearly a decade in revenue operations (Salesforce, HubSpot, Power BI, Workato) before building websites. Work is in person across the Dallas-Fort Worth metroplex and remote for clients elsewhere. There are no fixed prices or packages: every project is priced after a free website plan call, once its scope is clear. The Website Cost Estimator is an illustrative planning model for scoping a project, not market data and not a quote.',
+		'Richard spent nearly a decade in revenue operations (Salesforce, HubSpot, Power BI, Workato) before building websites. All work is done remotely. There are no fixed prices or packages: every project is priced after a free website plan call, once its scope is clear. The Website Cost Estimator is an illustrative planning model for scoping a project, not market data and not a quote.',
 		'',
-		`Contact: ${BUSINESS_INFO.email}, ${BUSINESS_INFO.phone}. ${location.streetAddress}, ${location.city}, ${location.stateCode} ${location.postalCode}.`
+		`Contact: ${BUSINESS_INFO.email}.`
 	].join('\n')
 
 	return [
