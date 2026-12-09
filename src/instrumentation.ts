@@ -7,8 +7,8 @@ import { SENTRY_TUNNEL_PATH } from '@/lib/sentry-tunnel'
 //
 // The managed tunnel forwards only envelopes for this server DSN, so it is no
 // open relay. On Vercel (production), withSentryConfig generates
-// app/sentry-tunnel/route.js at build and rewrites envelope posts to it; that
-// route answers them on the Bun runtime too. Off Vercel,
+// app/sentry-tunnel/route.js at build and rewrites envelope posts to it, and
+// that route answers them. Off Vercel,
 // serveTunnelIntegration answers them by hooking node:http, which works under
 // Node (`next start`) but not under Bun's node:http (`bun --bun next start`),
 // where tunnel posts fall through to the app's 404.
