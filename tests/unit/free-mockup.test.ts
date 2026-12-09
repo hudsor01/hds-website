@@ -4,7 +4,7 @@
  * pipeline accepts (synthesized message over the 10-char minimum, tagged
  * service, business mapped to company, attribution passed through).
  */
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import type { Attribution } from '@/lib/attribution'
 import {
 	buildFreeMockupPayload,

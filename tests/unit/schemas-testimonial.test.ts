@@ -6,7 +6,7 @@
  * caller — the tests guard the boundary.
  */
 
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import {
 	createTestimonialRequestSchema,
 	testimonialSubmitSchema

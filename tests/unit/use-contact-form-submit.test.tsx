@@ -1,7 +1,7 @@
-import { afterEach, describe, expect, it, mock } from 'bun:test'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 /**
  * Regression guard for the silent lead-loss bug: the submit hook used to
@@ -12,14 +12,14 @@ import type { ReactNode } from 'react'
  * content-type contract: the hook MUST send a JSON body.
  */
 
-const csrfFetchMock = mock(
+const csrfFetchMock = vi.fn(
 	async () =>
 		new Response(JSON.stringify({ message: 'ok' }), {
 			status: 200,
 			headers: { 'Content-Type': 'application/json' }
 		})
 )
-mock.module('@/lib/api/csrf-fetch', () => ({ csrfFetch: csrfFetchMock }))
+vi.mock('@/lib/api/csrf-fetch', () => ({ csrfFetch: csrfFetchMock }))
 
 const { useContactFormSubmit } = await import('@/hooks/use-contact-form-submit')
 

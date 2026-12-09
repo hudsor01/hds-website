@@ -9,10 +9,10 @@
  * modes (runtimeError, null score).
  */
 
-import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test'
 import { NextRequest } from 'next/server'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { apiErrorSchema, pagespeedSuccessSchema } from '@/lib/schemas/pagespeed'
-import { cleanupMocks, setupApiMocks } from '../test-utils'
+import { setupApiMocks } from '../test-utils'
 
 function makeRequest(url: string | null) {
 	const u = url
@@ -24,10 +24,6 @@ function makeRequest(url: string | null) {
 describe('GET /api/pagespeed (SSRF guard)', () => {
 	beforeEach(() => {
 		setupApiMocks()
-	})
-
-	afterEach(() => {
-		cleanupMocks()
 	})
 
 	it('returns 400 when url is missing', async () => {
@@ -122,19 +118,17 @@ function lighthouseBody(overrides: Record<string, unknown> = {}) {
 }
 
 function stubFetch(body: unknown, status = 200) {
-	return spyOn(globalThis, 'fetch').mockImplementation((async (
-		_input: string | URL | Request,
-		_init?: RequestInit
-	) => Response.json(body, { status })) as typeof fetch)
+	return vi
+		.spyOn(globalThis, 'fetch')
+		.mockImplementation((async (
+			_input: string | URL | Request,
+			_init?: RequestInit
+		) => Response.json(body, { status })) as typeof fetch)
 }
 
 describe('GET /api/pagespeed (upstream call and response contract)', () => {
 	beforeEach(() => {
 		setupApiMocks()
-	})
-
-	afterEach(() => {
-		cleanupMocks()
 	})
 
 	it('calls the documented pagespeedonline v5 endpoint for a mobile run', async () => {
@@ -220,7 +214,6 @@ describe('GET /api/pagespeed (upstream call and response contract)', () => {
 			/rate limit/i
 		)
 
-		cleanupMocks()
 		setupApiMocks()
 		stubFetch({ error: { code: 400 } }, 400)
 		const badUrl = await GET(makeRequest('https://example.com/'))
@@ -229,7 +222,7 @@ describe('GET /api/pagespeed (upstream call and response contract)', () => {
 	})
 
 	it('returns 504 when the upstream call times out', async () => {
-		spyOn(globalThis, 'fetch').mockImplementation((async (
+		vi.spyOn(globalThis, 'fetch').mockImplementation((async (
 			_input: string | URL | Request,
 			_init?: RequestInit
 		): Promise<Response> => {
@@ -249,10 +242,6 @@ describe('GET /api/pagespeed (upstream call and response contract)', () => {
 describe('GET /api/pagespeed (SSRF guard gaps, QA-17)', () => {
 	beforeEach(() => {
 		setupApiMocks()
-	})
-
-	afterEach(() => {
-		cleanupMocks()
 	})
 
 	const REJECTED = [

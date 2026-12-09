@@ -1,6 +1,6 @@
-import { beforeEach, describe, expect, it, type mock } from 'bun:test'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { describe, expect, it, type Mock } from 'vitest'
 import { TOOLS } from '@/app/(public)/tools/tools-data'
 import {
 	getAllPosts,
@@ -25,7 +25,6 @@ import {
 	renderUrlset,
 	xmlResponse
 } from '@/lib/sitemap/xml'
-import { restoreRealDb } from '../test-utils'
 
 const SITE_URL = 'https://hudsondigitalsolutions.com'
 const NOW = new Date()
@@ -34,11 +33,7 @@ const NOW = new Date()
 // source (showcase, help articles, testimonials) in try/catch and falls back
 // to an empty list, so without a database it still emits the static +
 // registry-derived URLs we assert here. Blog URLs come from the compiled
-// content/blog module. The counts assume that no-op db, so pin it: another
-// file's mock.module('@/lib/db') fixture rows would otherwise add URLs.
-beforeEach(() => {
-	restoreRealDb()
-})
+// content/blog module. The counts assume that no-op db.
 
 async function entries(): Promise<SitemapEntry[]> {
 	return buildSitemapEntries(await loadSitemapSources())
@@ -241,9 +236,9 @@ function fixtureSources(overrides: Partial<SitemapSources>): SitemapSources {
 
 // tests/setup.ts re-registers the logger mock per test, so read the live
 // instance at assert time (same pattern as error-boundary-report.test.tsx).
-async function currentLoggerWarn(): Promise<ReturnType<typeof mock>> {
+async function currentLoggerWarn(): Promise<Mock> {
 	const { logger } = await import('@/lib/logger')
-	return logger.warn as ReturnType<typeof mock>
+	return logger.warn as Mock
 }
 
 const HAND_LISTED_PATHS = [
@@ -884,7 +879,7 @@ describe('sitemap source scan', () => {
 	})
 
 	it('never stamps build or request time in src/lib/sitemap', () => {
-		const dir = join(import.meta.dir, '../../src/lib/sitemap')
+		const dir = join(import.meta.dirname, '../../src/lib/sitemap')
 		const files = readdirSync(dir).filter(file => file.endsWith('.ts'))
 		expect(files).toContain('entries.ts')
 		for (const file of files) {
@@ -1037,7 +1032,7 @@ function locsOf(xml: string): string[] {
 	)
 }
 
-const APP_DIR = join(import.meta.dir, '../../src/app')
+const APP_DIR = join(import.meta.dirname, '../../src/app')
 
 describe('sitemap routes', () => {
 	for (const section of SITEMAP_SECTIONS) {
@@ -1125,9 +1120,7 @@ describe('sitemap routes', () => {
 describe('sitemap and page indexing agree', () => {
 	// The tag and author pages set noindex exactly when getPostsByTag /
 	// getPostsByAuthor return no posts (see their generateMetadata). The
-	// pages are not imported here: other suites mock next/navigation
-	// partially and bun's module mocks are process-wide. This checks the
-	// same data path, so a listing the sitemap omits is always noindex and
+	// pages are not imported here; this checks the same data path, so a listing the sitemap omits is always noindex and
 	// a listing it includes is always indexable.
 	it('lists a tag or author page exactly when that page is indexable', async () => {
 		const urls = new Set(

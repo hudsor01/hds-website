@@ -23,9 +23,9 @@
  * someone moves `buttonVariants` back into the client Button file.
  */
 
-import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
 
 const UI_ROOT = join(process.cwd(), 'src/components/ui')
 

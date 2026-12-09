@@ -59,7 +59,7 @@ bun run test:ci                      # Full CI test suite
 | `e2e/visual-regression.spec.ts` | Screenshot comparisons | `--grep "Visual"` |
 | `e2e/dark-mode-comprehensive.spec.ts` | Light only under an OS dark preference | `--grep "Dark Mode"` |
 | `e2e/cross-browser.spec.ts` | Browser compatibility | All by default |
-| `tests/unit/api-routes.test.ts` | API validation | `bun test tests/unit/api-routes.test.ts` |
+| `tests/unit/api-routes.test.ts` | API validation | `bun run test:unit tests/unit/api-routes.test.ts` |
 
 ---
 
@@ -149,7 +149,7 @@ bun run test:e2e --grep "Mobile" --headed --slowMo=1000
 bun run test:e2e --grep "Dark Mode"
 
 # Source-level guard (dark: utilities, .dark block)
-bun test tests/unit/css-class-hygiene.test.ts
+bun run test:unit tests/unit/css-class-hygiene.test.ts
 ```
 
 ### Cross-Browser Failures

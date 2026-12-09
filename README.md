@@ -13,7 +13,7 @@ Source for hudsondigitalsolutions.com: the marketing site, free business tools, 
 - **Resend** + react-email for mail (`src/lib/resend-client.ts`, templates in `src/emails/`)
 - **Zod 4** validation, `@tanstack/react-form` forms, Sonner toasts
 - **@t3-oss/env-nextjs** typed env in `src/env.ts`
-- `bun:test` unit tests, Playwright e2e
+- Vitest unit tests (on Node), Playwright e2e
 - Hosted on **Vercel**
 
 ## Setup
@@ -37,7 +37,7 @@ bun run dev
 | `bun run start` | Serve the production build |
 | `bun run lint` / `lint:fix` / `format` | Biome check, autofix, format |
 | `bun run typecheck` | Build blog content, then `tsc --noEmit` |
-| `bun run test:unit` | Mock-leak check, blog build, `bun test tests/` |
+| `bun run test:unit` | Blog build, then `vitest run` |
 | `bun run test:unit:coverage` / `test:unit:watch` / `test:unit:random` | Unit test variants |
 | `bun run test:e2e` | Playwright, chromium and webkit |
 | `bun run test:e2e:fast` | Playwright, chromium only, one worker |
@@ -70,7 +70,7 @@ src/
   types/            Shared types
   env.ts            Typed environment variables
   proxy.ts          Security headers, UA blocklist, CORS, /admin cookie gate
-tests/              bun:test suites (most in tests/unit/), fixtures
+tests/              Vitest suites (most in tests/unit/), fixtures
 ```
 
 ## Blog

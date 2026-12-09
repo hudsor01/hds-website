@@ -3,7 +3,7 @@
  * Locks src/lib/meta-tag-generator.ts.
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
 	buildMetaTags,
 	escapeAttribute,

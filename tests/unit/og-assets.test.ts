@@ -6,10 +6,10 @@
  * Importing these modules must never touch the filesystem.
  */
 
-import { afterEach, describe, expect, test } from 'bun:test'
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { afterEach, describe, expect, test } from 'vitest'
 
 const repoRoot = process.cwd()
 
@@ -29,7 +29,7 @@ describe('next/og assets', () => {
 	test('the loaders return the assets when an image renders', async () => {
 		const { getLogoDataUrl } = await import('@/lib/og-logo')
 		const { getOgFonts } = await import('@/lib/og-fonts')
-		expect(getLogoDataUrl()).toStartWith('data:image/png;base64,')
+		expect(getLogoDataUrl()).toMatch(/^data:image\/png;base64,/)
 		expect(getOgFonts().map(font => font.weight)).toEqual([600, 700])
 	})
 })

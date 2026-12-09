@@ -7,7 +7,7 @@
  * (`AdminDetailResult`). The 3-way exhaustiveness is verified at compile time
  * via a `switch` with an `assertNever` default, and at runtime by routing.
  */
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
 	type AdminDetailResult,
 	type AdminQueryResult,

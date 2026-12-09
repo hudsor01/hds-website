@@ -2,7 +2,7 @@
  * The web-vitals route drops beacons from these user agents. The bot cases
  * are real values from the web_vitals table (2026-11-06 to 2026-12-04).
  */
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import { isBotUserAgent } from '@/lib/bot-user-agent'
 
 const BOTS = [

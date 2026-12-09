@@ -3,79 +3,75 @@
  * Tests for critical API endpoints including newsletter subscription
  */
 
-import {
-	afterAll,
-	afterEach,
-	beforeEach,
-	describe,
-	expect,
-	it,
-	mock
-} from 'bun:test'
 import { NextRequest } from 'next/server'
-import { cleanupMocks, restoreRealDb, setupApiMocks } from '../test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { POST } from '@/app/api/newsletter/subscribe/route'
+import { getUnifiedRateLimiter } from '@/lib/rate-limiter'
+import { getClientIp } from '@/lib/request'
+
+const { mockDb } = vi.hoisted(() => ({
+	mockDb: { select: vi.fn(), insert: vi.fn() }
+}))
+
+vi.mock('@/lib/db', () => ({ db: mockDb }))
+
+vi.mock('@/lib/rate-limiter', async () =>
+	(await import('../test-utils')).mockRateLimiterModule()
+)
+
+// Bypass mutation guards (origin + CSRF + rate limit) in unit tests.
+vi.mock('@/lib/api/guards', () => ({
+	withMutationGuards: (handler: (req: NextRequest) => Promise<Response>) =>
+		handler
+}))
+
+vi.mock('@/lib/resend-client', () => ({
+	isResendConfigured: vi.fn().mockReturnValue(true),
+	getResendClient: vi.fn(() => ({
+		emails: {
+			send: vi.fn().mockResolvedValue({ data: { id: 'test-email-id' } })
+		}
+	}))
+}))
 
 /**
- * Creates a Drizzle ORM-compatible db mock.
+ * Points the Drizzle ORM db mock at one scenario.
  * The chain matches the actual route usage:
  *   select: db.select().from(table).where(condition) -> rows[]
  *   insert: db.insert(table).values(data).onConflictDoUpdate(config) -> void
  */
-function createDbMock(options?: {
+function mockDbScenario(options?: {
 	selectResult?: Record<string, unknown>[]
 	insertError?: Error
 }) {
 	const selectResult = options?.selectResult ?? []
 	const insertError = options?.insertError
 
-	return {
-		select: mock(() => ({
-			from: mock(() => ({
-				where: mock().mockResolvedValue(selectResult)
-			}))
-		})),
-		insert: mock(() => ({
-			values: mock(() => ({
-				onConflictDoUpdate: insertError
-					? mock().mockRejectedValue(insertError)
-					: mock().mockResolvedValue(undefined)
-			}))
+	mockDb.select.mockImplementation(() => ({
+		from: vi.fn(() => ({
+			where: vi.fn().mockResolvedValue(selectResult)
 		}))
-	}
+	}))
+	mockDb.insert.mockImplementation(() => ({
+		values: vi.fn(() => ({
+			onConflictDoUpdate: insertError
+				? vi.fn().mockRejectedValue(insertError)
+				: vi.fn().mockResolvedValue(undefined)
+		}))
+	}))
 }
 
-// File scope, not inside the Newsletter describe: every describe below
-// imports the subscribe route, and whichever test imports it first evaluates
-// withMutationGuards(...) once for the whole file. Without the mocks in place
-// for that first import, the real origin guard is captured and every later
-// POST returns 403.
 beforeEach(() => {
-	setupApiMocks()
-
-	// Default Drizzle db mock: no existing subscriber, insert succeeds
-	mock.module('@/lib/db', () => ({
-		db: createDbMock()
-	}))
-})
-
-afterEach(() => {
-	cleanupMocks()
+	// Default: no existing subscriber, insert succeeds
+	mockDbScenario()
 })
 
 // ================================
 // Newsletter Subscribe API Tests
 // ================================
 
-// mock.module('@/lib/db') outlives this file (mock.restore() never undoes
-// it), so hand later files the real no-op db.
-afterAll(() => {
-	restoreRealDb()
-})
-
 describe('Newsletter Subscribe API', () => {
 	it('should return 400 for invalid email', async () => {
-		const { POST } = await import('@/app/api/newsletter/subscribe/route')
-
 		const request = new NextRequest(
 			'http://localhost:3000/api/newsletter/subscribe',
 			{
@@ -97,13 +93,9 @@ describe('Newsletter Subscribe API', () => {
 	})
 
 	it('should return 200 with friendly message when email already subscribed', async () => {
-		mock.module('@/lib/db', () => ({
-			db: createDbMock({
-				selectResult: [{ email: 'existing@example.com', status: 'active' }]
-			})
-		}))
-
-		const { POST } = await import('@/app/api/newsletter/subscribe/route')
+		mockDbScenario({
+			selectResult: [{ email: 'existing@example.com', status: 'active' }]
+		})
 
 		const request = new NextRequest(
 			'http://localhost:3000/api/newsletter/subscribe',
@@ -125,13 +117,7 @@ describe('Newsletter Subscribe API', () => {
 	})
 
 	it('should return 500 when database insert fails', async () => {
-		mock.module('@/lib/db', () => ({
-			db: createDbMock({
-				insertError: new Error('db failure')
-			})
-		}))
-
-		const { POST } = await import('@/app/api/newsletter/subscribe/route')
+		mockDbScenario({ insertError: new Error('db failure') })
 
 		const request = new NextRequest(
 			'http://localhost:3000/api/newsletter/subscribe',
@@ -152,8 +138,6 @@ describe('Newsletter Subscribe API', () => {
 	})
 
 	it('should succeed with valid email and send welcome email', async () => {
-		const { POST } = await import('@/app/api/newsletter/subscribe/route')
-
 		const request = new NextRequest(
 			'http://localhost:3000/api/newsletter/subscribe',
 			{
@@ -174,8 +158,6 @@ describe('Newsletter Subscribe API', () => {
 	})
 
 	it('should handle missing email field', async () => {
-		const { POST } = await import('@/app/api/newsletter/subscribe/route')
-
 		const request = new NextRequest(
 			'http://localhost:3000/api/newsletter/subscribe',
 			{
@@ -198,8 +180,6 @@ describe('Newsletter Subscribe API', () => {
 	it('should allow requests when rate limiter is mocked', async () => {
 		// Rate limiter is mocked globally for tests to allow all requests
 		// This test verifies the mock behavior (requests are not rate limited)
-		const { POST } = await import('@/app/api/newsletter/subscribe/route')
-
 		const request = new NextRequest(
 			'http://localhost:3000/api/newsletter/subscribe',
 			{
@@ -226,9 +206,6 @@ describe('Newsletter Subscribe API', () => {
 
 describe('API Route Security', () => {
 	it('should apply rate limiting to all critical endpoints', async () => {
-		const { getUnifiedRateLimiter } = await import('@/lib/rate-limiter')
-		const { getClientIp } = await import('@/lib/request')
-
 		// Verify rate limiter is being called
 		expect(getUnifiedRateLimiter().checkLimit).toBeDefined()
 		expect(getClientIp).toBeDefined()
@@ -236,8 +213,6 @@ describe('API Route Security', () => {
 
 	it('should validate request bodies with Zod schemas', async () => {
 		// Newsletter uses Zod validation
-		const { POST } = await import('@/app/api/newsletter/subscribe/route')
-
 		const request = new NextRequest(
 			'http://localhost:3000/api/newsletter/subscribe',
 			{
@@ -260,8 +235,6 @@ describe('API Route Security', () => {
 
 describe('API Response Format', () => {
 	it('should include error messages in error responses', async () => {
-		const { POST } = await import('@/app/api/newsletter/subscribe/route')
-
 		const request = new NextRequest(
 			'http://localhost:3000/api/newsletter/subscribe',
 			{

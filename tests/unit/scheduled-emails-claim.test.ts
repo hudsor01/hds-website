@@ -27,11 +27,10 @@
  *
  * claimDuePendingEmails lives in the lightweight @/lib/scheduled-emails-claim
  * module (drizzle + schema only, no server-only/resend/email-component graph)
- * and takes the db as a parameter, so this test injects a plain mock with no
- * module-global mock.module() — fully order-independent (avoids the bun
- * process-global mock-bleed that plagues @/lib/scheduled-emails imports).
+ * and takes the db as a parameter, so this test injects a plain mock and
+ * needs no module mock.
  */
-import { describe, expect, it, mock } from 'bun:test'
+import { describe, expect, it, vi } from 'vitest'
 import { claimDuePendingEmails } from '@/lib/scheduled-emails-claim'
 import type { ScheduledEmail } from '@/lib/schemas/emails'
 
@@ -67,22 +66,22 @@ function makeDb(
 	claimReturns: ScheduledEmail[][]
 ) {
 	let claimCall = 0
-	const returningSpy = mock().mockImplementation(() => {
+	const returningSpy = vi.fn().mockImplementation(() => {
 		const v = claimReturns[claimCall] ?? []
 		claimCall++
 		return Promise.resolve(v)
 	})
-	const limitSpy = mock().mockResolvedValue(candidateRows)
-	const select = mock().mockReturnValue({
-		from: mock().mockReturnValue({
-			where: mock().mockReturnValue({
-				orderBy: mock().mockReturnValue({ limit: limitSpy })
+	const limitSpy = vi.fn().mockResolvedValue(candidateRows)
+	const select = vi.fn().mockReturnValue({
+		from: vi.fn().mockReturnValue({
+			where: vi.fn().mockReturnValue({
+				orderBy: vi.fn().mockReturnValue({ limit: limitSpy })
 			})
 		})
 	})
-	const whereSpy = mock().mockReturnValue({ returning: returningSpy })
-	const update = mock().mockReturnValue({
-		set: mock().mockReturnValue({ where: whereSpy })
+	const whereSpy = vi.fn().mockReturnValue({ returning: returningSpy })
+	const update = vi.fn().mockReturnValue({
+		set: vi.fn().mockReturnValue({ where: whereSpy })
 	})
 	return {
 		db: { select, update } as unknown as Parameters<

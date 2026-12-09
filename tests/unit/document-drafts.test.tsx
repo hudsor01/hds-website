@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
 import { act, cleanup, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import ContractGeneratorClient from '@/app/(public)/tools/contract-generator/ContractGeneratorClient'
 import InvoiceGeneratorClient from '@/app/(public)/tools/invoice-generator/InvoiceGeneratorClient'
 import ProposalGeneratorClient from '@/app/(public)/tools/proposal-generator/ProposalGeneratorClient'

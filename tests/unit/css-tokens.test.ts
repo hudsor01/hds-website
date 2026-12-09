@@ -15,9 +15,8 @@
  *     toasts read the tokens.
  */
 
-import { describe, expect, test } from 'bun:test'
-import { readFile } from 'node:fs/promises'
-import { Glob } from 'bun'
+import { glob, readFile } from 'node:fs/promises'
+import { describe, expect, test } from 'vitest'
 import { cn } from '@/lib/utils'
 
 const SRC_GLOB = 'src/**/*.{ts,tsx}'
@@ -42,7 +41,7 @@ interface Violation {
 
 async function sourceFiles(): Promise<[string, string][]> {
 	const files: [string, string][] = []
-	for await (const file of new Glob(SRC_GLOB).scan()) {
+	for await (const file of glob(SRC_GLOB)) {
 		if (EXCLUDE_PATHS.some(skip => file.includes(skip))) {
 			continue
 		}

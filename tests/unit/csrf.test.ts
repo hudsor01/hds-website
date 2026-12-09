@@ -4,21 +4,16 @@
  * safe-method pass-through.
  */
 
-import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
-import { cleanupMocks } from '../test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 describe('csrf', () => {
 	beforeEach(() => {
-		mock.module('@/env', () => ({
+		vi.doMock('@/env', () => ({
 			env: {
 				NODE_ENV: 'test',
 				CSRF_SECRET: 'test-csrf-secret-for-testing-only-32chars'
 			}
 		}))
-	})
-
-	afterEach(() => {
-		cleanupMocks()
 	})
 
 	it('generated token validates, malformed token does not', async () => {

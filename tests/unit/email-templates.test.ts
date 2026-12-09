@@ -4,7 +4,7 @@
  * business cannot back up.
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import emailTemplates from '@/data/email-templates.json'
 import { getEmailSequences, replaceTemplateVariables } from '@/lib/email-utils'
 
@@ -29,7 +29,7 @@ describe('email templates', () => {
 			replaceTemplateVariables(emailTemplates['calculator-hot-lead'].content, {
 				firstName: 'Dana'
 			})
-		).toStartWith('Hi Dana,')
+		).toMatch(/^Hi Dana,/)
 	})
 
 	test('every sequence the app schedules has a template', () => {

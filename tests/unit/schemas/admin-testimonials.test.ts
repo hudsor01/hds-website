@@ -12,7 +12,7 @@
  *  - rating is integer 1..5; outside that range rejects
  *  - update schema requires a uuid `id`
  */
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import {
 	createAdminTestimonialSchema,
 	updateAdminTestimonialSchema

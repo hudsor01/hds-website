@@ -9,9 +9,8 @@
  * own title tests; admin pages are noindex and out of scope.
  */
 
-import { describe, expect, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
-import { Glob } from 'bun'
+import { globSync, readFileSync } from 'node:fs'
+import { describe, expect, test } from 'vitest'
 import { getAllCategorySlugs, getCategoryBySlug } from '@/lib/help-articles'
 import { MAX_TITLE_LENGTH, qualifiedTitle } from '@/lib/seo-config'
 
@@ -24,7 +23,7 @@ const EXCLUDED_DIRS = [
 const LONG_SUFFIX = /[-|] Hudson Digital Solutions['`]/
 const TITLE_LITERAL = /\btitle:\s*'([^']*Hudson Digital[^']*)'/g
 
-const SITE_FILES = [...new Glob('src/app/**/*.{ts,tsx}').scanSync('.')]
+const SITE_FILES = globSync('src/app/**/*.{ts,tsx}')
 	.filter(file => !EXCLUDED_DIRS.some(dir => file.startsWith(dir)))
 	.sort()
 
@@ -63,9 +62,8 @@ describe('site page titles', () => {
 })
 
 // Titles built from data are invisible to the literal scan above. The pages
-// are not imported here (other suites mock next/navigation partially and
-// bun's module mocks are process-wide), so this builds each title from the
-// same data the page uses. DB-backed titles (showcase items, help articles)
+// are not imported here, so this builds each title from the same data the
+// page uses. DB-backed titles (showcase items, help articles)
 // go through qualifiedTitle, which drops the qualifier past 60 characters.
 describe('data-driven page titles', () => {
 	test('every help category title fits in 60 characters', () => {

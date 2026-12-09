@@ -4,24 +4,16 @@
  *
  * Verifies the response shape on success, 503 on DB failure, and the
  * admin-auth gate. Uses the real `@/lib/auth/admin` module driven by
- * TEST_ENV (set in tests/setup.ts and mutated here) so we don't have
- * to mock.module('@/lib/auth/admin') — per oven-sh/bun#7823,
- * mock.module() registrations leak across files (mock.restore() does
- * not unregister them), which caused admin-auth.test.ts to fail when
- * it ran after this file.
+ * TEST_ENV (set in tests/setup.ts and mutated here).
  */
 
-import {
-	afterAll,
-	afterEach,
-	beforeEach,
-	describe,
-	expect,
-	it,
-	mock
-} from 'bun:test'
 import { NextRequest } from 'next/server'
-import { cleanupMocks, restoreRealDb } from '../test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { GET } from '@/app/api/health/route'
+
+const { mockExecute } = vi.hoisted(() => ({ mockExecute: vi.fn() }))
+
+vi.mock('@/lib/db', () => ({ db: { execute: mockExecute } }))
 
 const testEnv = (
 	globalThis as unknown as { __TEST_ENV: Record<string, unknown> }
@@ -35,36 +27,18 @@ function authedRequest() {
 	})
 }
 
-// mock.module('@/lib/db') outlives this file (mock.restore() never undoes
-// it), so hand later files the real no-op db.
-afterAll(() => {
-	restoreRealDb()
-})
-
 describe('GET /api/health', () => {
-	beforeEach(() => {
-		// Mutate the shared TEST_ENV (from tests/setup.ts) rather than
-		// re-registering @/env. Re-registering with a fresh env object
-		// breaks ESM live bindings for any consumer that already resolved
-		// `import { env } from '@/env'`, which causes downstream tests
-		// (admin-auth) to see stale ADMIN_SECRET values in CI.
-		testEnv.NODE_ENV = 'test'
-		testEnv.npm_package_version = '2.5.0'
-		testEnv.ADMIN_SECRET = ADMIN_SECRET
-	})
+	const originalVersion = testEnv.npm_package_version
 
-	afterEach(() => {
-		cleanupMocks()
+	beforeEach(() => {
+		testEnv.npm_package_version = '2.5.0'
+		mockExecute.mockResolvedValue([{ '?column?': 1 }])
+		return () => {
+			testEnv.npm_package_version = originalVersion
+		}
 	})
 
 	it('returns 200 with correct shape when database is reachable', async () => {
-		mock.module('@/lib/db', () => ({
-			db: {
-				execute: mock().mockResolvedValue([{ '?column?': 1 }])
-			}
-		}))
-
-		const { GET } = await import('@/app/api/health/route')
 		const response = await GET(authedRequest())
 		const data = await response.json()
 
@@ -78,13 +52,6 @@ describe('GET /api/health', () => {
 	})
 
 	it('timestamp in success response is a valid ISO 8601 string', async () => {
-		mock.module('@/lib/db', () => ({
-			db: {
-				execute: mock().mockResolvedValue([{ '?column?': 1 }])
-			}
-		}))
-
-		const { GET } = await import('@/app/api/health/route')
 		const response = await GET(authedRequest())
 		const data = await response.json()
 
@@ -93,13 +60,8 @@ describe('GET /api/health', () => {
 	})
 
 	it('returns 503 with error shape when database throws', async () => {
-		mock.module('@/lib/db', () => ({
-			db: {
-				execute: mock().mockRejectedValue(new Error('connection refused'))
-			}
-		}))
+		mockExecute.mockRejectedValue(new Error('connection refused'))
 
-		const { GET } = await import('@/app/api/health/route')
 		const response = await GET(authedRequest())
 		const data = await response.json()
 
@@ -111,13 +73,8 @@ describe('GET /api/health', () => {
 	})
 
 	it('error response timestamp is a valid ISO 8601 string', async () => {
-		mock.module('@/lib/db', () => ({
-			db: {
-				execute: mock().mockRejectedValue(new Error('timeout'))
-			}
-		}))
+		mockExecute.mockRejectedValue(new Error('timeout'))
 
-		const { GET } = await import('@/app/api/health/route')
 		const response = await GET(authedRequest())
 		const data = await response.json()
 
@@ -126,13 +83,7 @@ describe('GET /api/health', () => {
 	})
 
 	it('rejects requests without valid admin auth', async () => {
-		// Real admin.ts: env.ADMIN_SECRET is set; sending a wrong Bearer
-		// triggers a 401. No mock.module('@/lib/auth/admin') needed.
-		mock.module('@/lib/db', () => ({
-			db: { execute: mock().mockResolvedValue([{ '?column?': 1 }]) }
-		}))
-
-		const { GET } = await import('@/app/api/health/route')
+		// Real admin.ts: env.ADMIN_SECRET is set; a wrong Bearer is a 401
 		const unauthedRequest = new NextRequest('http://localhost/api/health', {
 			headers: { authorization: 'Bearer completely-wrong-token' }
 		})

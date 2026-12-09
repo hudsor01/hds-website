@@ -13,7 +13,7 @@
  *     the palette automatically. Audit #263.
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 
 import { TOOLS } from '@/app/(public)/tools/tools-data'
 import { STATIC_PALETTE_ENTRIES } from '@/components/cmdk/static-index'

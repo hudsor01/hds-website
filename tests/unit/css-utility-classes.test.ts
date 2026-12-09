@@ -28,14 +28,13 @@
  * language and are skipped, as are module specifiers.
  */
 
-import { describe, expect, test } from 'bun:test'
-import { readFile } from 'node:fs/promises'
+import { glob, readFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
-import { Glob } from 'bun'
 import { __unstable__loadDesignSystem } from 'tailwindcss'
 // TypeScript 7 ships no JS compiler API; the TS 6 API is installed under
 // the typescript6 alias (as in gsc-doc.test.ts) for this parser.
 import * as ts from 'typescript6'
+import { describe, expect, test } from 'vitest'
 
 const GLOBALS_CSS = 'src/app/globals.css'
 const TAILWIND_ENTRY = 'node_modules/tailwindcss/index.css'
@@ -169,7 +168,7 @@ async function scan(): Promise<UnknownClass[]> {
 		css != null || own.has(token) || MARKER.test(token)
 
 	const unknown: UnknownClass[] = []
-	for await (const file of new Glob(SRC_GLOB).scan()) {
+	for await (const file of glob(SRC_GLOB)) {
 		if (EXCLUDE_PATHS.some(skip => file.includes(skip))) {
 			continue
 		}

@@ -1,6 +1,6 @@
-import { describe, expect, test } from 'bun:test'
 import { render, within } from '@testing-library/react'
 import { Code2 } from 'lucide-react'
+import { describe, expect, test } from 'vitest'
 import { Card } from '@/components/ui/card'
 
 describe('ServiceCard', () => {

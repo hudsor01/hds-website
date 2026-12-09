@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { formatCalendarDate, formatDate } from '@/lib/utils'
 
 // Run west of UTC, where the off-by-one bug shows: a calendar day parsed as

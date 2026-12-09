@@ -7,9 +7,9 @@
  * mutation-guards (origin + rate-limit), which we mock through.
  */
 
-import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
 import { NextRequest } from 'next/server'
-import { cleanupMocks, setupApiMocks } from '../test-utils'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { setupApiMocks } from '../test-utils'
 
 function makeRequest(body: unknown): NextRequest {
 	return new NextRequest('http://localhost/api/csp-reports', {
@@ -22,10 +22,6 @@ function makeRequest(body: unknown): NextRequest {
 describe('POST /api/csp-reports', () => {
 	beforeEach(() => {
 		setupApiMocks()
-	})
-
-	afterEach(() => {
-		cleanupMocks()
 	})
 
 	it('returns 204 for a well-formed CSP report', async () => {

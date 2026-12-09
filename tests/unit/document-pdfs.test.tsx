@@ -1,16 +1,9 @@
-/**
- * Renders one PDF per document-generator template and prints a JSON
- * summary. Run by tests/unit/document-pdfs.test.ts in a separate bun
- * process: the unit-test preload registers happy-dom and a fetch mock,
- * which break yoga-layout's WebAssembly loader inside @react-pdf/renderer.
- *
- * Usage: bun tests/pdf/render-document-pdfs.tsx [output-dir]
- */
-
-import { mkdirSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+// @vitest-environment node
+// @react-pdf/renderer loads its WebAssembly layout engine through the real
+// fetch, so this file runs in the node environment with fetch unstubbed.
 import { type DocumentProps, renderToBuffer } from '@react-pdf/renderer'
 import type { ReactElement } from 'react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ContractDocument } from '@/lib/pdf/contract-template'
 import { InvoiceDocument } from '@/lib/pdf/invoice-template'
 import { ProposalDocument } from '@/lib/pdf/proposal-template'
@@ -125,29 +118,19 @@ const DOCUMENTS: Record<string, ReactElement<DocumentProps>> = {
 	'contract-nda': <ContractDocument data={contract('nda')} />
 }
 
-const outputDir = process.argv[2]
-if (outputDir) {
-	mkdirSync(outputDir, { recursive: true })
-}
-
-const results: {
-	name: string
-	bytes: number
-	pages: number
-	isPdf: boolean
-}[] = []
-for (const [name, element] of Object.entries(DOCUMENTS)) {
-	const buffer = await renderToBuffer(element)
-	const raw = buffer.toString('latin1')
-	results.push({
-		name,
-		bytes: buffer.length,
-		pages: raw.match(/\/Type \/Page\b/g)?.length ?? 0,
-		isPdf: raw.startsWith('%PDF-')
+describe('PDF templates render without throwing', () => {
+	beforeEach(() => {
+		vi.unstubAllGlobals()
 	})
-	if (outputDir) {
-		writeFileSync(join(outputDir, `${name}.pdf`), buffer)
-	}
-}
 
-process.stdout.write(`${JSON.stringify(results)}\n`)
+	it.each(Object.entries(DOCUMENTS))(
+		'renders %s',
+		async (_name, element) => {
+			const buffer = await renderToBuffer(element)
+			const raw = buffer.toString('latin1')
+			expect(raw.startsWith('%PDF-')).toBe(true)
+			expect(raw.match(/\/Type \/Page\b/g)?.length ?? 0).toBeGreaterThan(0)
+		},
+		60_000
+	)
+})

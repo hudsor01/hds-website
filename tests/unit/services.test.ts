@@ -4,7 +4,7 @@
  * the SEO length rules and the honesty rules (no prices, no dashes).
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { getAllPosts } from '@/lib/blog'
 import { FAQ_CATEGORIES } from '@/lib/constants/faqs'
 import {

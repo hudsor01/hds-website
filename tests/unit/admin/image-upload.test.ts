@@ -7,7 +7,7 @@
  * attribute, so this validator is the only client-side guard against
  * an operator dragging a multi-gigabyte video into the field.
  */
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import {
 	ACCEPT_ATTRIBUTE,
 	ACCEPTED_IMAGE_TYPES,
@@ -17,8 +17,7 @@ import {
 } from '@/lib/admin/image-upload'
 
 function makeFile(name: string, type: string, sizeBytes: number): File {
-	// Bun's `File` lets us declare the reported size via the underlying
-	// blob bytes. Using a single-character string per byte keeps the
+	// `File` takes its reported size from the underlying blob bytes. Using a single-character string per byte keeps the
 	// allocation cheap up to ~10 MB.
 	const blob = new Blob([new Uint8Array(sizeBytes)], { type })
 	return new File([blob], name, { type })

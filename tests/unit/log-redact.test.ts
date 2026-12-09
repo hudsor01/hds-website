@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { redactSensitive, SENSITIVE_FIELDS } from '@/lib/log-redact'
 
 describe('redactSensitive', () => {

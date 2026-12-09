@@ -3,7 +3,7 @@
  * header, section order, empty states, escaping of untrusted query text and
  * the 60,000-byte body cap. All fixture strings are dash-free.
  */
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { countCommaBeforeAnd } from '../../scripts/blog/voice'
 import { mdCode, renderReport } from '../../scripts/gsc/render'
 import { postUrl, toInspectedPost } from '../../scripts/gsc/rules'

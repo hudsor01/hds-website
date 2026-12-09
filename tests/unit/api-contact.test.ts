@@ -6,17 +6,43 @@
  * envelope. The fire-and-forget side-effects scheduled via next/server
  * `after()` are stubbed in tests/setup.ts.
  */
-import {
-	afterAll,
-	afterEach,
-	beforeEach,
-	describe,
-	expect,
-	it,
-	mock
-} from 'bun:test'
 import { NextRequest } from 'next/server'
-import { cleanupMocks, restoreRealDb, setupApiMocks } from '../test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { POST } from '@/app/api/contact/route'
+
+const { mockDb, mockIsResendConfigured } = vi.hoisted(() => ({
+	mockDb: { insert: vi.fn(), select: vi.fn() },
+	mockIsResendConfigured: vi.fn()
+}))
+
+vi.mock('@/lib/db', () => ({ db: mockDb }))
+
+vi.mock('@/lib/contact-service', () => ({
+	checkForSecurityThreats: vi.fn(),
+	prepareEmailVariables: vi.fn().mockReturnValue({
+		firstName: 'Riley',
+		lastName: 'Sanders'
+	}),
+	sendAdminNotification: vi.fn().mockResolvedValue(undefined),
+	sendWelcomeEmail: vi.fn().mockResolvedValue(undefined),
+	sendLeadNotifications: vi.fn().mockResolvedValue(undefined),
+	scheduleFollowUpEmails: vi.fn().mockResolvedValue(undefined)
+}))
+
+vi.mock('@/lib/resend-client', () => ({
+	isResendConfigured: mockIsResendConfigured,
+	getResendClient: vi.fn(() => ({
+		emails: {
+			send: vi.fn().mockResolvedValue({ data: { id: 'test-id' } })
+		}
+	}))
+}))
+
+// Bypass mutation guards (origin + CSRF + rate limit) in unit tests.
+vi.mock('@/lib/api/guards', () => ({
+	withMutationGuards: (handler: (req: NextRequest) => Promise<Response>) =>
+		handler
+}))
 
 const VALID_BODY = {
 	firstName: 'Riley',
@@ -44,67 +70,35 @@ interface MockOpts {
 }
 
 function mockContactService(opts: MockOpts) {
-	mock.module('@/lib/contact-service', () => ({
-		checkForSecurityThreats: mock(),
-		prepareEmailVariables: mock().mockReturnValue({
-			firstName: 'Riley',
-			lastName: 'Sanders'
-		}),
-		sendAdminNotification: mock().mockResolvedValue(undefined),
-		sendWelcomeEmail: mock().mockResolvedValue(undefined),
-		sendLeadNotifications: mock().mockResolvedValue(undefined),
-		scheduleFollowUpEmails: mock().mockResolvedValue(undefined)
-	}))
-	mock.module('@/lib/resend-client', () => ({
-		isResendConfigured: mock().mockReturnValue(opts.resendConfigured),
-		getResendClient: mock(() => ({
-			emails: {
-				send: mock().mockResolvedValue({ data: { id: 'test-id' } })
-			}
-		}))
-	}))
-	// The per-test db override lives alongside the rest so every mock is
-	// in place before the test body's `await import('@/app/api/contact/route')`
-	// triggers module resolution. Doing the override later would race with
-	// bun:test's module cache.
+	mockIsResendConfigured.mockReturnValue(opts.resendConfigured)
 	if (opts.dbInsertThrows) {
-		mock.module('@/lib/db', () => ({
-			db: {
-				insert: mock().mockReturnValue({
-					values: mock().mockReturnValue({
-						returning: mock().mockRejectedValue(new Error('pg connection lost'))
-					})
-				}),
-				select: mock().mockReturnValue({
-					from: mock().mockReturnValue({
-						where: mock().mockReturnValue({
-							limit: mock().mockResolvedValue([])
-						})
-					})
-				})
-			}
-		}))
+		mockDb.insert.mockReturnValue({
+			values: vi.fn().mockReturnValue({
+				returning: vi.fn().mockRejectedValue(new Error('pg connection lost'))
+			})
+		})
 	}
 }
 
-// mock.module('@/lib/db') outlives this file (mock.restore() never undoes
-// it), so hand later files the real no-op db.
-afterAll(() => {
-	restoreRealDb()
-})
-
 describe('POST /api/contact', () => {
 	beforeEach(() => {
-		setupApiMocks()
-	})
-
-	afterEach(() => {
-		cleanupMocks()
+		// Default: the insert succeeds without returning a lead id
+		mockDb.insert.mockReturnValue({
+			values: vi.fn().mockReturnValue({
+				returning: vi.fn().mockResolvedValue([])
+			})
+		})
+		mockDb.select.mockReturnValue({
+			from: vi.fn().mockReturnValue({
+				where: vi.fn().mockReturnValue({
+					limit: vi.fn().mockResolvedValue([])
+				})
+			})
+		})
 	})
 
 	it('returns 200 with success envelope for a well-formed submission (Resend configured)', async () => {
 		mockContactService({ resendConfigured: true })
-		const { POST } = await import('@/app/api/contact/route')
 		const res = await POST(makeRequest(VALID_BODY))
 		const json = (await res.json()) as {
 			success: boolean
@@ -117,7 +111,6 @@ describe('POST /api/contact', () => {
 
 	it('returns 200 in test mode when Resend is unconfigured', async () => {
 		mockContactService({ resendConfigured: false })
-		const { POST } = await import('@/app/api/contact/route')
 		const res = await POST(makeRequest(VALID_BODY))
 		const json = (await res.json()) as {
 			success: boolean
@@ -130,7 +123,6 @@ describe('POST /api/contact', () => {
 
 	it('returns 400 when required fields are missing', async () => {
 		mockContactService({ resendConfigured: true })
-		const { POST } = await import('@/app/api/contact/route')
 		const res = await POST(
 			makeRequest({
 				firstName: 'Riley',
@@ -143,7 +135,6 @@ describe('POST /api/contact', () => {
 
 	it('returns 400 when honeypot is non-empty (spam)', async () => {
 		mockContactService({ resendConfigured: true })
-		const { POST } = await import('@/app/api/contact/route')
 		const res = await POST(
 			makeRequest({ ...VALID_BODY, honeypot: 'i-am-a-bot' })
 		)
@@ -152,7 +143,6 @@ describe('POST /api/contact', () => {
 
 	it('returns 400 when email is malformed', async () => {
 		mockContactService({ resendConfigured: true })
-		const { POST } = await import('@/app/api/contact/route')
 		const res = await POST(
 			makeRequest({ ...VALID_BODY, email: 'not-an-email' })
 		)
@@ -161,7 +151,6 @@ describe('POST /api/contact', () => {
 
 	it('still returns 200 when the leads DB insert throws (logged, not surfaced)', async () => {
 		mockContactService({ resendConfigured: true, dbInsertThrows: true })
-		const { POST } = await import('@/app/api/contact/route')
 		const res = await POST(makeRequest(VALID_BODY))
 		expect(res.status).toBe(200)
 	})
@@ -176,33 +165,18 @@ describe('POST /api/contact', () => {
 		lastTouchAt: '2026-01-01T00:00:00.000Z'
 	}
 
-	const selectStub = () =>
-		mock().mockReturnValue({
-			from: mock().mockReturnValue({
-				where: mock().mockReturnValue({
-					limit: mock().mockResolvedValue([])
-				})
-			})
-		})
-
 	it('persists attribution to leads.metadata and writes a lead_attribution row', async () => {
 		mockContactService({ resendConfigured: true })
 		const valuesCalls: Record<string, unknown>[] = []
-		mock.module('@/lib/db', () => ({
-			db: {
-				insert: mock(() => ({
-					values: mock((v: Record<string, unknown>) => {
-						valuesCalls.push(v)
-						return {
-							returning: mock().mockResolvedValue([{ id: 'lead-uuid' }])
-						}
-					})
-				})),
-				select: selectStub()
-			}
+		mockDb.insert.mockImplementation(() => ({
+			values: vi.fn((v: Record<string, unknown>) => {
+				valuesCalls.push(v)
+				return {
+					returning: vi.fn().mockResolvedValue([{ id: 'lead-uuid' }])
+				}
+			})
 		}))
 
-		const { POST } = await import('@/app/api/contact/route')
 		const res = await POST(
 			makeRequest({ ...VALID_BODY, attribution: ATTRIBUTION })
 		)
@@ -233,19 +207,13 @@ describe('POST /api/contact', () => {
 	it('skips the lead_attribution insert when no lead id is returned', async () => {
 		mockContactService({ resendConfigured: true })
 		const valuesCalls: unknown[] = []
-		mock.module('@/lib/db', () => ({
-			db: {
-				insert: mock(() => ({
-					values: mock((v: unknown) => {
-						valuesCalls.push(v)
-						return { returning: mock().mockResolvedValue([]) }
-					})
-				})),
-				select: selectStub()
-			}
+		mockDb.insert.mockImplementation(() => ({
+			values: vi.fn((v: unknown) => {
+				valuesCalls.push(v)
+				return { returning: vi.fn().mockResolvedValue([]) }
+			})
 		}))
 
-		const { POST } = await import('@/app/api/contact/route')
 		const res = await POST(
 			makeRequest({ ...VALID_BODY, attribution: ATTRIBUTION })
 		)
@@ -258,28 +226,20 @@ describe('POST /api/contact', () => {
 	it('still returns 200 when the lead_attribution insert throws (lead already saved)', async () => {
 		mockContactService({ resendConfigured: true })
 		let insertCall = 0
-		mock.module('@/lib/db', () => ({
-			db: {
-				insert: mock(() => {
-					insertCall++
-					if (insertCall === 1) {
-						return {
-							values: mock().mockReturnValue({
-								returning: mock().mockResolvedValue([{ id: 'lead-uuid' }])
-							})
-						}
-					}
-					return {
-						values: mock().mockRejectedValue(
-							new Error('touchpoint write failed')
-						)
-					}
-				}),
-				select: selectStub()
+		mockDb.insert.mockImplementation(() => {
+			insertCall++
+			if (insertCall === 1) {
+				return {
+					values: vi.fn().mockReturnValue({
+						returning: vi.fn().mockResolvedValue([{ id: 'lead-uuid' }])
+					})
+				}
 			}
-		}))
+			return {
+				values: vi.fn().mockRejectedValue(new Error('touchpoint write failed'))
+			}
+		})
 
-		const { POST } = await import('@/app/api/contact/route')
 		const res = await POST(
 			makeRequest({ ...VALID_BODY, attribution: ATTRIBUTION })
 		)

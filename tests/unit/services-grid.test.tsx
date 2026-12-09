@@ -1,5 +1,5 @@
-import { describe, expect, test } from 'bun:test'
 import { render, screen, within } from '@testing-library/react'
+import { describe, expect, test } from 'vitest'
 import { ServicesGrid } from '@/components/ui/ServicesGrid'
 import { SERVICES } from '@/lib/constants/services'
 

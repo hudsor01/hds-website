@@ -14,20 +14,74 @@
  * on one link produce exactly one success and one 400. Rating is
  * required (no silent 5-star default) and video links must be http(s).
  *
- * Authorization uses the REAL validateAdminAuth (a valid Bearer token)
- * rather than mocking @/lib/auth/admin: admin-auth.test.ts requires that no
- * other file mock.module()s it (the mock would leak process-globally).
+ * Authorization uses the REAL validateAdminAuth with a valid Bearer token
+ * (ADMIN_SECRET from the shared test env in tests/setup.ts).
  */
-import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import { NextRequest } from 'next/server'
-import { cleanupMocks, setupApiMocks } from '../test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { DELETE, PATCH } from '@/app/api/testimonials/[id]/route'
+import { DELETE as DELETE_REQUEST } from '@/app/api/testimonials/requests/[id]/route'
+import {
+	GET as GET_REQUESTS,
+	POST as POST_REQUEST
+} from '@/app/api/testimonials/requests/route'
+import { GET } from '@/app/api/testimonials/route'
+import { POST as POST_SUBMIT } from '@/app/api/testimonials/submit/route'
+
+const {
+	updateTestimonialStatusMock,
+	deleteTestimonialMock,
+	deleteTestimonialRequestMock,
+	getAllTestimonialsMock,
+	getApprovedTestimonialsMock,
+	getTestimonialRequestsMock,
+	createTestimonialRequestMock,
+	claimMock,
+	purgeMock
+} = vi.hoisted(() => ({
+	updateTestimonialStatusMock: vi.fn(),
+	deleteTestimonialMock: vi.fn(),
+	deleteTestimonialRequestMock: vi.fn(),
+	getAllTestimonialsMock: vi.fn(),
+	getApprovedTestimonialsMock: vi.fn(),
+	getTestimonialRequestsMock: vi.fn(),
+	createTestimonialRequestMock: vi.fn(),
+	claimMock: vi.fn(),
+	purgeMock: vi.fn()
+}))
+
+vi.mock('@/lib/testimonials', () => ({
+	purgeTestimonialCaches: purgeMock,
+	updateTestimonialStatus: updateTestimonialStatusMock,
+	deleteTestimonial: deleteTestimonialMock,
+	deleteTestimonialRequest: deleteTestimonialRequestMock,
+	createTestimonialRequest: createTestimonialRequestMock,
+	getTestimonialRequests: getTestimonialRequestsMock,
+	claimTokenAndSubmitTestimonial: claimMock,
+	getAllTestimonials: getAllTestimonialsMock,
+	getApprovedTestimonials: getApprovedTestimonialsMock
+}))
+
+vi.mock('@/lib/rate-limiter', async () =>
+	(await import('../test-utils')).mockRateLimiterModule()
+)
+
+// Bypass mutation guards (origin + CSRF + rate limit) in unit tests.
+vi.mock('@/lib/api/guards', () => ({
+	withMutationGuards: (handler: (req: NextRequest) => Promise<Response>) =>
+		handler
+}))
+
+vi.mock('@/lib/resend-client', () => ({
+	isResendConfigured: vi.fn().mockReturnValue(true),
+	getResendClient: vi.fn(() => ({
+		emails: {
+			send: vi.fn().mockResolvedValue({ data: { id: 'test-email-id' } })
+		}
+	}))
+}))
 
 const VALID_UUID = '11111111-1111-4111-8111-111111111111'
-// Re-set on the shared env in beforeEach so this suite is immune to a prior
-// suite (admin-auth flips ADMIN_SECRET to undefined for its 503 case).
-const testEnv = (
-	globalThis as unknown as { __TEST_ENV: Record<string, unknown> }
-).__TEST_ENV
 const VALID_ADMIN_SECRET = 'test-admin-secret-that-is-32-chars!!'
 
 const SAMPLE_TESTIMONIAL = {
@@ -49,36 +103,6 @@ const SAMPLE_REQUEST = {
 	submitted: false,
 	expires_at: '2026-12-01T12:00:00.000Z',
 	created_at: '2026-11-01T12:00:00.000Z'
-}
-
-let updateTestimonialStatusMock: ReturnType<typeof mock>
-let deleteTestimonialMock: ReturnType<typeof mock>
-let deleteTestimonialRequestMock: ReturnType<typeof mock>
-let getAllTestimonialsMock: ReturnType<typeof mock>
-let getApprovedTestimonialsMock: ReturnType<typeof mock>
-let getTestimonialRequestsMock: ReturnType<typeof mock>
-let createTestimonialRequestMock: ReturnType<typeof mock>
-let claimMock: ReturnType<typeof mock>
-let purgeMock: ReturnType<typeof mock>
-
-function mockTestimonialsLib() {
-	// COMPLETE module mock: re-export every name any importer uses so the
-	// process-global mock.module registry never strips a sibling export.
-	mock.module('@/lib/testimonials', () => ({
-		TESTIMONIALS_APPROVED_TAG: 'testimonials-approved',
-		testimonialTokenTag: (token: string) => `testimonial-token:${token}`,
-		purgeTestimonialCaches: purgeMock,
-		isRequestExpired: () => false,
-		updateTestimonialStatus: updateTestimonialStatusMock,
-		deleteTestimonial: deleteTestimonialMock,
-		deleteTestimonialRequest: deleteTestimonialRequestMock,
-		getTestimonialRequestByToken: mock(async () => ({ status: 'not-found' })),
-		createTestimonialRequest: createTestimonialRequestMock,
-		getTestimonialRequests: getTestimonialRequestsMock,
-		claimTokenAndSubmitTestimonial: claimMock,
-		getAllTestimonials: getAllTestimonialsMock,
-		getApprovedTestimonials: getApprovedTestimonialsMock
-	}))
 }
 
 function authHeaders(): Record<string, string> {
@@ -125,32 +149,19 @@ const VALID_SUBMIT = {
 
 describe('testimonials API', () => {
 	beforeEach(() => {
-		// Re-establish ADMIN_SECRET BEFORE setupApiMocks(), which bakes the
-		// current value into its @/env mock.
-		testEnv.ADMIN_SECRET = VALID_ADMIN_SECRET
-		setupApiMocks()
-		updateTestimonialStatusMock = mock().mockResolvedValue(true)
-		deleteTestimonialMock = mock().mockResolvedValue(true)
-		deleteTestimonialRequestMock = mock().mockResolvedValue('tok_123')
-		getAllTestimonialsMock = mock().mockResolvedValue([SAMPLE_TESTIMONIAL])
-		getApprovedTestimonialsMock = mock().mockResolvedValue([])
-		getTestimonialRequestsMock = mock().mockResolvedValue([SAMPLE_REQUEST])
-		createTestimonialRequestMock = mock().mockResolvedValue(SAMPLE_REQUEST)
-		claimMock = mock().mockResolvedValue({
-			ok: true,
-			testimonialId: VALID_UUID
-		})
-		purgeMock = mock()
-		mockTestimonialsLib()
-	})
-
-	afterEach(() => {
-		cleanupMocks()
+		updateTestimonialStatusMock.mockResolvedValue(true)
+		deleteTestimonialMock.mockResolvedValue(true)
+		deleteTestimonialRequestMock.mockResolvedValue('tok_123')
+		getAllTestimonialsMock.mockResolvedValue([SAMPLE_TESTIMONIAL])
+		getApprovedTestimonialsMock.mockResolvedValue([])
+		getTestimonialRequestsMock.mockResolvedValue([SAMPLE_REQUEST])
+		createTestimonialRequestMock.mockResolvedValue(SAMPLE_REQUEST)
+		claimMock.mockResolvedValue({ ok: true, testimonialId: VALID_UUID })
+		purgeMock.mockReturnValue(undefined)
 	})
 
 	describe('response shapes', () => {
 		it('GET /api/testimonials?all=true wraps the list in data.testimonials', async () => {
-			const { GET } = await import('@/app/api/testimonials/route')
 			const res = await GET(
 				new NextRequest('http://localhost/api/testimonials?all=true', {
 					headers: authHeaders()
@@ -164,7 +175,6 @@ describe('testimonials API', () => {
 		})
 
 		it('GET /api/testimonials?all=true requires the Bearer token', async () => {
-			const { GET } = await import('@/app/api/testimonials/route')
 			const res = await GET(
 				new NextRequest('http://localhost/api/testimonials?all=true')
 			)
@@ -173,8 +183,7 @@ describe('testimonials API', () => {
 		})
 
 		it('GET /api/testimonials/requests wraps the list in data.requests', async () => {
-			const { GET } = await import('@/app/api/testimonials/requests/route')
-			const res = await GET(
+			const res = await GET_REQUESTS(
 				new NextRequest('http://localhost/api/testimonials/requests', {
 					headers: authHeaders()
 				})
@@ -187,8 +196,7 @@ describe('testimonials API', () => {
 		})
 
 		it('POST /api/testimonials/requests returns data.token and data.id', async () => {
-			const { POST } = await import('@/app/api/testimonials/requests/route')
-			const res = await POST(
+			const res = await POST_REQUEST(
 				new NextRequest('http://localhost/api/testimonials/requests', {
 					method: 'POST',
 					body: JSON.stringify({ clientName: 'Test Client' }),
@@ -210,7 +218,6 @@ describe('testimonials API', () => {
 		})
 
 		it('PATCH /api/testimonials/[id] returns data.id and purges the cache', async () => {
-			const { PATCH } = await import('@/app/api/testimonials/[id]/route')
 			const res = await PATCH(...makePatch(VALID_UUID, { approved: false }))
 			expect(res.status).toBe(200)
 			expect(await res.json()).toMatchObject({
@@ -221,7 +228,6 @@ describe('testimonials API', () => {
 		})
 
 		it('DELETE /api/testimonials/[id] returns data.id and purges the cache', async () => {
-			const { DELETE } = await import('@/app/api/testimonials/[id]/route')
 			const res = await DELETE(...makeDelete('/api/testimonials', VALID_UUID))
 			expect(res.status).toBe(200)
 			expect(await res.json()).toMatchObject({
@@ -232,10 +238,7 @@ describe('testimonials API', () => {
 		})
 
 		it('DELETE /api/testimonials/requests/[id] purges the revoked token', async () => {
-			const { DELETE } = await import(
-				'@/app/api/testimonials/requests/[id]/route'
-			)
-			const res = await DELETE(
+			const res = await DELETE_REQUEST(
 				...makeDelete('/api/testimonials/requests', VALID_UUID)
 			)
 			expect(res.status).toBe(200)
@@ -249,7 +252,6 @@ describe('testimonials API', () => {
 
 	describe('PATCH /api/testimonials/[id]', () => {
 		it('returns 400 for a malformed non-UUID id and does NOT touch the query layer', async () => {
-			const { PATCH } = await import('@/app/api/testimonials/[id]/route')
 			const res = await PATCH(...makePatch('not-a-uuid', { approved: true }))
 			expect(res.status).toBe(400)
 			expect(updateTestimonialStatusMock).not.toHaveBeenCalled()
@@ -257,7 +259,6 @@ describe('testimonials API', () => {
 
 		it('returns 404 when the row does not exist and skips the purge', async () => {
 			updateTestimonialStatusMock.mockResolvedValue(false)
-			const { PATCH } = await import('@/app/api/testimonials/[id]/route')
 			const res = await PATCH(...makePatch(VALID_UUID, { approved: true }))
 			expect(res.status).toBe(404)
 			expect(purgeMock).not.toHaveBeenCalled()
@@ -266,7 +267,6 @@ describe('testimonials API', () => {
 
 	describe('DELETE /api/testimonials/[id]', () => {
 		it('returns 400 for a malformed non-UUID id and does NOT touch the query layer', async () => {
-			const { DELETE } = await import('@/app/api/testimonials/[id]/route')
 			const res = await DELETE(...makeDelete('/api/testimonials', 'not-a-uuid'))
 			expect(res.status).toBe(400)
 			expect(deleteTestimonialMock).not.toHaveBeenCalled()
@@ -274,7 +274,6 @@ describe('testimonials API', () => {
 
 		it('returns 404 when the row does not exist', async () => {
 			deleteTestimonialMock.mockResolvedValue(false)
-			const { DELETE } = await import('@/app/api/testimonials/[id]/route')
 			const res = await DELETE(...makeDelete('/api/testimonials', VALID_UUID))
 			expect(res.status).toBe(404)
 		})
@@ -282,10 +281,7 @@ describe('testimonials API', () => {
 
 	describe('DELETE /api/testimonials/requests/[id]', () => {
 		it('returns 400 for a malformed non-UUID id and does NOT touch the query layer', async () => {
-			const { DELETE } = await import(
-				'@/app/api/testimonials/requests/[id]/route'
-			)
-			const res = await DELETE(
+			const res = await DELETE_REQUEST(
 				...makeDelete('/api/testimonials/requests', 'not-a-uuid')
 			)
 			expect(res.status).toBe(400)
@@ -294,10 +290,7 @@ describe('testimonials API', () => {
 
 		it('returns 404 when the request does not exist', async () => {
 			deleteTestimonialRequestMock.mockResolvedValue(null)
-			const { DELETE } = await import(
-				'@/app/api/testimonials/requests/[id]/route'
-			)
-			const res = await DELETE(
+			const res = await DELETE_REQUEST(
 				...makeDelete('/api/testimonials/requests', VALID_UUID)
 			)
 			expect(res.status).toBe(404)
@@ -316,10 +309,9 @@ describe('testimonials API', () => {
 				claimed = true
 				return { ok: true, testimonialId: VALID_UUID }
 			})
-			const { POST } = await import('@/app/api/testimonials/submit/route')
 			const [first, second] = await Promise.all([
-				POST(makeSubmit(VALID_SUBMIT)),
-				POST(makeSubmit(VALID_SUBMIT))
+				POST_SUBMIT(makeSubmit(VALID_SUBMIT)),
+				POST_SUBMIT(makeSubmit(VALID_SUBMIT))
 			])
 			const statuses = [first.status, second.status].sort()
 			expect(statuses).toEqual([200, 400])
@@ -333,16 +325,14 @@ describe('testimonials API', () => {
 
 		it('maps an unknown token to 400 "Invalid testimonial link"', async () => {
 			claimMock.mockResolvedValue({ ok: false, reason: 'invalid' })
-			const { POST } = await import('@/app/api/testimonials/submit/route')
-			const res = await POST(makeSubmit(VALID_SUBMIT))
+			const res = await POST_SUBMIT(makeSubmit(VALID_SUBMIT))
 			expect(res.status).toBe(400)
 			expect((await res.json()).error).toBe('Invalid testimonial link')
 		})
 
 		it('maps an expired token to 400 "This link has expired"', async () => {
 			claimMock.mockResolvedValue({ ok: false, reason: 'expired' })
-			const { POST } = await import('@/app/api/testimonials/submit/route')
-			const res = await POST(makeSubmit(VALID_SUBMIT))
+			const res = await POST_SUBMIT(makeSubmit(VALID_SUBMIT))
 			expect(res.status).toBe(400)
 			expect((await res.json()).error).toBe('This link has expired')
 		})
@@ -350,29 +340,30 @@ describe('testimonials API', () => {
 		it('rejects a submit with no rating instead of defaulting to 5 stars', async () => {
 			const { rating, ...withoutRating } = VALID_SUBMIT
 			void rating
-			const { POST } = await import('@/app/api/testimonials/submit/route')
-			const missing = await POST(makeSubmit(withoutRating))
+			const missing = await POST_SUBMIT(makeSubmit(withoutRating))
 			expect(missing.status).toBe(400)
-			const nulled = await POST(makeSubmit({ ...VALID_SUBMIT, rating: null }))
+			const nulled = await POST_SUBMIT(
+				makeSubmit({ ...VALID_SUBMIT, rating: null })
+			)
 			expect(nulled.status).toBe(400)
 			expect(claimMock).not.toHaveBeenCalled()
 		})
 
 		it('rejects javascript: and data: video URLs', async () => {
-			const { POST } = await import('@/app/api/testimonials/submit/route')
 			for (const video_url of [
 				'javascript:alert(1)',
 				'data:text/html,<script>alert(1)</script>'
 			]) {
-				const res = await POST(makeSubmit({ ...VALID_SUBMIT, video_url }))
+				const res = await POST_SUBMIT(
+					makeSubmit({ ...VALID_SUBMIT, video_url })
+				)
 				expect(res.status).toBe(400)
 			}
 			expect(claimMock).not.toHaveBeenCalled()
 		})
 
 		it('stores an https video URL and the trimmed text', async () => {
-			const { POST } = await import('@/app/api/testimonials/submit/route')
-			const res = await POST(
+			const res = await POST_SUBMIT(
 				makeSubmit({
 					...VALID_SUBMIT,
 					content: `   ${VALID_SUBMIT.content}   `,

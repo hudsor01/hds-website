@@ -1,3 +1,4 @@
+// @vitest-environment node
 /**
  * Proxy smoke tests.
  *
@@ -10,12 +11,20 @@
  * tests + csrf.test.ts).
  */
 
-import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server'
 import { NextRequest } from 'next/server'
-import type * as SecurityHeadersTypes from '@/lib/security-headers'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { applySecurityHeaders } from '@/lib/security-headers'
 import { SITEMAP_SECTIONS } from '@/lib/sitemap/sections'
-import { cleanupMocks } from '../test-utils'
+import { config, proxy } from '@/proxy'
+
+const env = vi.hoisted(() => ({ NODE_ENV: 'test' }))
+
+vi.mock('@/env', () => ({ env }))
+
+// Every export becomes a spy that still runs the real code, so proxy() can be
+// checked for the call while applySecurityHeaders() is tested for real.
+vi.mock('@/lib/security-headers', { spy: true })
 
 function makeRequest(
 	url: string,
@@ -27,55 +36,32 @@ function makeRequest(
 	})
 }
 
-// The genuine function, captured in tests/setup.ts before any suite mocks it.
-const applySecurityHeaders = (
-	globalThis as unknown as {
-		__REAL_APPLY_SECURITY_HEADERS__: typeof SecurityHeadersTypes.applySecurityHeaders
-	}
-).__REAL_APPLY_SECURITY_HEADERS__
-
 describe('proxy()', () => {
 	beforeEach(() => {
-		mock.module('@/env', () => ({
-			env: { NODE_ENV: 'test' }
-		}))
+		env.NODE_ENV = 'test'
 	})
 
-	afterEach(() => {
-		cleanupMocks()
-	})
-
-	it('passes a vanilla GET through with a 200 response', async () => {
-		const { proxy } = await import('@/proxy')
+	it('passes a vanilla GET through with a 200 response', () => {
 		const res = proxy(makeRequest('http://localhost/'))
 		expect(res.status).toBe(200)
 	})
 
-	it('applies security headers via applySecurityHeaders', async () => {
-		// Confirm src/proxy.ts wires applySecurityHeaders by spying on it.
-		// Other tests in the suite mock security-headers globally, so we
-		// install a passthrough mock that records the call and verify
-		// proxy invokes it on every request.
-		const applyMock = mock(
-			(response: Response, _options: { isDev: boolean }) => response
-		)
-		mock.module('@/lib/security-headers', () => ({
-			applySecurityHeaders: applyMock
-		}))
-		const { proxy } = await import('@/proxy')
+	it('applies security headers via applySecurityHeaders', () => {
+		// Confirm src/proxy.ts wires applySecurityHeaders by spying on it and
+		// verify proxy invokes it on every request.
 		proxy(makeRequest('http://localhost/'))
-		expect(applyMock).toHaveBeenCalledTimes(1)
-		expect(applyMock.mock.calls[0]?.[1]).toEqual({ isDev: false })
+		expect(applySecurityHeaders).toHaveBeenCalledTimes(1)
+		expect(vi.mocked(applySecurityHeaders).mock.calls[0]?.[1]).toEqual({
+			isDev: false
+		})
 	})
 
-	it('emits Server-Timing for observability', async () => {
-		const { proxy } = await import('@/proxy')
+	it('emits Server-Timing for observability', () => {
 		const res = proxy(makeRequest('http://localhost/'))
 		expect(res.headers.get('server-timing')).toMatch(/^proxy;dur=\d+$/)
 	})
 
-	it('blocks scanner user agents with 403', async () => {
-		const { proxy } = await import('@/proxy')
+	it('blocks scanner user agents with 403', () => {
 		for (const ua of [
 			'sqlmap/1.7',
 			'Mozilla/5.0 (compatible; Nikto/2.5)',
@@ -88,8 +74,7 @@ describe('proxy()', () => {
 		}
 	})
 
-	it('lets browsers, crawlers, link unfurlers and Vercel cron through', async () => {
-		const { proxy } = await import('@/proxy')
+	it('lets browsers, crawlers, link unfurlers and Vercel cron through', () => {
 		for (const ua of [
 			'Mozilla/5.0 (Macintosh) AppleWebKit/605 Version/17 Safari/605',
 			'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
@@ -107,11 +92,8 @@ describe('proxy()', () => {
 		}
 	})
 
-	it('never redirects to https (Vercel upgrades at its edge)', async () => {
-		mock.module('@/env', () => ({
-			env: { NODE_ENV: 'production' }
-		}))
-		const { proxy } = await import('@/proxy')
+	it('never redirects to https (Vercel upgrades at its edge)', () => {
+		env.NODE_ENV = 'production'
 		const res = proxy(
 			makeRequest('http://localhost:3000/about', {
 				headers: { 'x-forwarded-proto': 'http' }
@@ -120,8 +102,7 @@ describe('proxy()', () => {
 		expect(res.status).toBe(200)
 	})
 
-	it('leaves Cache-Control to Next and route handlers', async () => {
-		const { proxy } = await import('@/proxy')
+	it('leaves Cache-Control to Next and route handlers', () => {
 		for (const path of [
 			'/about',
 			'/services',
@@ -136,8 +117,7 @@ describe('proxy()', () => {
 		}
 	})
 
-	it('adds CORS headers on /api/*', async () => {
-		const { proxy } = await import('@/proxy')
+	it('adds CORS headers on /api/*', () => {
 		const res = proxy(makeRequest('http://localhost/api/contact'))
 		expect(res.headers.get('access-control-allow-methods')).toBe(
 			'GET, POST, PUT, DELETE, OPTIONS'
@@ -147,8 +127,7 @@ describe('proxy()', () => {
 		)
 	})
 
-	it('redirects /admin to sign-in with 302 when no session cookie is present', async () => {
-		const { proxy } = await import('@/proxy')
+	it('redirects /admin to sign-in with 302 when no session cookie is present', () => {
 		for (const path of ['/admin', '/admin/leads']) {
 			const res = proxy(makeRequest(`http://localhost${path}`))
 			expect(res.status).toBe(302)
@@ -156,8 +135,7 @@ describe('proxy()', () => {
 		}
 	})
 
-	it('lets /admin through with either Better Auth session cookie name', async () => {
-		const { proxy } = await import('@/proxy')
+	it('lets /admin through with either Better Auth session cookie name', () => {
 		for (const cookie of [
 			'better-auth.session_token=abc',
 			'__Secure-better-auth.session_token=abc'
@@ -169,8 +147,7 @@ describe('proxy()', () => {
 		}
 	})
 
-	it('sends /blog?page=N to the clean /blog/page/N URL', async () => {
-		const { proxy } = await import('@/proxy')
+	it('sends /blog?page=N to the clean /blog/page/N URL', () => {
 		const cases: Array<[string, string]> = [
 			['https://hudsondigitalsolutions.com/blog?page=2', '/blog/page/2'],
 			['https://hudsondigitalsolutions.com/blog?page=999', '/blog/page/999'],
@@ -185,8 +162,7 @@ describe('proxy()', () => {
 		}
 	})
 
-	it('leaves /blog alone without a numeric page param', async () => {
-		const { proxy } = await import('@/proxy')
+	it('leaves /blog alone without a numeric page param', () => {
 		for (const input of ['/blog', '/blog?page=abc', '/blog/page/2?page=3']) {
 			const res = proxy(
 				makeRequest(`https://hudsondigitalsolutions.com${input}`)
@@ -195,8 +171,7 @@ describe('proxy()', () => {
 		}
 	})
 
-	it('does not gate paths that merely start with "admin"', async () => {
-		const { proxy } = await import('@/proxy')
+	it('does not gate paths that merely start with "admin"', () => {
 		const res = proxy(makeRequest('http://localhost/administrator-guide'))
 		expect(res.status).toBe(200)
 	})
@@ -292,7 +267,6 @@ describe('applySecurityHeaders()', () => {
 
 describe('proxy matcher', () => {
 	async function matches(url: string, headers?: Record<string, string>) {
-		const { config } = await import('@/proxy')
 		return unstable_doesMiddlewareMatch({ config, url, headers })
 	}
 

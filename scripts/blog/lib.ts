@@ -6,6 +6,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import matter from 'gray-matter'
+import { Parser } from 'htmlparser2'
 import { Marked, type Token } from 'marked'
 import { BLOG_AUTHORS, BLOG_TAGS } from '@/lib/constants/blog'
 import { countCommaBeforeAnd, findAiTells } from './voice'
@@ -441,23 +442,23 @@ export interface PostLinks {
 
 /**
  * The href of every <a> element in a piece of raw HTML, in document order.
- * Bun's HTMLRewriter is a real HTML tokenizer, so HTML comments, script and
- * style text, escaped markup inside code or pre (&lt;a href=...&gt;) and other
+ * htmlparser2 is a real HTML tokenizer, so HTML comments, script and style
+ * text, escaped markup inside code or pre (&lt;a href=...&gt;) and other
  * attributes such as data-href never count, while double-quoted,
  * single-quoted and unquoted href values all do.
  */
 export function htmlAnchorHrefs(html: string): string[] {
 	const hrefs: string[] = []
-	new HTMLRewriter()
-		.on('a[href]', {
-			element(el) {
-				const href = el.getAttribute('href')
-				if (href !== null) {
-					hrefs.push(href)
-				}
+	const parser = new Parser({
+		onopentag(name, attributes) {
+			const href = attributes['href']
+			if (name === 'a' && href !== undefined) {
+				hrefs.push(href)
 			}
-		})
-		.transform(html)
+		}
+	})
+	parser.write(html)
+	parser.end()
 	return hrefs
 }
 

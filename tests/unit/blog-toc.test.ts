@@ -3,8 +3,9 @@
  * must come from one pass over the sanitized body, and the TOC label must be
  * plain text (React escapes it once), never a raw HTML entity.
  */
-import { describe, expect, test } from 'bun:test'
+
 import { marked } from 'marked'
+import { describe, expect, test } from 'vitest'
 import { BLOG_POSTS } from '@/lib/_generated/blog-posts'
 import { prepareBlogContent } from '@/lib/blog-toc'
 

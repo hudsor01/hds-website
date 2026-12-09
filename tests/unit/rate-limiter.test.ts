@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, mock, vi } from 'bun:test'
 import type { NextRequest } from 'next/server'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
 	RATE_LIMIT_CONFIGS,
 	type RateLimitType,
@@ -7,35 +7,38 @@ import {
 } from '@/lib/rate-limiter'
 import { getClientIp } from '@/lib/request'
 
-// Live handle to the shared TEST_ENV from tests/setup.ts. Mutating it flips
-// UPSTASH_* on/off for the rate-limiter's constructor without re-registering
-// @/env (which would unbind already-captured `import { env }` references).
+// The shared TEST_ENV from tests/setup.ts. Mutating it flips UPSTASH_* on/off
+// for the rate-limiter's constructor.
 const testEnv = (
 	globalThis as unknown as { __TEST_ENV: Record<string, unknown> }
 ).__TEST_ENV
 
-// The BUG-02 tests below exercise the REAL UnifiedRateLimiter internals
-// (private store pruning, the @upstash/redis call sequence). Sibling suites
-// that call setupApiMocks() register a process-global mock.module(
-// '@/lib/rate-limiter', ...) that replaces the class with a mock lacking those
-// internals, and that registration is never unregistered (oven-sh/bun#7823).
-// A unique query-string specifier is a distinct module key in bun, so it
-// bypasses the alias mock and forces a FRESH eval of the real, lightweight
-// source (env + logger only; @upstash/redis is a dynamic import we still
-// stub via the alias). Order-independent.
-const REAL_RATE_LIMITER_SPECIFIER = new URL(
-	'../../src/lib/rate-limiter.ts',
-	import.meta.url
-).pathname
+// Records the exact command sequence the limiter issues against the dynamic
+// `@upstash/redis` import, so the Redis test can prove the TTL is established
+// atomically with the first write (SET NX EX) rather than via a separate,
+// race-prone expire() after incr(). Only reached when UPSTASH_* is set.
+const redisCalls = vi.hoisted(() => ({ order: [] as string[] }))
 
-async function loadRealRateLimiterClass(): Promise<
-	typeof UnifiedRateLimiter
-> {
-	const mod = (await import(
-		`${REAL_RATE_LIMITER_SPECIFIER}?fresh=${Date.now()}-${Math.random()}`
-	)) as { UnifiedRateLimiter: typeof UnifiedRateLimiter }
-	return mod.UnifiedRateLimiter
-}
+vi.mock('@upstash/redis', () => ({
+	Redis: class {
+		async set(
+			_key: string,
+			_value: number,
+			opts: { nx?: boolean; ex?: number }
+		) {
+			redisCalls.order.push(`set:nx=${opts?.nx ? 1 : 0}:ex=${opts?.ex ?? 0}`)
+			return 'OK'
+		}
+		async incr(_key: string) {
+			redisCalls.order.push('incr')
+			return 1
+		}
+		async expire() {
+			redisCalls.order.push('expire')
+			return 1
+		}
+	}
+}))
 
 describe('UnifiedRateLimiter', () => {
 	let limiter: UnifiedRateLimiter
@@ -239,9 +242,6 @@ describe('UnifiedRateLimiter', () => {
 
 describe('BUG-02 in-memory fallback is bounded (lazy prune)', () => {
 	afterEach(() => {
-		// Ensure UPSTASH stays unset so other suites keep in-memory mode.
-		testEnv.UPSTASH_REDIS_REST_URL = undefined
-		testEnv.UPSTASH_REDIS_REST_TOKEN = undefined
 		vi.useRealTimers()
 	})
 
@@ -250,11 +250,8 @@ describe('BUG-02 in-memory fallback is bounded (lazy prune)', () => {
 		// outage checkLimit falls through to _checkLimitInMemory, which never
 		// pruned entries it did not touch -> store grew unbounded. The fix
 		// prunes expired entries on every call.
-		const RealLimiter = await loadRealRateLimiterClass()
-		const limiter = new RealLimiter()
-		const store = (
-			limiter as unknown as { store: Map<string, unknown> }
-		).store
+		const limiter = new UnifiedRateLimiter()
+		const store = (limiter as unknown as { store: Map<string, unknown> }).store
 
 		const config = RATE_LIMIT_CONFIGS.contactForm
 
@@ -279,63 +276,32 @@ describe('BUG-02 in-memory fallback is bounded (lazy prune)', () => {
 })
 
 describe('BUG-02 Redis count+TTL is atomic', () => {
-	let callOrder: string[]
-
 	beforeEach(() => {
-		callOrder = []
+		redisCalls.order = []
 		// Turn on Redis mode for the constructor.
 		testEnv.UPSTASH_REDIS_REST_URL = 'https://example.upstash.io'
 		testEnv.UPSTASH_REDIS_REST_TOKEN = 'test-token'
-
-		// Stub the dynamic `@upstash/redis` import. Record the exact command
-		// sequence the limiter issues so we can prove the TTL is established
-		// atomically with the first write (SET NX EX) rather than via a
-		// separate, race-prone expire() after incr().
-		mock.module('@upstash/redis', () => ({
-			Redis: class {
-				async set(
-					_key: string,
-					_value: number,
-					opts: { nx?: boolean; ex?: number }
-				) {
-					callOrder.push(
-						`set:nx=${opts?.nx ? 1 : 0}:ex=${opts?.ex ?? 0}`
-					)
-					return 'OK'
-				}
-				async incr(_key: string) {
-					callOrder.push('incr')
-					return 1
-				}
-				async expire() {
-					callOrder.push('expire')
-					return 1
-				}
-			}
-		}))
 	})
 
 	afterEach(() => {
 		testEnv.UPSTASH_REDIS_REST_URL = undefined
 		testEnv.UPSTASH_REDIS_REST_TOKEN = undefined
-		mock.restore()
 	})
 
 	it('establishes the TTL with the first write (SET NX EX) then INCR, never bare incr+expire', async () => {
-		const RealLimiter = await loadRealRateLimiterClass()
-		const limiter = new RealLimiter()
+		const limiter = new UnifiedRateLimiter()
 		const allowed = await limiter.checkLimit('redis-user', 'contactForm')
 
 		// Behavior unchanged for callers: first request under the limit -> true.
 		expect(allowed).toBe(true)
 
 		// The atomic primitive: SET key 0 NX EX window, THEN INCR.
-		expect(callOrder[0]).toBe(
+		expect(redisCalls.order[0]).toBe(
 			`set:nx=1:ex=${Math.ceil(RATE_LIMIT_CONFIGS.contactForm.windowMs / 1000)}`
 		)
-		expect(callOrder[1]).toBe('incr')
+		expect(redisCalls.order[1]).toBe('incr')
 		// The non-atomic standalone expire() must NOT be used.
-		expect(callOrder).not.toContain('expire')
+		expect(redisCalls.order).not.toContain('expire')
 
 		limiter.destroy()
 	})

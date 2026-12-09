@@ -10,7 +10,7 @@
  * `formBoolean` against that bug PLUS the other shapes a form might
  * emit (raw boolean, checkbox `"on"`, empty unchecked surface).
  */
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { formBoolean } from '@/lib/admin/form-boolean'
 

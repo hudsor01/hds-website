@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { analyzeText, READING_WORDS_PER_MINUTE } from '@/lib/text-stats'
 
 describe('analyzeText', () => {

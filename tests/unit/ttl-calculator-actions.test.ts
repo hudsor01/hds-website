@@ -7,17 +7,28 @@
  * - loadCalculation() Zod safeParse on JSONB inputs/results
  */
 
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
-	afterAll,
-	afterEach,
-	beforeEach,
-	describe,
-	expect,
-	it,
-	mock
-} from 'bun:test'
+	loadCalculation,
+	saveCalculation
+} from '@/app/(public)/actions/ttl-calculator'
 import type { CalculationResults, VehicleInputs } from '@/types/ttl-types'
-import { cleanupMocks, restoreRealDb } from '../test-utils'
+
+const { mockDb } = vi.hoisted(() => ({
+	mockDb: { select: vi.fn(), insert: vi.fn(), update: vi.fn() }
+}))
+
+// Only the two real boundaries are mocked. @/env and @/lib/logger come from
+// tests/setup.ts; drizzle-orm stays real because the db mock intercepts every
+// chained call, so its helpers never reach a database.
+vi.mock('@/lib/db', () => ({ db: mockDb }))
+
+vi.mock('@/lib/resend-client', () => ({
+	isResendConfigured: vi.fn().mockReturnValue(false),
+	getResendClient: vi.fn(() => ({
+		emails: { send: vi.fn().mockResolvedValue({ data: { id: 'test-id' } }) }
+	}))
+}))
 
 // Minimal valid inputs/results — Zod schema marks most VehicleInputs fields
 // as optional, so these minimal fixtures are sufficient for runtime validation.
@@ -42,67 +53,38 @@ const validResults = {
 	}
 } as unknown as CalculationResults
 
-/**
- * Shared helper that sets up all module mocks needed by both saveCalculation
- * and loadCalculation tests. The db mock is supplied by the caller so each
- * test can control DB behaviour independently.
- */
-function setupCommonMocks(dbMock: Record<string, unknown>) {
-	// Only the two REAL boundaries are mocked here. @/env and @/lib/logger are
-	// already mocked completely by tests/setup.ts (re-applied each beforeEach),
-	// so re-mocking them locally is redundant. @/lib/utils, @/lib/constants/business
-	// and @/lib/schemas/ttl are pure/deterministic — partial-mocking them here
-	// froze their exports process-globally for every later test file (bun#7823),
-	// causing "Export named 'cn' not found" and BUSINESS_INFO.links failures.
-	// The real modules work as-is for this action.
-	mock.module('@/lib/resend-client', () => ({
-		isResendConfigured: mock().mockReturnValue(false),
-		getResendClient: mock(() => ({
-			emails: { send: mock().mockResolvedValue({ data: { id: 'test-id' } }) }
-		}))
-	}))
+/** Point the db mock's select().from().where().limit() chain at `rows`. */
+function mockSelectRows(rows: Record<string, unknown>[]) {
+	mockDb.select.mockReturnValue({
+		from: vi.fn().mockReturnValue({
+			where: vi.fn().mockReturnValue({
+				limit: vi.fn().mockResolvedValue(rows)
+			})
+		})
+	})
+}
 
-	// Do NOT mock drizzle-orm — it exports tagged template literals and many
-	// named exports. Mocking it partially breaks other test files in the suite.
-	// The DB mock intercepts all chained calls so drizzle helpers are never
-	// actually executed against a real database.
-	mock.module('@/lib/db', () => ({ db: dbMock }))
+function mockUpdate() {
+	mockDb.update.mockReturnValue({
+		set: vi.fn().mockReturnValue({
+			where: vi.fn().mockResolvedValue([])
+		})
+	})
 }
 
 // ===================================================================
 // saveCalculation — share code generation
 // ===================================================================
 
-// mock.module('@/lib/db') outlives this file (mock.restore() never undoes
-// it), so hand later files the real no-op db.
-afterAll(() => {
-	restoreRealDb()
-})
-
 describe('saveCalculation — share code generation', () => {
 	beforeEach(() => {
-		setupCommonMocks({
-			select: mock().mockReturnValue({
-				from: mock().mockReturnValue({
-					where: mock().mockReturnValue({
-						limit: mock().mockResolvedValue([]) // no collision
-					})
-				})
-			}),
-			insert: mock().mockReturnValue({
-				values: mock().mockResolvedValue(undefined)
-			})
+		mockSelectRows([]) // no collision
+		mockDb.insert.mockReturnValue({
+			values: vi.fn().mockResolvedValue(undefined)
 		})
 	})
 
-	afterEach(() => {
-		cleanupMocks()
-	})
-
 	it('returns success:true and a shareCode on valid inputs', async () => {
-		const { saveCalculation } = await import(
-			'@/app/(public)/actions/ttl-calculator'
-		)
 		const result = await saveCalculation(validInputs, validResults)
 
 		expect(result.success).toBe(true)
@@ -110,19 +92,12 @@ describe('saveCalculation — share code generation', () => {
 	})
 
 	it('share code is exactly 8 characters long', async () => {
-		const { saveCalculation } = await import(
-			'@/app/(public)/actions/ttl-calculator'
-		)
 		const result = await saveCalculation(validInputs, validResults)
 
 		expect(result.shareCode).toHaveLength(8)
 	})
 
 	it('share code contains only URL-safe characters (no ambiguous chars)', async () => {
-		const { saveCalculation } = await import(
-			'@/app/(public)/actions/ttl-calculator'
-		)
-
 		// The charset excludes 0, O, I, l, 1 to avoid visual confusion
 		const allowedPattern =
 			/^[ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789]+$/
@@ -135,10 +110,6 @@ describe('saveCalculation — share code generation', () => {
 	})
 
 	it('generates different share codes on repeated calls (uses crypto, not Math.random)', async () => {
-		const { saveCalculation } = await import(
-			'@/app/(public)/actions/ttl-calculator'
-		)
-
 		const codes = new Set<string>()
 		for (let i = 0; i < 10; i++) {
 			const result = await saveCalculation(validInputs, validResults)
@@ -152,10 +123,6 @@ describe('saveCalculation — share code generation', () => {
 	})
 
 	it('returns error when inputs fail Zod validation', async () => {
-		const { saveCalculation } = await import(
-			'@/app/(public)/actions/ttl-calculator'
-		)
-
 		// purchasePrice is missing — should fail Zod
 		const badInputs = { county: 'Travis' } as unknown as VehicleInputs
 		const result = await saveCalculation(badInputs, validResults)
@@ -170,36 +137,17 @@ describe('saveCalculation — share code generation', () => {
 // ===================================================================
 
 describe('loadCalculation — JSONB safeParse validation', () => {
-	afterEach(() => {
-		cleanupMocks()
-	})
-
 	it('returns success:true with typed data when JSONB is valid', async () => {
-		setupCommonMocks({
-			select: mock().mockReturnValue({
-				from: mock().mockReturnValue({
-					where: mock().mockReturnValue({
-						limit: mock().mockResolvedValue([
-							{
-								inputs: validInputs,
-								results: validResults,
-								name: 'Test Calculation',
-								viewCount: 0
-							}
-						])
-					})
-				})
-			}),
-			update: mock().mockReturnValue({
-				set: mock().mockReturnValue({
-					where: mock().mockResolvedValue([])
-				})
-			})
-		})
+		mockSelectRows([
+			{
+				inputs: validInputs,
+				results: validResults,
+				name: 'Test Calculation',
+				viewCount: 0
+			}
+		])
+		mockUpdate()
 
-		const { loadCalculation } = await import(
-			'@/app/(public)/actions/ttl-calculator'
-		)
 		const result = await loadCalculation('ABCD1234')
 
 		expect(result.success).toBe(true)
@@ -208,32 +156,17 @@ describe('loadCalculation — JSONB safeParse validation', () => {
 	})
 
 	it('returns error when stored inputs JSONB is malformed', async () => {
-		setupCommonMocks({
-			select: mock().mockReturnValue({
-				from: mock().mockReturnValue({
-					where: mock().mockReturnValue({
-						limit: mock().mockResolvedValue([
-							{
-								// inputs is missing required "purchasePrice" and "county"
-								inputs: { notAPriceField: 'garbage' },
-								results: validResults,
-								name: null,
-								viewCount: 0
-							}
-						])
-					})
-				})
-			}),
-			update: mock().mockReturnValue({
-				set: mock().mockReturnValue({
-					where: mock().mockResolvedValue([])
-				})
-			})
-		})
+		mockSelectRows([
+			{
+				// inputs is missing required "purchasePrice" and "county"
+				inputs: { notAPriceField: 'garbage' },
+				results: validResults,
+				name: null,
+				viewCount: 0
+			}
+		])
+		mockUpdate()
 
-		const { loadCalculation } = await import(
-			'@/app/(public)/actions/ttl-calculator'
-		)
 		const result = await loadCalculation('ABCD1234')
 
 		expect(result.success).toBe(false)
@@ -241,32 +174,17 @@ describe('loadCalculation — JSONB safeParse validation', () => {
 	})
 
 	it('returns error when stored results JSONB is malformed', async () => {
-		setupCommonMocks({
-			select: mock().mockReturnValue({
-				from: mock().mockReturnValue({
-					where: mock().mockReturnValue({
-						limit: mock().mockResolvedValue([
-							{
-								inputs: validInputs,
-								// results is missing required ttlResults/paymentResults
-								results: { randomKey: 99 },
-								name: null,
-								viewCount: 0
-							}
-						])
-					})
-				})
-			}),
-			update: mock().mockReturnValue({
-				set: mock().mockReturnValue({
-					where: mock().mockResolvedValue([])
-				})
-			})
-		})
+		mockSelectRows([
+			{
+				inputs: validInputs,
+				// results is missing required ttlResults/paymentResults
+				results: { randomKey: 99 },
+				name: null,
+				viewCount: 0
+			}
+		])
+		mockUpdate()
 
-		const { loadCalculation } = await import(
-			'@/app/(public)/actions/ttl-calculator'
-		)
 		const result = await loadCalculation('ABCD1234')
 
 		expect(result.success).toBe(false)
@@ -274,19 +192,8 @@ describe('loadCalculation — JSONB safeParse validation', () => {
 	})
 
 	it('returns error when the share code is too short', async () => {
-		setupCommonMocks({
-			select: mock().mockReturnValue({
-				from: mock().mockReturnValue({
-					where: mock().mockReturnValue({
-						limit: mock().mockResolvedValue([])
-					})
-				})
-			})
-		})
+		mockSelectRows([])
 
-		const { loadCalculation } = await import(
-			'@/app/(public)/actions/ttl-calculator'
-		)
 		const result = await loadCalculation('AB') // under min length of 6
 
 		expect(result.success).toBe(false)
@@ -294,19 +201,8 @@ describe('loadCalculation — JSONB safeParse validation', () => {
 	})
 
 	it('returns error when the share code is not found in DB', async () => {
-		setupCommonMocks({
-			select: mock().mockReturnValue({
-				from: mock().mockReturnValue({
-					where: mock().mockReturnValue({
-						limit: mock().mockResolvedValue([]) // empty result
-					})
-				})
-			})
-		})
+		mockSelectRows([]) // empty result
 
-		const { loadCalculation } = await import(
-			'@/app/(public)/actions/ttl-calculator'
-		)
 		const result = await loadCalculation('ABCDEF12')
 
 		expect(result.success).toBe(false)

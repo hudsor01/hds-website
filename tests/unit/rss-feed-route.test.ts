@@ -1,12 +1,11 @@
 /**
  * Tests the CDATA-escape helper used by /api/rss/feed.
  *
- * Tests the helper directly rather than the route handler so we don't
- * have to `mock.module('@/lib/blog', ...)` — that would leak into other
- * test files (bun:test module mocks are process-wide).
+ * Tests the helper directly rather than the route handler, so no
+ * `@/lib/blog` mock is needed.
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { escapeCdata, escapeXml } from '@/lib/xml-escape'
 
 describe('escapeCdata', () => {
@@ -62,7 +61,9 @@ describe('escapeXml', () => {
 	test('escapes the five XML predefined entities', () => {
 		expect(escapeXml('a & b')).toBe('a &amp; b')
 		expect(escapeXml('a < b > c')).toBe('a &lt; b &gt; c')
-		expect(escapeXml(`"quote" 'apos'`)).toBe('&quot;quote&quot; &apos;apos&apos;')
+		expect(escapeXml(`"quote" 'apos'`)).toBe(
+			'&quot;quote&quot; &apos;apos&apos;'
+		)
 	})
 
 	test('escapes & before producing entities (no double-escape)', () => {

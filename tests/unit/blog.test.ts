@@ -6,7 +6,7 @@
  * it against a fresh compile of content/blog, so the tests track the content
  * without hard-coding post counts.
  */
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
 	getAllPosts,
 	getAuthorBySlug,

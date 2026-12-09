@@ -3,18 +3,18 @@
  * Shared mocking and setup utilities for test isolation
  */
 
-import { mock } from 'bun:test'
-import { cleanup } from '@testing-library/react'
+import { vi } from 'vitest'
 
 /**
- * Create isolated mock instances for common dependencies
- * These should be set up in beforeEach hooks, not at module level
+ * Rate limiter singleton stub: every check passes.
  */
 function createMockRateLimiter() {
 	return {
-		checkLimit: mock().mockResolvedValue(true),
-		getLimitInfo: mock().mockResolvedValue({ remaining: 10, isLimited: false }),
-		destroy: mock()
+		checkLimit: vi.fn().mockResolvedValue(true),
+		getLimitInfo: vi
+			.fn()
+			.mockResolvedValue({ remaining: 10, isLimited: false }),
+		destroy: vi.fn()
 	}
 }
 
@@ -147,124 +147,69 @@ function createMockGetClientIp() {
 }
 
 /**
- * Setup common mocks for API route tests
- * Call this in beforeEach hooks
+ * The @/lib/rate-limiter module as API route tests see it: every request is
+ * allowed through the singleton, while the class keeps real limiting logic.
+ * Use it as a vi.mock factory:
+ * `vi.mock('@/lib/rate-limiter', async () => (await import('../test-utils')).mockRateLimiterModule())`
  */
-export function setupApiMocks() {
+export function mockRateLimiterModule() {
 	const mockRateLimiter = createMockRateLimiter()
-
-	process.env.DATABASE_URL = 'postgresql://test:test@localhost:5432/test'
-
-	// Reuse the Bearer secrets defined once in tests/setup.ts (exposed on
-	// globalThis.__TEST_ENV) rather than re-declaring the literals here. The
-	// real validateAdminAuth / validateCronAuth are re-resolved when an API
-	// route is freshly imported under this @/env mock; without these the route
-	// would return 503 "authentication not configured".
-	const sharedEnv = (
-		globalThis as unknown as {
-			__TEST_ENV?: {
-				ADMIN_SECRET?: unknown
-				CRON_SECRET?: unknown
-				BLOG_SUBMIT_SECRET?: unknown
-			}
-		}
-	).__TEST_ENV
-
-	mock.module('@/env', () => ({
-		env: {
-			NODE_ENV: 'test',
-			RESEND_API_KEY: 'test-key',
-			NEXT_PUBLIC_GA_MEASUREMENT_ID: 'test-ga-id',
-			npm_package_version: '1.0.0',
-			CSRF_SECRET: 'test-csrf-secret-for-testing-only',
-			ADMIN_SECRET: sharedEnv?.ADMIN_SECRET,
-			CRON_SECRET: sharedEnv?.CRON_SECRET,
-			BLOG_SUBMIT_SECRET: sharedEnv?.BLOG_SUBMIT_SECRET
-		}
-	}))
-
-	// No @/lib/logger mock here: tests/setup.ts registers the complete one and
-	// re-applies it before every test. A partial logger mock registered before
-	// the module's first load drops exports (createServerLogger) for the rest
-	// of the run.
-
-	mock.module('@/lib/rate-limiter', () => ({
+	return {
 		UnifiedRateLimiter: createMockUnifiedRateLimiterClass(),
 		unifiedRateLimiter: mockRateLimiter,
 		getUnifiedRateLimiter: () => mockRateLimiter,
 		getClientIp: createMockGetClientIp(),
 		RATE_LIMIT_CONFIGS: MOCK_RATE_LIMIT_CONFIGS
-	}))
+	}
+}
 
-	mock.module('@/lib/security-headers', () => ({
+/**
+ * Mock the common API route dependencies for modules imported after this
+ * call. @/env is not mocked here: tests/setup.ts provides the shared env
+ * object (globalThis.__TEST_ENV) that tests mutate.
+ */
+export function setupApiMocks() {
+	vi.doMock('@/lib/rate-limiter', () => mockRateLimiterModule())
+
+	vi.doMock('@/lib/security-headers', () => ({
 		applySecurityHeaders: (response: Response) => response
 	}))
 
 	// Bypass mutation guards (origin + CSRF + rate limit) in unit tests so
 	// handler-level behavior can be exercised without staging a CSRF token
 	// and a same-origin request envelope.
-	mock.module('@/lib/api/guards', () => ({
+	vi.doMock('@/lib/api/guards', () => ({
 		withMutationGuards: (
 			handler: (req: import('next/server').NextRequest) => Promise<Response>
 		) => handler
 	}))
 
-	// The real `@/lib/db` is already a no-op proxy that resolves every query
-	// to [] (TEST_ENV has no POSTGRES_URL). Pin it instead of registering a
-	// stub: a stub registered here would outlive the file and reach every
-	// later suite. Tests that need specific rows mock `@/lib/db` after this
-	// call and restore it in afterAll.
-	restoreRealDb()
-
-	mock.module('@/lib/resend-client', () => ({
-		isResendConfigured: mock().mockReturnValue(true),
-		getResendClient: mock(() => ({
+	vi.doMock('@/lib/resend-client', () => ({
+		isResendConfigured: vi.fn().mockReturnValue(true),
+		getResendClient: vi.fn(() => ({
 			emails: {
-				send: mock().mockResolvedValue({ data: { id: 'test-email-id' } })
+				send: vi.fn().mockResolvedValue({ data: { id: 'test-email-id' } })
 			}
 		}))
 	}))
-
-	return { mockRateLimiter }
 }
 
 type NextNavigation = typeof import('next/navigation')
 
 /**
- * The genuine next/navigation exports, captured by tests/setup.ts at preload
- * before any test file can register a mock. Read from there rather than an
- * import here: by the time this file loads, a sibling may already have
- * swapped the module's exports in place.
- */
-function realNextNavigation(): NextNavigation {
-	const real = (globalThis as { __REAL_NEXT_NAVIGATION__?: NextNavigation })
-		.__REAL_NEXT_NAVIGATION__
-	if (!real) {
-		throw new Error(
-			'tests/setup.ts must capture __REAL_NEXT_NAVIGATION__ before mockNextNavigation() runs'
-		)
-	}
-	return real
-}
-
-/**
- * The ONLY sanctioned way to mock next/navigation in a test file.
- * mock.module is process-global and bun fixes a module's export names on
- * first load, so a partial factory (one without notFound / redirect) breaks
- * every later importer with "Export named 'notFound' not found". This spreads
- * the real module, stubs the client hooks, then applies `overrides`.
+ * Mock next/navigation for the modules a file imports after this call: the
+ * real exports, client hooks stubbed for a test render, then `overrides`.
  */
 export function mockNextNavigation(overrides: Partial<NextNavigation> = {}) {
-	const real = realNextNavigation()
-	mock.module('next/navigation', () => ({
-		...real,
+	vi.doMock('next/navigation', async () => ({
+		...(await vi.importActual<NextNavigation>('next/navigation')),
 		useRouter: () => ({
-			push: mock(),
-			replace: mock(),
-			prefetch: mock(),
-			refresh: mock(),
-			back: mock(),
-			forward: mock()
+			push: vi.fn(),
+			replace: vi.fn(),
+			prefetch: vi.fn(),
+			refresh: vi.fn(),
+			back: vi.fn(),
+			forward: vi.fn()
 		}),
 		usePathname: () => '/',
 		useSearchParams: () => new URLSearchParams(),
@@ -284,7 +229,7 @@ export function setupNextMocks() {
 
 	mockNextNavigation()
 
-	mock.module('next/dynamic', () => ({
+	vi.doMock('next/dynamic', () => ({
 		default: <P = Record<string, never>>(
 			_loader:
 				| (() => Promise<React.ComponentType<P>>)
@@ -295,32 +240,4 @@ export function setupNextMocks() {
 			return (() => null) as React.ComponentType<P>
 		}
 	}))
-}
-
-/**
- * Re-register `@/lib/db` with the genuine export (the createMockDb no-op
- * proxy, since TEST_ENV omits POSTGRES_URL) that tests/setup.ts captured at
- * preload. mock.module() is process-global and mock.restore() never undoes
- * it, so a file that stubs `@/lib/db` with fixture rows hands those rows to
- * every later file. Every file that calls mock.module('@/lib/db', ...) must
- * call this in afterAll (scripts/check-test-mock-leaks.ts enforces it), and a
- * suite that depends on the real no-op db calls it in beforeEach.
- */
-export function restoreRealDb(): void {
-	const realDb = (globalThis as { __REAL_DB__?: unknown }).__REAL_DB__
-	if (realDb === undefined) {
-		throw new Error(
-			'tests/setup.ts must capture __REAL_DB__ before restoreRealDb() runs'
-		)
-	}
-	mock.module('@/lib/db', () => ({ db: realDb }))
-}
-
-/**
- * Cleanup all mocks and React Testing Library components after each test
- * Call this in afterEach hooks for tests that use React components
- */
-export function cleanupMocks() {
-	cleanup()
-	mock.restore()
 }

@@ -10,7 +10,15 @@
  * Both resolve to undefined with no fetch. A local fetch spy (the ad-conversions idiom)
  * asserts the no-network contract; assertions live outside any mocked callback.
  */
-import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
+import {
+	afterEach,
+	beforeEach,
+	describe,
+	expect,
+	it,
+	type Mock,
+	vi
+} from 'vitest'
 import { notifyHighValueLead } from '@/lib/notifications'
 
 type FetchFn = typeof globalThis.fetch
@@ -26,11 +34,11 @@ const BASE_LEAD = {
 
 describe('notifyHighValueLead (no-op when webhooks unset)', () => {
 	let originalFetch: FetchFn
-	let fetchSpy: ReturnType<typeof mock>
+	let fetchSpy: Mock
 
 	beforeEach(() => {
 		originalFetch = globalThis.fetch
-		fetchSpy = mock(() => Promise.resolve(new Response(null, { status: 204 })))
+		fetchSpy = vi.fn(() => Promise.resolve(new Response(null, { status: 204 })))
 		globalThis.fetch = fetchSpy as unknown as FetchFn
 	})
 

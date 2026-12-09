@@ -3,7 +3,7 @@
  * errors with a computed line and column.
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
 	canonicalDecimal,
 	formatJson,

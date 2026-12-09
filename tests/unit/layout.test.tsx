@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 /**
  * Unit tests for layout and utility components
@@ -10,7 +10,7 @@ describe('ErrorBoundary Component', () => {
 	// Suppress console errors in tests
 	const originalError = console.error
 	beforeEach(() => {
-		console.error = mock()
+		console.error = vi.fn()
 	})
 
 	afterEach(() => {
@@ -89,12 +89,7 @@ describe('ErrorBoundary Component', () => {
 		const { ErrorBoundary } = await import(
 			'@/components/utilities/ErrorBoundary'
 		)
-		// Note: Bun doesn't have built-in spy support, just verify error UI renders
-		const originalError = console.error
-		let errorLogged = false
-		console.error = () => {
-			errorLogged = true
-		}
+		const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
 
 		const ThrowError = () => {
 			throw new Error('Test error')
@@ -107,12 +102,9 @@ describe('ErrorBoundary Component', () => {
 		)
 
 		// Error should be logged or UI should show error
-		if (!errorLogged) {
+		if (consoleError.mock.calls.length === 0) {
 			expect(screen.queryByText(/error/i)).toBeInTheDocument()
 		}
-
-		// Restore original console.error
-		console.error = originalError
 	})
 
 	it('should handle copy error details functionality', async () => {

@@ -4,7 +4,7 @@
  * gap (the other half is per-feature schemas — see schemas-*.test.ts).
  */
 
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import {
 	budgetOptionsSchema,
 	companySchema,

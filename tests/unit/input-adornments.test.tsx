@@ -6,8 +6,8 @@
  * currency variant's, which would have shown two signs once visible.
  */
 
-import { describe, expect, test } from 'bun:test'
 import { render } from '@testing-library/react'
+import { describe, expect, test } from 'vitest'
 import { CurrencyInput } from '@/components/forms/CurrencyInput'
 import { Input } from '@/components/ui/input'
 

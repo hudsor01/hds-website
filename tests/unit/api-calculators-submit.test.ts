@@ -4,30 +4,41 @@
  * Covers the Zod boundary, DB row insert, response envelope, and the
  * lead-quality classifier (cold/warm/hot) that drives downstream
  * sequence selection. Fire-and-forget side effects (Resend, Slack,
- * follow-up scheduler) are stubbed via setupApiMocks + a contact-side
- * module mock so we exercise the synchronous path only.
+ * follow-up scheduler) are stubbed with module mocks so we exercise the
+ * synchronous path only.
  */
-import {
-	afterAll,
-	afterEach,
-	beforeEach,
-	describe,
-	expect,
-	it,
-	mock
-} from 'bun:test'
 import { NextRequest } from 'next/server'
-import { cleanupMocks, restoreRealDb, setupApiMocks } from '../test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { POST } from '@/app/api/calculators/submit/route'
 
-// Re-declare every export the route handler needs at module load.
-// bun:test's `mock.module()` cache survives across files, and the
-// `process-emails-route.test.ts` suite stubs `@/lib/scheduled-emails`
-// without `scheduleEmail`, which the calculators route requires. The
-// beforeEach below re-establishes the mock per test for ordering safety.
-mock.module('@/lib/scheduled-emails', () => ({
-	scheduleEmail: mock().mockResolvedValue(undefined),
-	scheduleEmailSequence: mock().mockResolvedValue(undefined),
-	processEmailsEndpoint: mock().mockResolvedValue({ processed: 0 })
+const { mockDb, mockIsResendConfigured } = vi.hoisted(() => ({
+	mockDb: { insert: vi.fn(), select: vi.fn() },
+	mockIsResendConfigured: vi.fn()
+}))
+
+vi.mock('@/lib/db', () => ({ db: mockDb }))
+
+vi.mock('@/lib/scheduled-emails', () => ({
+	scheduleEmail: vi.fn().mockResolvedValue(undefined)
+}))
+
+vi.mock('@/lib/notifications', () => ({
+	notifyHighValueLead: vi.fn().mockResolvedValue(undefined)
+}))
+
+vi.mock('@/lib/resend-client', () => ({
+	isResendConfigured: mockIsResendConfigured,
+	getResendClient: vi.fn(() => ({
+		emails: {
+			send: vi.fn().mockResolvedValue({ data: { id: 'test-email-id' } })
+		}
+	}))
+}))
+
+// Bypass mutation guards (origin + CSRF + rate limit) in unit tests.
+vi.mock('@/lib/api/guards', () => ({
+	withMutationGuards: (handler: (req: NextRequest) => Promise<Response>) =>
+		handler
 }))
 
 function makeRequest(body: unknown): NextRequest {
@@ -38,37 +49,14 @@ function makeRequest(body: unknown): NextRequest {
 	})
 }
 
-function mockSideEffects() {
-	mock.module('@/lib/notifications', () => ({
-		notifyHighValueLead: mock().mockResolvedValue(undefined)
-	}))
-	// mock.module() cached state survives between test files in bun:test.
-	// process-emails-route.test.ts stubs this module without `scheduleEmail`,
-	// so we re-declare every export the route handler needs in beforeEach.
-	mock.module('@/lib/scheduled-emails', () => ({
-		scheduleEmail: mock().mockResolvedValue(undefined),
-		scheduleEmailSequence: mock().mockResolvedValue(undefined),
-		processEmailsEndpoint: mock().mockResolvedValue({ processed: 0 })
-	}))
+function insertReturning(returning: ReturnType<typeof vi.fn>) {
+	return { values: vi.fn().mockReturnValue({ returning }) }
 }
 
 function mockDbReturningOneRow(row: { id: string }) {
-	mock.module('@/lib/db', () => ({
-		db: {
-			insert: mock().mockReturnValue({
-				values: mock().mockReturnValue({
-					returning: mock().mockResolvedValue([row])
-				})
-			}),
-			select: mock().mockReturnValue({
-				from: mock().mockReturnValue({
-					where: mock().mockReturnValue({
-						limit: mock().mockResolvedValue([])
-					})
-				})
-			})
-		}
-	}))
+	mockDb.insert.mockReturnValue(
+		insertReturning(vi.fn().mockResolvedValue([row]))
+	)
 }
 
 const VALID_BODY = {
@@ -78,25 +66,20 @@ const VALID_BODY = {
 	results: { projectedRevenue: 18000 }
 }
 
-// mock.module('@/lib/db') outlives this file (mock.restore() never undoes
-// it), so hand later files the real no-op db.
-afterAll(() => {
-	restoreRealDb()
-})
-
 describe('POST /api/calculators/submit', () => {
 	beforeEach(() => {
-		setupApiMocks()
-		mockSideEffects()
-	})
-
-	afterEach(() => {
-		cleanupMocks()
+		mockIsResendConfigured.mockReturnValue(true)
+		mockDb.select.mockReturnValue({
+			from: vi.fn().mockReturnValue({
+				where: vi.fn().mockReturnValue({
+					limit: vi.fn().mockResolvedValue([])
+				})
+			})
+		})
 	})
 
 	it('returns 200 with success envelope including lead_id, lead_score, lead_quality', async () => {
 		mockDbReturningOneRow({ id: 'calc-lead-123' })
-		const { POST } = await import('@/app/api/calculators/submit/route')
 		const res = await POST(makeRequest(VALID_BODY))
 		const json = (await res.json()) as {
 			success: boolean
@@ -111,7 +94,6 @@ describe('POST /api/calculators/submit', () => {
 
 	it('classifies high-traffic + low-conversion ROI submissions as hot', async () => {
 		mockDbReturningOneRow({ id: 'calc-lead-hot' })
-		const { POST } = await import('@/app/api/calculators/submit/route')
 		const res = await POST(
 			makeRequest({
 				...VALID_BODY,
@@ -132,7 +114,6 @@ describe('POST /api/calculators/submit', () => {
 
 	it('returns 400 when calculator_type is not in the allowed enum', async () => {
 		mockDbReturningOneRow({ id: 'never' })
-		const { POST } = await import('@/app/api/calculators/submit/route')
 		const res = await POST(
 			makeRequest({ ...VALID_BODY, calculator_type: 'bogus-calc' })
 		)
@@ -141,37 +122,22 @@ describe('POST /api/calculators/submit', () => {
 
 	it('returns 400 when email is malformed', async () => {
 		mockDbReturningOneRow({ id: 'never' })
-		const { POST } = await import('@/app/api/calculators/submit/route')
 		const res = await POST(makeRequest({ ...VALID_BODY, email: 'not-email' }))
 		expect(res.status).toBe(400)
 	})
 
 	it('returns 500 when DB insert returns no row', async () => {
-		mock.module('@/lib/db', () => ({
-			db: {
-				insert: mock().mockReturnValue({
-					values: mock().mockReturnValue({
-						returning: mock().mockResolvedValue([])
-					})
-				})
-			}
-		}))
-		const { POST } = await import('@/app/api/calculators/submit/route')
+		mockDb.insert.mockReturnValue(
+			insertReturning(vi.fn().mockResolvedValue([]))
+		)
 		const res = await POST(makeRequest(VALID_BODY))
 		expect(res.status).toBe(500)
 	})
 
 	it('returns 500 when DB insert throws', async () => {
-		mock.module('@/lib/db', () => ({
-			db: {
-				insert: mock().mockReturnValue({
-					values: mock().mockReturnValue({
-						returning: mock().mockRejectedValue(new Error('pg down'))
-					})
-				})
-			}
-		}))
-		const { POST } = await import('@/app/api/calculators/submit/route')
+		mockDb.insert.mockReturnValue(
+			insertReturning(vi.fn().mockRejectedValue(new Error('pg down')))
+		)
 		const res = await POST(makeRequest(VALID_BODY))
 		expect(res.status).toBe(500)
 	})
@@ -183,16 +149,12 @@ describe('POST /api/calculators/submit', () => {
 	// schema these payloads passed validation and inserted -> 200 (test fails).
 
 	it('returns 400 for oversized inputs JSON and does NOT insert', async () => {
-		const insertSpy = mock().mockReturnValue({
-			values: mock().mockReturnValue({
-				returning: mock().mockResolvedValue([{ id: 'never' }])
-			})
-		})
-		mock.module('@/lib/db', () => ({ db: { insert: insertSpy } }))
+		const insertSpy = mockDb.insert.mockReturnValue(
+			insertReturning(vi.fn().mockResolvedValue([{ id: 'never' }]))
+		)
 
 		// > 16KB serialized: a single string value well past the byte cap.
 		const huge = 'x'.repeat(20 * 1024)
-		const { POST } = await import('@/app/api/calculators/submit/route')
 		const res = await POST(
 			makeRequest({ ...VALID_BODY, inputs: { blob: huge } })
 		)
@@ -202,12 +164,9 @@ describe('POST /api/calculators/submit', () => {
 	})
 
 	it('returns 400 when inputs exceed the key-count cap and does NOT insert', async () => {
-		const insertSpy = mock().mockReturnValue({
-			values: mock().mockReturnValue({
-				returning: mock().mockResolvedValue([{ id: 'never' }])
-			})
-		})
-		mock.module('@/lib/db', () => ({ db: { insert: insertSpy } }))
+		const insertSpy = mockDb.insert.mockReturnValue(
+			insertReturning(vi.fn().mockResolvedValue([{ id: 'never' }]))
+		)
 
 		// 150 keys > MAX_JSON_KEYS (100), but small total bytes so this
 		// specifically exercises the key-count cap, not the byte cap.
@@ -215,7 +174,6 @@ describe('POST /api/calculators/submit', () => {
 		for (let i = 0; i < 150; i++) {
 			manyKeys[`k${i}`] = i
 		}
-		const { POST } = await import('@/app/api/calculators/submit/route')
 		const res = await POST(makeRequest({ ...VALID_BODY, inputs: manyKeys }))
 
 		expect(res.status).toBe(400)
@@ -223,15 +181,11 @@ describe('POST /api/calculators/submit', () => {
 	})
 
 	it('returns 400 for oversized results JSON and does NOT insert', async () => {
-		const insertSpy = mock().mockReturnValue({
-			values: mock().mockReturnValue({
-				returning: mock().mockResolvedValue([{ id: 'never' }])
-			})
-		})
-		mock.module('@/lib/db', () => ({ db: { insert: insertSpy } }))
+		const insertSpy = mockDb.insert.mockReturnValue(
+			insertReturning(vi.fn().mockResolvedValue([{ id: 'never' }]))
+		)
 
 		const huge = 'y'.repeat(20 * 1024)
-		const { POST } = await import('@/app/api/calculators/submit/route')
 		const res = await POST(
 			makeRequest({ ...VALID_BODY, results: { blob: huge } })
 		)
@@ -245,7 +199,6 @@ describe('POST /api/calculators/submit', () => {
 	// estimator sends websiteType (it never sent a budget).
 	it('scores a slow, busy site from the performance tool as hot', async () => {
 		mockDbReturningOneRow({ id: 'calc-lead-perf' })
-		const { POST } = await import('@/app/api/calculators/submit/route')
 		const res = await POST(
 			makeRequest({
 				...VALID_BODY,
@@ -262,7 +215,6 @@ describe('POST /api/calculators/submit', () => {
 
 	it('scores a large estimator build from the keys the estimator sends', async () => {
 		mockDbReturningOneRow({ id: 'calc-lead-est' })
-		const { POST } = await import('@/app/api/calculators/submit/route')
 		const res = await POST(
 			makeRequest({
 				...VALID_BODY,
@@ -282,17 +234,10 @@ describe('POST /api/calculators/submit', () => {
 	})
 
 	it('returns 503 and stores nothing when Resend is not configured', async () => {
-		const insertSpy = mock().mockReturnValue({
-			values: mock().mockReturnValue({
-				returning: mock().mockResolvedValue([{ id: 'never' }])
-			})
-		})
-		mock.module('@/lib/db', () => ({ db: { insert: insertSpy } }))
-		mock.module('@/lib/resend-client', () => ({
-			isResendConfigured: mock().mockReturnValue(false),
-			getResendClient: mock()
-		}))
-		const { POST } = await import('@/app/api/calculators/submit/route')
+		const insertSpy = mockDb.insert.mockReturnValue(
+			insertReturning(vi.fn().mockResolvedValue([{ id: 'never' }]))
+		)
+		mockIsResendConfigured.mockReturnValue(false)
 		const res = await POST(makeRequest(VALID_BODY))
 		const json = (await res.json()) as { success: boolean; error: string }
 		expect(res.status).toBe(503)

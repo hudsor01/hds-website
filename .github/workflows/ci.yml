@@ -63,9 +63,6 @@ jobs:
           echo "::error::bun audit could not reach the registry after 3 attempts; re-run the job once the registry is back"
           exit 1
 
-      - name: Check test mock leaks
-        run: bun scripts/check-test-mock-leaks.ts
-
       - name: Run Biome
         run: bun run lint
 
@@ -94,9 +91,6 @@ jobs:
 
   test:
     name: Test
-    # Linux again: the bun Linux ESM loader bug with drizzle-orm `export *`
-    # chains that forced macOS (10x the minutes) no longer reproduces on
-    # bun 1.3.14 (checked on linux/amd64 and linux/arm64, 2026-11-16).
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -108,6 +102,12 @@ jobs:
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.14'
+
+      # Vitest runs on Node, the same major as the Vercel functions
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
 
       - name: Cache dependencies
         uses: actions/cache@v6

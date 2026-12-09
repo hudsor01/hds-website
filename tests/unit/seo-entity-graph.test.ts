@@ -3,7 +3,7 @@
  * and AI assistants read to understand who the business is.
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import robots from '@/app/robots'
 import { BUSINESS_INFO } from '@/lib/constants/business'
 import { SERVICES } from '@/lib/constants/services'

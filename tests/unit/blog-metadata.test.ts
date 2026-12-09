@@ -3,10 +3,11 @@
  * suffix, frontmatter titles are never rewritten, and every tag and author
  * page has a 120 to 160 character meta description.
  */
-import { describe, expect, test } from 'bun:test'
+
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Metadata } from 'next'
+import { describe, expect, test } from 'vitest'
 import { generateMetadata as postMetadata } from '@/app/(public)/blog/[slug]/page'
 import { generateMetadata as authorMetadata } from '@/app/(public)/blog/author/[slug]/page'
 import { generateMetadata as tagMetadata } from '@/app/(public)/blog/tag/[slug]/page'
@@ -109,7 +110,7 @@ describe('tag and author pages', () => {
 
 describe('blog route sources', () => {
 	test('no blog route hard-codes the old title suffix', () => {
-		const root = join(import.meta.dir, '../../src/app/(public)/blog')
+		const root = join(import.meta.dirname, '../../src/app/(public)/blog')
 		for (const file of [
 			'[slug]/page.tsx',
 			'tag/[slug]/page.tsx',

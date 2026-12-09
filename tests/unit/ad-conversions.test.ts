@@ -7,8 +7,8 @@
  * upload from firing for non-Google leads.
  */
 
-import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import { generateKeyPairSync } from 'node:crypto'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
 	buildIngestPayload,
 	hashEmail,
@@ -220,24 +220,21 @@ describe('buildIngestPayload', () => {
 describe('sendAdConversion (no-op gates)', () => {
 	const env = (globalThis as { __TEST_ENV?: Record<string, unknown> })
 		.__TEST_ENV
-	let originalFetch: typeof globalThis.fetch
-	let fetchSpy: ReturnType<typeof mock>
+	let fetchSpy: ReturnType<typeof vi.fn>
 
 	beforeEach(() => {
 		// The OAuth token cache is module-level; clear it so each test mints
 		// its own token regardless of test order.
 		resetTokenCache()
-		originalFetch = globalThis.fetch
-		fetchSpy = mock(() =>
+		fetchSpy = vi.fn(() =>
 			Promise.resolve(
 				new Response(JSON.stringify({ requestId: 'r1' }), { status: 200 })
 			)
 		)
-		globalThis.fetch = fetchSpy as unknown as typeof globalThis.fetch
+		vi.stubGlobal('fetch', fetchSpy)
 	})
 
 	afterEach(() => {
-		globalThis.fetch = originalFetch
 		if (env) {
 			delete env.GOOGLE_ADS_CUSTOMER_ID
 			delete env.GOOGLE_ADS_CONVERSION_ACTION_ID
@@ -312,13 +309,11 @@ describe('sendAdConversion (live upload path)', () => {
 		publicKeyEncoding: { type: 'spki', format: 'pem' },
 		privateKeyEncoding: { type: 'pkcs8', format: 'pem' }
 	})
-	let originalFetch: typeof globalThis.fetch
 
 	beforeEach(() => {
 		// The OAuth token cache is module-level; clear it so each test mints
 		// its own token regardless of test order.
 		resetTokenCache()
-		originalFetch = globalThis.fetch
 		if (env) {
 			env.GOOGLE_ADS_CUSTOMER_ID = '1234567890'
 			env.GOOGLE_ADS_CONVERSION_ACTION_ID = '987654321'
@@ -330,7 +325,6 @@ describe('sendAdConversion (live upload path)', () => {
 	})
 
 	afterEach(() => {
-		globalThis.fetch = originalFetch
 		if (env) {
 			delete env.GOOGLE_ADS_CUSTOMER_ID
 			delete env.GOOGLE_ADS_CONVERSION_ACTION_ID
@@ -340,24 +334,27 @@ describe('sendAdConversion (live upload path)', () => {
 
 	it('mints a token and POSTs the conversion with a Bearer header', async () => {
 		const calls: { url: string; auth: string | null }[] = []
-		globalThis.fetch = mock((input: RequestInfo | URL, init?: RequestInit) => {
-			const url = String(input)
-			calls.push({
-				url,
-				auth: new Headers(init?.headers).get('authorization')
-			})
-			if (url.includes('oauth2.googleapis.com')) {
-				return Promise.resolve(
-					new Response(
-						JSON.stringify({ access_token: 'tok_abc', expires_in: 3600 }),
-						{ status: 200 }
+		vi.stubGlobal(
+			'fetch',
+			vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+				const url = String(input)
+				calls.push({
+					url,
+					auth: new Headers(init?.headers).get('authorization')
+				})
+				if (url.includes('oauth2.googleapis.com')) {
+					return Promise.resolve(
+						new Response(
+							JSON.stringify({ access_token: 'tok_abc', expires_in: 3600 }),
+							{ status: 200 }
+						)
 					)
+				}
+				return Promise.resolve(
+					new Response(JSON.stringify({ requestId: 'req_1' }), { status: 200 })
 				)
-			}
-			return Promise.resolve(
-				new Response(JSON.stringify({ requestId: 'req_1' }), { status: 200 })
-			)
-		}) as unknown as typeof globalThis.fetch
+			})
+		)
 
 		await sendAdConversion({
 			leadId: 'lead-1',
@@ -375,18 +372,21 @@ describe('sendAdConversion (live upload path)', () => {
 	})
 
 	it('never throws when the upload fails (protects the after() block)', async () => {
-		globalThis.fetch = mock((input: RequestInfo | URL) => {
-			const url = String(input)
-			if (url.includes('oauth2.googleapis.com')) {
-				return Promise.resolve(
-					new Response(
-						JSON.stringify({ access_token: 'tok_abc', expires_in: 3600 }),
-						{ status: 200 }
+		vi.stubGlobal(
+			'fetch',
+			vi.fn((input: RequestInfo | URL) => {
+				const url = String(input)
+				if (url.includes('oauth2.googleapis.com')) {
+					return Promise.resolve(
+						new Response(
+							JSON.stringify({ access_token: 'tok_abc', expires_in: 3600 }),
+							{ status: 200 }
+						)
 					)
-				)
-			}
-			return Promise.reject(new Error('network down'))
-		}) as unknown as typeof globalThis.fetch
+				}
+				return Promise.reject(new Error('network down'))
+			})
+		)
 
 		await expect(
 			sendAdConversion({
@@ -398,20 +398,25 @@ describe('sendAdConversion (live upload path)', () => {
 	})
 
 	it('never throws when the ingest API returns a non-2xx status', async () => {
-		globalThis.fetch = mock((input: RequestInfo | URL) => {
-			const url = String(input)
-			if (url.includes('oauth2.googleapis.com')) {
-				return Promise.resolve(
-					new Response(
-						JSON.stringify({ access_token: 'tok_abc', expires_in: 3600 }),
-						{ status: 200 }
+		vi.stubGlobal(
+			'fetch',
+			vi.fn((input: RequestInfo | URL) => {
+				const url = String(input)
+				if (url.includes('oauth2.googleapis.com')) {
+					return Promise.resolve(
+						new Response(
+							JSON.stringify({ access_token: 'tok_abc', expires_in: 3600 }),
+							{ status: 200 }
+						)
 					)
+				}
+				return Promise.resolve(
+					new Response(JSON.stringify({ error: 'bad request' }), {
+						status: 400
+					})
 				)
-			}
-			return Promise.resolve(
-				new Response(JSON.stringify({ error: 'bad request' }), { status: 400 })
-			)
-		}) as unknown as typeof globalThis.fetch
+			})
+		)
 
 		await expect(
 			sendAdConversion({
@@ -426,24 +431,21 @@ describe('sendAdConversion (live upload path)', () => {
 describe('sendSaleConversion (separate Sale conversion action)', () => {
 	const env = (globalThis as { __TEST_ENV?: Record<string, unknown> })
 		.__TEST_ENV
-	let originalFetch: typeof globalThis.fetch
-	let fetchSpy: ReturnType<typeof mock>
+	let fetchSpy: ReturnType<typeof vi.fn>
 
 	beforeEach(() => {
 		// The OAuth token cache is module-level; clear it so each test mints
 		// its own token regardless of test order.
 		resetTokenCache()
-		originalFetch = globalThis.fetch
-		fetchSpy = mock(() =>
+		fetchSpy = vi.fn(() =>
 			Promise.resolve(
 				new Response(JSON.stringify({ requestId: 'r1' }), { status: 200 })
 			)
 		)
-		globalThis.fetch = fetchSpy as unknown as typeof globalThis.fetch
+		vi.stubGlobal('fetch', fetchSpy)
 	})
 
 	afterEach(() => {
-		globalThis.fetch = originalFetch
 		if (env) {
 			delete env.GOOGLE_ADS_CUSTOMER_ID
 			delete env.GOOGLE_ADS_CONVERSION_ACTION_ID

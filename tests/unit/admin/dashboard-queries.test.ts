@@ -29,8 +29,7 @@
  *
  * Mock pattern mirrors `tests/unit/admin/leads-queries.test.ts`.
  */
-import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
-import { restoreRealDb } from '../../test-utils'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 // --- Mock state shared across cases (re-initialized in beforeEach) ----------
 
@@ -77,15 +76,11 @@ function buildSelectChain(): unknown {
 	return chain
 }
 
-function setupDbMock(): void {
-	mock.module('@/lib/db', () => ({
-		db: {
-			select: () => buildSelectChain()
-		}
-	}))
-}
-
-setupDbMock()
+vi.mock('@/lib/db', () => ({
+	db: {
+		select: () => buildSelectChain()
+	}
+}))
 
 // Real schema barrel is used - drizzle column refs are just objects the mocked
 // chain ignores. `tests/setup.ts` auto-mocks `@/env` + `@/lib/logger`.
@@ -100,17 +95,6 @@ import { logger } from '@/lib/logger'
 
 beforeEach(() => {
 	resetState()
-	// tests/setup.ts beforeEach runs `mock.restore()` BEFORE this file's
-	// beforeEach. Re-register the db mock so the chainable stub stays bound to
-	// the module under test for every case.
-	setupDbMock()
-})
-
-// mock.module('@/lib/db') outlives this file (mock.restore() never undoes
-// it), so clear the fixture rows and hand later files the real no-op db.
-afterAll(() => {
-	resetState()
-	restoreRealDb()
 })
 
 // Each widget query is exercised twice: a thrown DB call must yield the failure

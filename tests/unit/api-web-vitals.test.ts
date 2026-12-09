@@ -5,9 +5,9 @@
  * deferred via next/server's after() (mocked to a no-op in setup.ts).
  */
 
-import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
 import { NextRequest } from 'next/server'
-import { cleanupMocks, setupApiMocks } from '../test-utils'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { setupApiMocks } from '../test-utils'
 
 function makeRequest(
 	body: unknown,
@@ -31,10 +31,6 @@ const validVital = {
 describe('POST /api/web-vitals', () => {
 	beforeEach(() => {
 		setupApiMocks()
-	})
-
-	afterEach(() => {
-		cleanupMocks()
 	})
 
 	it('returns 200 for a well-formed metric', async () => {

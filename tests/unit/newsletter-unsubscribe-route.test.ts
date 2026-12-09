@@ -2,25 +2,29 @@
  * Newsletter Unsubscribe API Route Unit Tests
  *
  * Token-gated unsubscribe: route requires both `email` and a valid HMAC
- * `token` issued at email-send time. We use the REAL unsubscribe-token
- * module (compute valid + invalid tokens at test-setup) instead of
- * mocking it — bun:test's `mock.module()` is process-sticky, so a
- * stub here would bleed into unsubscribe-token.test.ts when the suite
- * runs in a different file order than the local one.
+ * `token` issued at email-send time. Uses the REAL unsubscribe-token
+ * module (valid + invalid tokens computed at test setup) so the route's
+ * verification runs end to end.
  */
 
-import {
-	afterAll,
-	afterEach,
-	beforeEach,
-	describe,
-	expect,
-	it,
-	mock
-} from 'bun:test'
 import { NextRequest } from 'next/server'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { POST } from '@/app/api/newsletter/unsubscribe/route'
 import { generateUnsubscribeToken } from '@/lib/unsubscribe-token'
-import { cleanupMocks, restoreRealDb } from '../test-utils'
+
+const { mockDbUpdate } = vi.hoisted(() => ({ mockDbUpdate: vi.fn() }))
+
+// Bypass mutation guards (origin + CSRF + rate limit) in unit tests.
+vi.mock('@/lib/api/guards', () => ({
+	withMutationGuards: (handler: (req: NextRequest) => Promise<Response>) =>
+		handler
+}))
+
+vi.mock('@/lib/db', () => ({ db: { update: mockDbUpdate } }))
+
+vi.mock('@/lib/schemas/emails', () => ({
+	newsletterSubscribers: { email: 'email' }
+}))
 
 const TEST_EMAIL = 'user@example.com'
 
@@ -32,61 +36,22 @@ function makeRequest(body: unknown): NextRequest {
 	})
 }
 
-// mock.module('@/lib/db') outlives this file (mock.restore() never undoes
-// it), so hand later files the real no-op db.
-afterAll(() => {
-	restoreRealDb()
-})
+function updateChain(where: ReturnType<typeof vi.fn>) {
+	return { set: vi.fn().mockReturnValue({ where }) }
+}
 
 describe('POST /api/newsletter/unsubscribe', () => {
-	let mockDbUpdate: ReturnType<typeof mock>
 	let validToken: string
 
 	beforeEach(async () => {
-		mockDbUpdate = mock().mockReturnValue({
-			set: mock().mockReturnValue({
-				where: mock().mockResolvedValue([])
-			})
-		})
+		mockDbUpdate.mockReturnValue(updateChain(vi.fn().mockResolvedValue([])))
 
-		// Bypass mutation guards (origin + CSRF + rate limit) in unit tests.
-		mock.module('@/lib/api/guards', () => ({
-			withMutationGuards: (handler: (req: NextRequest) => Promise<Response>) =>
-				handler,
-			withMutationGuardsParams: <T>(
-				handler: (req: NextRequest, ctx: T) => Promise<Response>
-			) => handler
-		}))
-
-		mock.module('@/env', () => ({
-			env: {
-				NODE_ENV: 'test',
-				CSRF_SECRET: 'test-csrf-secret-for-testing-only-32chars'
-			}
-		}))
-
-		mock.module('@/lib/db', () => ({
-			db: {
-				update: mockDbUpdate
-			}
-		}))
-
-		mock.module('@/lib/schemas/emails', () => ({
-			newsletterSubscribers: { email: 'email' }
-		}))
-
-		// Pre-compute a valid token via the real HMAC helper. emailSchema
-		// will lowercase the request email before the route runs, so the
-		// token must be computed over the lowercased value too.
+		// emailSchema lowercases the request email before the route runs, so
+		// the token must be computed over the lowercased value too.
 		validToken = await generateUnsubscribeToken(TEST_EMAIL)
 	})
 
-	afterEach(() => {
-		cleanupMocks()
-	})
-
 	it('returns 200 with success:true when email + valid token are provided', async () => {
-		const { POST } = await import('@/app/api/newsletter/unsubscribe/route')
 		const response = await POST(
 			makeRequest({ email: TEST_EMAIL, token: validToken })
 		)
@@ -97,14 +62,12 @@ describe('POST /api/newsletter/unsubscribe', () => {
 	})
 
 	it('calls db.update when token verifies', async () => {
-		const { POST } = await import('@/app/api/newsletter/unsubscribe/route')
 		await POST(makeRequest({ email: TEST_EMAIL, token: validToken }))
 
 		expect(mockDbUpdate).toHaveBeenCalledTimes(1)
 	})
 
 	it('returns 400 for a non-email string', async () => {
-		const { POST } = await import('@/app/api/newsletter/unsubscribe/route')
 		const response = await POST(
 			makeRequest({ email: 'not-an-email', token: validToken })
 		)
@@ -112,19 +75,16 @@ describe('POST /api/newsletter/unsubscribe', () => {
 	})
 
 	it('returns 400 when the email field is missing', async () => {
-		const { POST } = await import('@/app/api/newsletter/unsubscribe/route')
 		const response = await POST(makeRequest({ token: validToken }))
 		expect(response.status).toBe(400)
 	})
 
 	it('returns 400 when the token field is missing', async () => {
-		const { POST } = await import('@/app/api/newsletter/unsubscribe/route')
 		const response = await POST(makeRequest({ email: TEST_EMAIL }))
 		expect(response.status).toBe(400)
 	})
 
 	it('returns 403 when token does not verify', async () => {
-		const { POST } = await import('@/app/api/newsletter/unsubscribe/route')
 		const response = await POST(
 			makeRequest({ email: TEST_EMAIL, token: 'definitely-not-the-real-hmac' })
 		)
@@ -134,17 +94,10 @@ describe('POST /api/newsletter/unsubscribe', () => {
 	})
 
 	it('returns 500 when the database update throws', async () => {
-		const failingUpdate = mock().mockReturnValue({
-			set: mock().mockReturnValue({
-				where: mock().mockRejectedValue(new Error('db connection lost'))
-			})
-		})
+		mockDbUpdate.mockReturnValue(
+			updateChain(vi.fn().mockRejectedValue(new Error('db connection lost')))
+		)
 
-		mock.module('@/lib/db', () => ({
-			db: { update: failingUpdate }
-		}))
-
-		const { POST } = await import('@/app/api/newsletter/unsubscribe/route')
 		const response = await POST(
 			makeRequest({ email: TEST_EMAIL, token: validToken })
 		)

@@ -4,8 +4,9 @@
  * D7 retry policy on the token call. Fetch and clock are injected; a fresh
  * RSA key pair is generated per run so no real key is ever involved.
  */
-import { beforeAll, describe, expect, test } from 'bun:test'
+
 import { verify } from 'node:crypto'
+import { beforeAll, describe, expect, test } from 'vitest'
 import {
 	buildAssertion,
 	fetchAccessToken,

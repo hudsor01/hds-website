@@ -1,5 +1,5 @@
-import { describe, expect, test } from 'bun:test'
 import { render, within } from '@testing-library/react'
+import { describe, expect, test } from 'vitest'
 import { Card } from '@/components/ui/card'
 
 // happy-dom's per-window control API (tests/happydom.ts registers it).

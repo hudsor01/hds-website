@@ -39,9 +39,8 @@
  * components.test.tsx.
  */
 
-import { describe, expect, test } from 'bun:test'
-import { readFile } from 'node:fs/promises'
-import { Glob } from 'bun'
+import { glob, readFile } from 'node:fs/promises'
+import { describe, expect, test } from 'vitest'
 import { oklchToHex } from '../../scripts/generate-brand-tokens'
 
 const GLOBALS_CSS = 'src/app/globals.css'
@@ -128,7 +127,7 @@ interface Violation {
 
 async function sourceFiles(pattern: string): Promise<[string, string][]> {
 	const files: [string, string][] = []
-	for await (const file of new Glob(pattern).scan()) {
+	for await (const file of glob(pattern)) {
 		if (EXCLUDE_PATHS.some(skip => file.includes(skip))) {
 			continue
 		}

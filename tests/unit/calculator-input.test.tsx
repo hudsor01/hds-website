@@ -5,8 +5,8 @@
  * must follow the input in the DOM so they paint above it.
  */
 
-import { describe, expect, test } from 'bun:test'
 import { render } from '@testing-library/react'
+import { describe, expect, test } from 'vitest'
 import { CalculatorInput } from '@/components/calculators/CalculatorInput'
 
 describe('CalculatorInput adornments', () => {

@@ -6,7 +6,7 @@
  * caller can fall back to page 1 instead of crashing the list. escape
  * must protect % / _ / \ from being interpreted as SQL LIKE wildcards.
  */
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import {
 	buildPaginationHref,
 	decodeCursor,

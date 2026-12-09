@@ -95,17 +95,12 @@ export class UnifiedRateLimiter {
 	}
 
 	private initializeInMemory() {
-		// Clean up expired entries every minute
+		// Clean up expired entries every minute. unref() so the timer never
+		// keeps a process alive on its own; the store dies with the process.
 		this.cleanupInterval = setInterval(() => {
 			this.cleanup()
 		}, 60000)
-
-		// Ensure cleanup on process exit
-		if (typeof process !== 'undefined') {
-			process.on('beforeExit', () => {
-				this.destroy()
-			})
-		}
+		this.cleanupInterval.unref?.()
 
 		logger.info('In-memory rate limiter initialized')
 	}
