@@ -2,7 +2,7 @@
 title: 'Word Counter: Counts That Actually Matter'
 slug: word-and-character-counts-that-matter
 excerpt: >-
-  DFW businesses waste budget on guesswork. Learn how to measure page length,
+  Small businesses waste budget on guesswork. Learn how to measure page length,
   automate copy edits and tie word counts to revenue using my free tool.
 targetKeyword: word counter
 pillar: 10
@@ -10,7 +10,7 @@ tags:
   - web-development
 author: richard-hudson
 publishedAt: '2026-06-19'
-updatedAt: '2026-11-24'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -18,7 +18,7 @@ readingTime: 0
 bodyFormat: markdown
 ---
 
-Your website copy is bleeding revenue because you are writing without a meter. I spent nearly a decade in revenue operations running Salesforce pipelines and building Power BI dashboards before I started shipping websites. I learned early that guesswork kills margins. You cannot fix what you do not measure. That is why I treat every site as a revenue system and measure page length with a word counter instead of guessing how long a page should be. A law firm in Frisco does not convert like a roofing crew in Plano and a medical practice in Irving has different visitor intent than a wholesale distributor in Fort Worth. Page length, form abandonment and booking flows are the numbers that show where visitors actually drop off.
+Your website copy is bleeding revenue because you are writing without a meter. I spent nearly a decade in revenue operations running Salesforce pipelines and building Power BI dashboards before I started shipping websites. I learned early that guesswork kills margins. You cannot fix what you do not measure. That is why I treat every site as a revenue system and measure page length with a word counter instead of guessing how long a page should be. A law firm does not convert like a roofing crew and a medical practice has different visitor intent than a wholesale distributor. Page length, form abandonment and booking flows are the numbers that show where visitors actually drop off.
 
 ## Why Word Counts Matter for Revenue Systems
 
@@ -30,9 +30,9 @@ Copy length also interacts with your automation layer. When you route leads thro
 
 ### The Math Behind Your Copy
 
-Page length directly impacts how fast your offer reaches the screen, which directly impacts conversion. Say a DFW business cuts its hero section copy from 150 words down to 45. The offer and the form now show up on the first screen of a phone instead of three scrolls down. Mobile users in Dallas do not read through heavy blocks of text to find the form. They scroll past and bounce.
+Page length directly impacts how fast your offer reaches the screen, which directly impacts conversion. Say a business cuts its hero section copy from 150 words down to 45. The offer and the form now show up on the first screen of a phone instead of three scrolls down. Mobile users do not read through heavy blocks of text to find the form. They scroll past and bounce.
 
-Paragraph length matters too. Visitors scan first. Short paragraphs of a few sentences are easier to scan on a phone than one long block. To check a paragraph, paste just that paragraph into the counter. Remove filler phrases that add zero conversion value. Replace vague promises with concrete outcomes. A plumber in Arlington does not need two paragraphs about their passion for customer service. They need one clear statement of hours, response time and pricing transparency.
+Paragraph length matters too. Visitors scan first. Short paragraphs of a few sentences are easier to scan on a phone than one long block. To check a paragraph, paste just that paragraph into the counter. Remove filler phrases that add zero conversion value. Replace vague promises with concrete outcomes. A plumber does not need two paragraphs about their passion for customer service. They need one clear statement of hours, response time and pricing transparency.
 
 Word count is not a ranking lever by itself. A longer page does not rank better because it is longer. Write until the visitor's question is answered, then stop. Match each target keyword to what the searcher actually wants and let that decide the length. Optimize for the action you want the visitor to take, because that is what pays the bills.
 
@@ -50,7 +50,7 @@ Focus on the pages that actually feed revenue. Skip vanity metrics and internal 
 
 * Hero sections: try staying under 60 words. The headline takes the first line. The subheadline explains the offer in one sentence. A single call to action button closes the section.
 * Service pages: a few hundred words is often enough. Put the primary keyword in the first paragraph, list the core benefits and end with a booking prompt. Remove any section that repeats the hero message.
-* About pages: keep them short. DFW buyers want to know who you are, where you operate and how quickly you respond. List years in business, service areas and direct contact details. Cut personal anecdotes that do not support trust.
+* About pages: keep them short. Buyers want to know who you are, where you operate and how quickly you respond. List years in business, service areas and direct contact details. Cut personal anecdotes that do not support trust.
 * FAQ sections: answer the exact question, link to a relevant service page and stop writing.
 * Booking and checkout pages: as little copy as possible. Remove the marketing fluff, keep only the form fields you need for routing and put the submit button where it is easy to reach.
 
@@ -64,9 +64,9 @@ Copy length can feed attribution too. If you test a 40-word hero section against
 
 Keep the setup small. A page list, a word count column and a conversion column cover most of the value. If you run an affiliate channel, partner tracking can feed the same view so you can compare partner content length against referral conversions.
 
-### What This Looks Like for DFW Businesses
+### What This Looks Like for Small Businesses
 
-Local operators need predictable pipelines, not creative experiments. Picture a commercial HVAC contractor in Grapevine whose homepage runs 280 words before the quote form. Cutting it to around 50 puts the form on the first screen. A dental practice in McKinney with three 600-word service pages can trim each one to about 380 by dropping the claims that repeat the hero. A manufacturing supplier in Dallas can add a lean quoting page under 100 words so prospects submit requests without reading a novel. None of these comes with a guaranteed number. Each one is a test you measure.
+Local operators need predictable pipelines, not creative experiments. Picture a commercial HVAC contractor whose homepage runs 280 words before the quote form. Cutting it to around 50 puts the form on the first screen. A dental practice with three 600-word service pages can trim each one to about 380 by dropping the claims that repeat the hero. A manufacturing supplier can add a lean quoting page under 100 words so prospects submit requests without reading a novel. None of these comes with a guaranteed number. Each one is a test you measure.
 
 Any lift comes from measuring copy length, cutting filler and routing data correctly. A rewrite alone is a guess. A rewrite you measure tells you what to change next and why.
 

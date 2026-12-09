@@ -45,7 +45,7 @@ Don't open either dashboard yet. First, write down the exact version of your bus
 - **Website URL** with the exact protocol and path you want people to land on.
 - **Hours** for every day, plus your holiday hours.
 - **Primary category** and two or three secondary ones.
-- **A short description** in plain language: what you do and which Dallas-Fort Worth cities you serve.
+- **A short description** in plain language: what you do and which cities you serve.
 
 This is the same discipline I laid out in [NAP consistency and local SEO](/blog/nap-consistency-local-seo). I won't repeat that post here. The point for this one is practical: you're about to type these details into two new systems. Copy and paste from your master record. Don't retype from memory. Retyping is how "Plano" turns into "Plan0" and a suite number disappears.
 
@@ -93,7 +93,7 @@ Apple also offers Showcases, short promotional cards for a seasonal offer or a n
 
 Name, address and phone get the attention. Hours and photos are where listings quietly rot.
 
-**Hours.** Every platform holds its own copy. When you change hours on Google, Apple never hears about it. Bing only does if you set up the Google import sync. Say a Frisco dental office moves to a half day on Fridays. They update Google the same week. Apple still shows the old Friday hours for months. A patient drives over at 3pm, finds the door locked and books with someone else next time. Nothing in their analytics would ever flag it.
+**Hours.** Every platform holds its own copy. When you change hours on Google, Apple never hears about it. Bing only does if you set up the Google import sync. Say a dental office moves to a half day on Fridays. They update Google the same week. Apple still shows the old Friday hours for months. A patient drives over at 3pm, finds the door locked and books with someone else next time. Nothing in their analytics would ever flag it.
 
 The fix is a process, not a tool. Make one person responsible for hours on all three platforms. When hours change, they update Google, Bing and Apple in the same sitting. Holiday hours go on the calendar a few weeks ahead.
 
@@ -105,7 +105,7 @@ The fix is a process, not a tool. Make one person responsible for hours on all t
 
 Voice search is the clearest case. Ask Siri for the nearest locksmith and Siri doesn't hand back a page of results. It reads one or two names from Apple's place data. If you haven't claimed your Apple listing, you're relying on whatever data Apple happened to collect. That might be fine. It might be your old phone number.
 
-Chat assistants work in a similar way. A model writing a short answer about "roofers in Arlington who handle insurance claims" has to commit to specific names and details. It picks the businesses whose facts line up across sources. Bing's data feeds Copilot directly. Your Google profile feeds Google's own AI answers. Your website feeds the crawlers that read it.
+Chat assistants work in a similar way. A model writing a short answer about "roofers near me who handle insurance claims" has to commit to specific names and details. It picks the businesses whose facts line up across sources. Bing's data feeds Copilot directly. Your Google profile feeds Google's own AI answers. Your website feeds the crawlers that read it.
 
 That's why I push owners to finish all three listings and back them with clean structured data on the website. If your site doesn't have LocalBusiness schema yet, the free [schema generator](/tools/schema-generator) builds the markup from the same master record you just wrote. Same name, same address, same phone, same hours. Every source agrees.
 
@@ -122,4 +122,4 @@ Here's the maintenance routine I'd set for any small business:
 
 Expect smaller numbers than Google's. The goal isn't to replace Google. It's to stop leaking the customers who never open it.
 
-If you'd rather hand this off, it's part of how I approach [local SEO for Dallas-Fort Worth businesses](/services/local-seo): one master record, every listing that matters matched to it and a website that confirms the same facts. [Send me a note](/contact) with your business name and I'll tell you what Bing and Apple currently show for it.
+If you'd rather hand this off, it's part of how I approach [local SEO for small businesses](/services/local-seo): one master record, every listing that matters matched to it and a website that confirms the same facts. [Send me a note](/contact) with your business name and I'll tell you what Bing and Apple currently show for it.

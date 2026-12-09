@@ -19,7 +19,7 @@ featureImage: ''
 readingTime: 0
 ---
 
-Every quote I send ends with the same question from the owner on the other side of the table. Do I pay once and walk away, or do I sign a website retainer and pay every month? It's a fair question. I've seen both setups work well for DFW businesses and I've seen both go sideways. The difference is almost never the payment model. It's what the money actually buys, what you can prove you got for it and who holds the keys when the relationship ends.
+Every quote I send ends with the same question from the owner on the other side of the table. Do I pay once and walk away, or do I sign a website retainer and pay every month? It's a fair question. I've seen both setups work well for small businesses and I've seen both go sideways. The difference is almost never the payment model. It's what the money actually buys, what you can prove you got for it and who holds the keys when the relationship ends.
 
 I spent nearly a decade in revenue operations before I built websites. Recurring costs were part of the job: software seats, integrations, support plans. The rule I learned is simple. A monthly invoice with no activity behind it is a leak. It's also one of the easiest leaks to miss in a small business budget. Websites are no different.
 
@@ -39,7 +39,7 @@ Software ages. Frameworks, plugins and server packages all get security patches 
 
 ### Small changes
 
-This is the part owners use most. New staff photo. Updated hours for the holidays. A seasonal promo for the HVAC rush when the Texas summer hits. A good retainer includes a defined bucket of small changes each month, with a clear line between a small change and a new project. "Swap the hero photo" is small. "Add an online booking system" is a project.
+This is the part owners use most. New staff photo. Updated hours for the holidays. A seasonal promo for the HVAC rush when the summer heat hits. A good retainer includes a defined bucket of small changes each month, with a clear line between a small change and a new project. "Swap the hero photo" is small. "Add an online booking system" is a project.
 
 ### Reporting
 
@@ -51,7 +51,7 @@ In revenue ops I built Power BI dashboards that put spend next to the result it 
 
 A retainer isn't automatically the grown-up choice. Plenty of businesses are better off paying once.
 
-A one-time build fits when the site is simple and stable. Think a five-page site for a solo attorney in Southlake or a contractor in McKinney whose services, prices and service area rarely change. Once it's live, there may be very little to do month to month. Paying a retainer for that is paying for a gym membership you never use.
+A one-time build fits when the site is simple and stable. Think a five-page site for a solo attorney or a contractor whose services, prices and service area rarely change. Once it's live, there may be very little to do month to month. Paying a retainer for that is paying for a gym membership you never use.
 
 It also fits when the site is built on a stack that doesn't need constant babysitting. I build on [Next.js instead of WordPress](/blog/why-we-build-on-nextjs-not-wordpress) partly for this reason. There's no plugin pile to patch every week, so the maintenance load drops. A static or lean site can run for long stretches with nothing more than hosting and an occasional dependency update.
 
@@ -100,7 +100,7 @@ Ask for these in writing:
 
 Then check it. Every quarter, look at the last three reports and ask a simple question. If this retainer stopped tomorrow, what would I lose? If you can't name anything, you've got your answer.
 
-I'd also watch for retainers bundled into all-in-one platforms. Plenty of DFW owners pay a monthly fee to a marketing platform that includes a website they don't control. That's a subscription, not a retainer. It's also hard to leave. I wrote about that trap in [escaping monthly platform fees](/blog/escaping-monthly-platform-fees).
+I'd also watch for retainers bundled into all-in-one platforms. Plenty of owners pay a monthly fee to a marketing platform that includes a website they don't control. That's a subscription, not a retainer. It's also hard to leave. I wrote about that trap in [escaping monthly platform fees](/blog/escaping-monthly-platform-fees).
 
 ## Ownership Terms Matter Either Way
 
@@ -108,7 +108,7 @@ This is the part people skip. It's also the part that hurts most later.
 
 Whether you pay once or monthly, you should own your domain, your content and your code. The domain should be registered in your name, in an account you control. The site's code and files should be handed over or kept somewhere you can access. Your analytics and Google Business Profile should be under your login, with the developer added as a user.
 
-Some retainers quietly flip this around. The developer registers the domain under their own account. The site lives on their server with no export. Stop paying and the site goes dark, or you get a bill to "release" assets you thought were yours. Picture a shop owner in Frisco who cancels and finds out the domain login was never theirs. That's a bad week you can avoid with one email today.
+Some retainers quietly flip this around. The developer registers the domain under their own account. The site lives on their server with no export. Stop paying and the site goes dark, or you get a bill to "release" assets you thought were yours. Picture a shop owner who cancels and finds out the domain login was never theirs. That's a bad week you can avoid with one email today.
 
 Check your own setup with the steps in [who owns your website and domain](/blog/who-owns-your-website-and-domain). If you need to move a domain out of someone else's account, [transfer it safely](/blog/how-to-transfer-your-domain-safely) so your email and rankings don't break in the process.
 

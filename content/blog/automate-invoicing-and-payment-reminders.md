@@ -2,7 +2,7 @@
 title: Automate Invoicing and Payment Reminders
 slug: automate-invoicing-and-payment-reminders
 excerpt: >-
-  Stop chasing payments. How DFW service businesses automate invoicing, add pay
+  Stop chasing payments. How service businesses automate invoicing, add pay
   links, schedule reminders and sync every payment to the books.
 targetKeyword: automate invoicing
 pillar: 5
@@ -20,7 +20,7 @@ readingTime: 0
 
 If you finish a job on Tuesday and send the invoice on Sunday night, you just gave your customer five extra days to forget about you. That gap is where cash flow dies. The fix is to automate invoicing so the bill goes out the moment the work is done, the customer can pay from their phone in one tap and the reminders go out without anyone in the office touching them. I spent nearly a decade in revenue operations building systems in Salesforce, HubSpot and Workato. The single most reliable lesson from that work: anything that depends on someone remembering to do it will eventually not get done.
 
-This post is the system I'd build for a service business anywhere in Dallas-Fort Worth. A plumber in Garland, a cleaning crew in Frisco, a bookkeeper in Arlington. The problem is usually the same. The work is good. The billing is a pile of sticky notes.
+This post is the system I'd build for a service business anywhere. A plumber, a cleaning crew, a bookkeeper. The problem is usually the same. The work is good. The billing is a pile of sticky notes.
 
 ## Why Chasing Payments Is a Systems Problem
 
@@ -101,7 +101,7 @@ A late fee works best when it never actually gets charged. Its job is to make pa
 Three rules I follow:
 
 1. **Disclose it up front.** In the contract, on the estimate and on every invoice. A fee that shows up for the first time on a past-due notice is a fight waiting to happen.
-2. **Keep it reasonable.** A flat fee or a modest monthly percentage. Texas usury law can limit what you charge on an overdue balance, so confirm your number with your attorney or CPA before you put it in writing.
+2. **Keep it reasonable.** A flat fee or a modest monthly percentage. Your state's usury law can limit what you charge on an overdue balance, so confirm your number with your attorney or CPA before you put it in writing.
 3. **Apply it automatically.** If the policy says the fee hits on day fourteen, the system adds it on day fourteen. Waiving it then becomes a choice you make for a good customer, not something you forgot.
 
 If you want to see what a given fee actually adds up to over time, plug it into the free [invoice late fee calculator](/tools/invoice-late-fee-calculator). I go deeper on structure and wording in [invoice late fees: what actually works](/blog/invoice-late-fees-what-works).
@@ -127,7 +127,7 @@ Once it's running, track days sales outstanding. Roughly, it's the average numbe
 
 ## What This Looks Like When It Runs
 
-Picture a tech in McKinney closing out a job on their phone at 2:15. By 2:16 the customer has a text and an email with an itemized invoice and a pay button. Some customers pay before the truck leaves the driveway. The rest get reminders on schedule, then the late fee your contract already spelled out. Every payment lands in QuickBooks matched to the right invoice. You never typed a line.
+Picture a tech closing out a job on their phone at 2:15. By 2:16 the customer has a text and an email with an itemized invoice and a pay button. Some customers pay before the truck leaves the driveway. The rest get reminders on schedule, then the late fee your contract already spelled out. Every payment lands in QuickBooks matched to the right invoice. You never typed a line.
 
 You stop being a collections department. You get your evenings back.
 

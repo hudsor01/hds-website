@@ -117,7 +117,7 @@ This is the report I open first every month. Go to **Performance**, then Search 
 - **CTR**: clicks divided by impressions. Low CTR on a high-impression query usually means your title and description aren't earning the click.
 - **Average position**: where you ranked on average for that query. Lower is better. Position 1 is the top.
 
-Below the chart, the **Queries** tab shows the actual searches that triggered your site. The **Pages** tab shows which URLs earned those impressions. Search Console keeps about 16 months of data, so widen the date range to see seasonal swings. A Fort Worth HVAC company's July looks nothing like its January.
+Below the chart, the **Queries** tab shows the actual searches that triggered your site. The **Pages** tab shows which URLs earned those impressions. Search Console keeps about 16 months of data, so widen the date range to see seasonal swings. An HVAC company's July looks nothing like its January.
 
 Click a query, then switch to the Pages tab. That shows which page Google ranks for that search. Sometimes it's not the one you'd expect.
 

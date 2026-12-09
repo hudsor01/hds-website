@@ -11,7 +11,7 @@ tags:
   - local-marketing
 author: richard-hudson
 publishedAt: '2026-06-19'
-updatedAt: '2026-11-16'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -23,7 +23,7 @@ A law firm website that only displays your credentials is a digital business car
 
 ## Stop Building Brochures, Start Building Revenue Systems
 
-Most small firms in Dallas and Fort Worth hire designers who hand over a pretty template and call it done. You get a home page, an about page and a contact form that forwards to a shared inbox nobody checks. That workflow leaks money before you even realize it is leaking. A prospective client searches for a personal injury attorney in Carrollton, clicks your site and waits three seconds for the form to load. If it does not submit instantly or ask the right intake questions, they tap back and call your competitor. You lose that case before you ever speak to them.
+Most small firms hire designers who hand over a pretty template and call it done. You get a home page, an about page and a contact form that forwards to a shared inbox nobody checks. That workflow leaks money before you even realize it is leaking. A prospective client searches for a personal injury attorney, clicks your site and waits three seconds for the form to load. If it does not submit instantly or ask the right intake questions, they tap back and call your competitor. You lose that case before you ever speak to them.
 
 I do not build sites that sit there waiting for inspiration. I architect workflows where every visitor triggers a measurable action. The site captures the lead, pushes it into your CRM and queues an automated SMS response within seconds. The system tracks which page they viewed, what service they clicked and how long it took to book a consultation. I run those metrics in Power BI so you can see exactly where your pipeline stalls. You stop guessing about marketing spend and start allocating budget to channels that actually close cases.
 
@@ -31,7 +31,7 @@ I do not build sites that sit there waiting for inspiration. I architect workflo
 
 Let us talk numbers because legal marketing budgets are finite. Take your average case value, multiply it by your intake close rate and that is what a single missed intake call costs you. Multiply that by the calls you miss in a month and the quarterly number gets uncomfortable fast. Your current site is likely costing you more than a monthly retainer for development and maintenance.
 
-The pattern is common across Plano, Fort Worth and the DFW metroplex. Firms rely on word of mouth and hope their site ranks for local searches. The problem is that search engines reward technical performance and structured data, not just keywords. If your pages lack proper schema markup for local business and legal services, Google has less to work with no matter how good your practice is. I build schema directly into the code so Google can read your office hours, service areas and attorney credentials straight from the page instead of guessing.
+The pattern is common across small practices. Firms rely on word of mouth and hope their site ranks for local searches. The problem is that search engines reward technical performance and structured data, not just keywords. If your pages lack proper schema markup for local business and legal services, Google has less to work with no matter how good your practice is. I build schema directly into the code so Google can read your office hours, service areas and attorney credentials straight from the page instead of guessing.
 
 You also need to track attribution properly. In revenue operations I tracked referral sources across a partner network at scale. I apply that same rigor to your site traffic. Every form submission carries its UTM parameters through Workato into HubSpot. You can trace a new client back to the exact blog post, local directory listing or paid ad that started the conversation. When you know which channels deliver retainers and which drain your budget, you stop wasting money on vanity metrics. Phone calls need the same tracking. [Dynamic number insertion that ties each phone call to its campaign](/blog/hvac-company-websites-that-drive-calls) does for intake calls what UTM parameters do for forms.
 
@@ -65,11 +65,11 @@ You can model these numbers yourself with my [ROI calculator](/tools/roi-calcula
 
 I also run monthly performance reviews. I check load times, form completion and structured data to find the friction points that drop conversions. My [performance calculator](/tools/performance-calculator) puts a dollar figure on slow pages. A slow mobile load time, a broken form field or missing structured data will cost you leads and waste your budget. I patch those issues before they compound into lost revenue.
 
-### The Build Process for DFW Legal Practices
+### The Build Process for Small Legal Practices
 
 I do not guess at timelines or pricing. Every project starts with a technical audit and an operations map. I review your current site, survey your intake staff and document every handoff between marketing and billing. I then map the new architecture to eliminate redundant steps and automate manual tasks. You get a clear scope, fixed pricing and a launch date that actually holds.
 
-Your site will ship with local SEO baked into the foundation. I optimize title tags, schema markup and internal linking structure for DFW service areas. You give Google a cleaner site to rank because I build for search engines from step one instead of bolting on keywords after launch. I also implement conversion tracking that ties every online interaction to your revenue goals. You will know exactly which pages drive retainers and which pages just collect clicks.
+Your site will ship with local SEO baked into the foundation. I optimize title tags, schema markup and internal linking structure for your service areas. You give Google a cleaner site to rank because I build for search engines from step one instead of bolting on keywords after launch. I also implement conversion tracking that ties every online interaction to your revenue goals. You will know exactly which pages drive retainers and which pages just collect clicks.
 
 I use HubSpot for CRM management, Workato for workflow automation and Power BI for reporting. These tools integrate cleanly so you never deal with data silos or manual exports. Your team gets a single source of truth that updates in real time. When you ask how many new clients came in last month, the answer comes from a dashboard that refreshes automatically.
 

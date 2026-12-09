@@ -21,7 +21,7 @@ readingTime: 0
 
 Most owners write their about page last. Usually late at night, the week before launch, with the developer waiting on copy. It shows. A line about "a passion for excellence," a stock photo of a handshake, the year the company was founded. Then nothing. No phone number. No next step.
 
-That's a waste. The about page is where a careful buyer goes to answer one question: are these people real? Will they show up? Someone about to let a stranger into their house in Frisco checks this page before they call. So does someone about to hand over a deposit for a kitchen remodel in Southlake. If the page answers the question, they call. If it reads like a brochure, they go back to Google and click the next result.
+That's a waste. The about page is where a careful buyer goes to answer one question: are these people real? Will they show up? Someone about to let a stranger into their house checks this page before they call. So does someone about to hand over a deposit for a kitchen remodel. If the page answers the question, they call. If it reads like a brochure, they go back to Google and click the next result.
 
 Here's how I'd write one for a local service business, section by section. Then I'll cover what to cut and how to tell if the new version is working.
 
@@ -45,7 +45,7 @@ Here's a better one, using a made-up Plano shop:
 
 > We fix leaks, replace water heaters and track down slab leaks for homeowners across Collin County. Two trucks. We answer our own phone.
 
-The second version qualifies the reader in about five seconds. A commercial property manager in Dallas knows to keep looking. A homeowner in Allen with water under the kitchen sink knows they found the right shop. Both outcomes help you, because the first one wasn't going to hire you anyway.
+The second version qualifies the reader in about five seconds. A commercial property manager knows to keep looking. A homeowner with water under the kitchen sink knows they found the right shop. Both outcomes help you, because the first one wasn't going to hire you anyway.
 
 If you're a one-person operation, write in the first person. "I" is a selling point. Buyers like knowing the owner is the one who shows up. A solo operator hiding behind "our team" reads as evasive once they meet you.
 
@@ -53,7 +53,7 @@ If you're a one-person operation, write in the first person. "I" is a selling po
 
 People hire people. A short origin story helps, but only if it explains how you work today.
 
-Say a Fort Worth electrician writes: "I spent eight years running calls for a big franchise. I got tired of being told to upsell panels to people who needed a breaker." That tells a buyer exactly how they'll be treated. "Our journey began with a dream" tells them nothing.
+Say an electrician writes: "I spent eight years running calls for a big franchise. I got tired of being told to upsell panels to people who needed a breaker." That tells a buyer exactly how they'll be treated. "Our journey began with a dream" tells them nothing.
 
 Keep it to three to five sentences. End the story on a promise the customer can hold you to.
 
@@ -63,9 +63,9 @@ My own version is plain. I spent nearly a decade in revenue operations, working 
 
 This is the section owners skip and buyers look for.
 
-If your trade is licensed in Texas, say so and make it checkable. Electricians and air conditioning contractors are licensed through TDLR. Plumbers are licensed through the Texas State Board of Plumbing Examiners. Put your license number on the page in plain text and link to the state's public lookup. A buyer who verifies you in thirty seconds trusts you more than one who reads "fully licensed" and has to take your word for it.
+If your trade needs a state license, say so and make it checkable. In Texas, electricians and air conditioning contractors are licensed through TDLR. Plumbers are licensed through the Texas State Board of Plumbing Examiners. Put your license number on the page in plain text and link to the state's public lookup. A buyer who verifies you in thirty seconds trusts you more than one who reads "fully licensed" and has to take your word for it.
 
-Some trades don't carry a state license in Texas. Roofers and general contractors are the common examples. If that's you, list what you do carry:
+Some trades don't carry a state license at all. In Texas, roofers and general contractors are the common examples. If that's you, list what you do carry:
 
 - General liability insurance, with the carrier named
 - Workers' comp, if you carry it
@@ -91,7 +91,7 @@ Handle the photos properly or they'll slow the page down. Export them as WebP, s
 
 ## Spell Out Your Service Area
 
-"Serving the DFW area" is too vague to help anyone. Name the cities.
+"Serving the greater metro area" is too vague to help anyone. Name the cities.
 
 > We work in Plano, Frisco, McKinney, Allen and Richardson. We don't take jobs south of I-635.
 

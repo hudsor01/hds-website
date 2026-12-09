@@ -12,7 +12,7 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2024-11-15'
-updatedAt: '2026-11-16'
+updatedAt: '2026-12-08'
 published: true
 featured: true
 featureImage: ''
@@ -36,7 +36,7 @@ Check it by hand. Submit your own form. Tap your own phone number on your phone.
 
 ### What a good rate looks like
 
-You'll see "average conversion rate" figures thrown around constantly. Ignore them. They blend ecommerce stores, software signups and lead generation across every industry, so they tell you nothing about a plumber in Arlington or a med spa in Southlake.
+You'll see "average conversion rate" figures thrown around constantly. Ignore them. They blend ecommerce stores, software signups and lead generation across every industry, so they tell you nothing about a plumber or a med spa.
 
 The only benchmark that matters is your own rate last month versus this month, split by traffic source. Organic search visitors, Google Business Profile clicks and paid ad visitors behave differently. Measure them separately or the averages will hide your best and worst channels from you.
 
@@ -115,7 +115,7 @@ I hit 95% forecast accuracy in revenue operations. The discipline behind it was 
 
 Once tracking works and the obvious problems are fixed, you can start testing. Keep it simple. Change one thing, like the headline or the form length. Let it run long enough to collect a meaningful number of conversions. Then compare against the previous period for the same traffic source.
 
-Most small-business sites don't have enough traffic for formal A/B tests with real statistical confidence. That's fine. A before-and-after comparison works if you change one variable at a time and account for the season. An HVAC company in Fort Worth sees different behavior in July than in March no matter what's on the page. If your busy season is December, my [checklist for prepping your site before the holiday rush](/blog/holiday-website-checklist-for-local-businesses) covers what to fix before that traffic shows up.
+Most small-business sites don't have enough traffic for formal A/B tests with real statistical confidence. That's fine. A before-and-after comparison works if you change one variable at a time and account for the season. An HVAC company sees different behavior in July than in March no matter what's on the page. If your busy season is December, my [checklist for prepping your site before the holiday rush](/blog/holiday-website-checklist-for-local-businesses) covers what to fix before that traffic shows up.
 
 Free tools show you what people actually do. Microsoft Clarity records sessions and builds heatmaps at no cost. Watch twenty recordings of real visitors and the problem usually jumps out: people scrolling straight past the button, tapping something that isn't a link, or abandoning the form at one specific field.
 

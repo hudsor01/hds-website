@@ -2,7 +2,7 @@
 title: Holiday Website Checklist for Local Businesses
 slug: holiday-website-checklist-for-local-businesses
 excerpt: >-
-  A practical holiday website checklist for DFW local businesses: hours, offers,
+  A practical holiday website checklist for local businesses: hours, offers,
   gift cards, speed, forms and phones, plus a follow-up plan for January.
 targetKeyword: holiday website checklist
 pillar: 4
@@ -12,14 +12,14 @@ tags:
   - local-marketing
 author: richard-hudson
 publishedAt: '2026-11-10'
-updatedAt: '2026-11-16'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
 readingTime: 0
 ---
 
-Picture a shop owner in Plano on December 26. The phone rang all weekend. Half the callers were annoyed and the other half asked questions the website should have answered. The site said they were open Christmas Eve. They weren't. Google said they closed at 5. They closed at 3. This holiday website checklist exists so that's never you. It takes an afternoon. Do it this week, before Thanksgiving traffic shows up and small mistakes start costing you real customers.
+Picture a shop owner on December 26. The phone rang all weekend. Half the callers were annoyed and the other half asked questions the website should have answered. The site said they were open Christmas Eve. They weren't. Google said they closed at 5. They closed at 3. This holiday website checklist exists so that's never you. It takes an afternoon. Do it this week, before Thanksgiving traffic shows up and small mistakes start costing you real customers.
 
 I spent nearly a decade in revenue operations before I built websites, so I treat the holidays like quarter end. Broken handoffs hurt most when the people looking for you are ready to buy today. Here's what to check, in the order I'd check it.
 
@@ -35,7 +35,7 @@ Then put that schedule in every place a customer might see it.
 
 Your [Google Business Profile](/blog/google-business-profile-optimization-checklist) has a dedicated special hours setting for holidays. Use it. Don't edit your regular hours and plan to change them back in January, because you'll forget and you'll be wrong for months. Special hours override your normal schedule for just those dates, then fall away on their own.
 
-Plenty of people searching "near me" in Frisco or Arlington never click through to your site. They read your hours right off the map listing. If that listing is wrong, a perfect website won't save the visit. If your profile isn't showing up at all, fix that first with [this walkthrough](/blog/why-google-business-profile-not-showing-up).
+Plenty of people searching "near me" never click through to your site. They read your hours right off the map listing. If that listing is wrong, a perfect website won't save the visit. If your profile isn't showing up at all, fix that first with [this walkthrough](/blog/why-google-business-profile-not-showing-up).
 
 ### Your website, in three spots
 
@@ -117,7 +117,7 @@ If your forms ask for more than they need, trim them while you're in there. [Lea
 
 Tap every phone number on the site from a mobile browser. Each one should open the dialer with the right number. Then call it during a time you'll be closed. What does the caller hear?
 
-Record a short seasonal greeting with your holiday hours and the fastest way to reach you, whether that's the booking link or a text line. If you forward emergency calls to a cell, test that too. HVAC and plumbing shops in North Texas know a hard freeze can hit any week from December into February.
+Record a short seasonal greeting with your holiday hours and the fastest way to reach you, whether that's the booking link or a text line. If you forward emergency calls to a cell, test that too. HVAC and plumbing shops know a hard freeze can hit any week in winter.
 
 ## 6. Plan the Follow-Up Before the Holidays Start
 

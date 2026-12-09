@@ -11,7 +11,7 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2026-02-19'
-updatedAt: '2026-11-27'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -19,7 +19,7 @@ readingTime: 0
 bodyFormat: markdown
 ---
 
-Kubernetes for small business is almost always the wrong call. I'll say that up front because somebody probably pitched it to you as the "grown-up" way to host your website or app. The pitch skipped the part where you pay for it every month in people, time and complexity. If you run a plumbing company in Arlington, a law office in Plano or a med spa in Southlake, your website does not need a container orchestration platform. It needs to load fast, stay up, capture leads and hand them to your CRM without anyone copying and pasting.
+Kubernetes for small business is almost always the wrong call. I'll say that up front because somebody probably pitched it to you as the "grown-up" way to host your website or app. The pitch skipped the part where you pay for it every month in people, time and complexity. If you run a plumbing company, a law office or a med spa, your website does not need a container orchestration platform. It needs to load fast, stay up, capture leads and hand them to your CRM without anyone copying and pasting.
 
 That's the honest answer. The rest of this post is the why, plus the short list of cases where Kubernetes does make sense.
 
@@ -125,6 +125,6 @@ If the answers are vague, or the last question gets a shrug, you have your answe
 
 ## Where the Money Should Go
 
-Kubernetes is a serious tool for serious scale. For a typical DFW service business, it adds cost, complexity and risk without moving the numbers that matter: page speed, uptime, leads captured and leads followed up. Put that money into a fast site, clean tracking and automation that gets every lead into your CRM.
+Kubernetes is a serious tool for serious scale. For a typical service business, it adds cost, complexity and risk without moving the numbers that matter: page speed, uptime, leads captured and leads followed up. Put that money into a fast site, clean tracking and automation that gets every lead into your CRM.
 
 Want a planning range for a right-sized build for your business? Run the numbers with my [website cost estimator](/tools/cost-estimator). If you've been pitched a complex hosting setup and want a straight second opinion, [reach out through my contact page](/contact) and I'll tell you what you actually need, even if the answer is "keep what you have."

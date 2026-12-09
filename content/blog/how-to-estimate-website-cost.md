@@ -46,7 +46,7 @@ One more driver hides in plain sight. If you're moving off a platform like Wix, 
 
 I built a free [website cost calculator](/tools/cost-estimator) so owners can see how these inputs move a range. Here's how to read it, using its own inputs as the worked example.
 
-Picture a Frisco HVAC company that wants a business website with a page for each city it serves, online booking and a blog. Walk it through the tool one input at a time.
+Picture an HVAC company that wants a business website with a page for each city it serves, online booking and a blog. Walk it through the tool one input at a time.
 
 Start with **Website Type**. The estimator offers five: Landing Page, Business Website, E-Commerce Store, Web Application and Custom Platform. The HVAC company picks Business Website. The type sets the base of the range and the base of the timeline.
 
@@ -108,7 +108,7 @@ Paste the estimator's copied range and the URL with your inputs at the bottom. N
 
 I go deeper on writing the scope in [planning the project as a blueprint](/blog/your-website-needs-a-blueprint-how-to-plan-a-project-that-pays-off). Once you have a range, check it against [setting a website budget](/blog/how-to-budget-for-a-website-project) so you know your ceiling before the first call. And remember that [who you hire changes the number](/blog/agency-vs-freelancer-vs-diy-website-cost): the same brief will price very differently with a freelancer, an agency or a DIY builder.
 
-Picture a McKinney landscaping company that sends one brief to a freelancer, an agency and a builder reseller. The three quotes may still differ. The difference now comes from how each one would do the work, which is a comparison the owner can actually make.
+Picture a landscaping company that sends one brief to a freelancer, an agency and a builder reseller. The three quotes may still differ. The difference now comes from how each one would do the work, which is a comparison the owner can actually make.
 
 ## Questions to Ask Before Anyone Quotes
 
@@ -122,11 +122,11 @@ Send these with your brief. The answers tell you more than the totals do.
 - What does the timeline assume about my content, photos and how fast I give feedback?
 - Who writes the copy?
 
-When the quotes come back, [reading a website quote line by line](/blog/what-goes-into-a-website-quote) shows you how to compare them fairly. If you're still building your shortlist, my notes on [vetting a web designer in DFW](/blog/how-to-choose-a-web-designer-in-dfw) cover ownership, pricing models and the red flags that should end a conversation.
+When the quotes come back, [reading a website quote line by line](/blog/what-goes-into-a-website-quote) shows you how to compare them fairly. If you're still building your shortlist, my notes on [vetting a web designer](/blog/how-to-choose-a-web-designer) cover ownership, pricing models and the red flags that should end a conversation.
 
 ## Where I Fit
 
-I've run Hudson Digital Solutions since 2020 and I build sites for service businesses across Dallas-Fort Worth. My [website design](/services/web-design) work starts from the same inputs in this post: what the site has to do, which features earn their keep and what it will take to keep it running. A simple site typically takes 1 to 4 weeks.
+I've run Hudson Digital Solutions since 2020 and I build sites for service businesses. My [website design](/services/web-design) work starts from the same inputs in this post: what the site has to do, which features earn their keep and what it will take to keep it running. A simple site typically takes 1 to 4 weeks.
 
 I don't publish package prices. I price every project after a free 30-minute website plan call, once I actually know the scope.
 

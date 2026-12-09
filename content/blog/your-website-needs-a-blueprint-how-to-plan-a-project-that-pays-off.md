@@ -11,7 +11,7 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2026-06-16'
-updatedAt: '2026-11-16'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -51,7 +51,7 @@ Skip the persona with a stock photo and a made-up name. Pull real language inste
 - The questions people ask on the phone before they hire you.
 - The words they use in reviews, good and bad.
 - What they compare you against: a competitor, a DIY fix, doing nothing.
-- Where they are when they find you. A homeowner in Southlake with a leaking water heater searches differently from an office manager in Plano comparing vendors.
+- Where they are when they find you. A homeowner with a leaking water heater searches differently from an office manager comparing vendors.
 
 Write five to ten of those questions down. Every one becomes copy on a page. That list does more for your website than any brand adjective.
 
@@ -128,7 +128,7 @@ Pull it together into one document with these headings:
 7. **Owners and dates:** who decides, who supplies content and when.
 8. **Phases:** launch scope versus later.
 
-Send the same document to every developer you're considering. Now the quotes compare the same scope instead of three different guesses. The gaps in a quote become obvious. If you are still building that shortlist, [the questions I would ask any DFW web designer before hiring](/blog/how-to-choose-a-web-designer-in-dfw) cover ownership, maintenance and red flags.
+Send the same document to every developer you're considering. Now the quotes compare the same scope instead of three different guesses. The gaps in a quote become obvious. If you are still building that shortlist, [the questions I would ask any web designer before hiring](/blog/how-to-choose-a-web-designer) cover ownership, maintenance and red flags.
 
 ## Get a Second Set of Eyes
 

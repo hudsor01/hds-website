@@ -2,7 +2,7 @@
 title: 'Google Ads vs SEO for Local Service Businesses'
 slug: google-ads-vs-seo-for-local-service-businesses
 excerpt: >-
-  Google Ads vs SEO for a DFW service business: when paid search earns its
+  Google Ads vs SEO for a local service business: when paid search earns its
   keep, when local SEO wins and how to track both to the closed job.
 targetKeyword: google ads vs seo
 pillar: 3
@@ -19,7 +19,7 @@ featureImage: ''
 readingTime: 0
 ---
 
-Every service business owner I talk to eventually asks some version of the Google Ads vs SEO question. Should I pay for clicks or put the money into ranking? It's the wrong frame. Ads and SEO aren't rivals. They're two different tools with two different cost curves. The owners who win in Dallas-Fort Worth use each one where it fits. I spent nearly a decade in revenue operations working in Salesforce, HubSpot and Power BI. The lesson that carried over is simple. You don't pick a channel by gut feel. You pick it by what it returns in closed jobs. Then you keep checking.
+Every service business owner I talk to eventually asks some version of the Google Ads vs SEO question. Should I pay for clicks or put the money into ranking? It's the wrong frame. Ads and SEO aren't rivals. They're two different tools with two different cost curves. The owners who win use each one where it fits. I spent nearly a decade in revenue operations working in Salesforce, HubSpot and Power BI. The lesson that carried over is simple. You don't pick a channel by gut feel. You pick it by what it returns in closed jobs. Then you keep checking.
 
 This post is the decision guide. If you want the full playbook for organic rankings, I've already written the [local SEO guide for small business](/blog/local-seo-for-small-business-guide). Here I'm comparing the two head to head.
 
@@ -31,7 +31,7 @@ SEO is equity. You put in time and money up front, nothing much happens for a wh
 
 That single difference drives almost every decision below. Ads buy speed and control. SEO buys a lower cost per lead over time. Neither is free. Ads cost cash on every click. SEO costs hours, content and patience, plus whoever does the work if it isn't you.
 
-I won't quote cost per click numbers here. They swing by trade, by city and by week. A plumbing term in Frisco during a February freeze bids nothing like the same term in a mild October. Pull your own numbers from the Keyword Planner inside Google Ads before you set a budget.
+I won't quote cost per click numbers here. They swing by trade, by city and by week. A plumbing term during a February freeze bids nothing like the same term in a mild October. Pull your own numbers from the Keyword Planner inside Google Ads before you set a budget.
 
 ## Paid Search Has Two Products
 
@@ -49,13 +49,13 @@ Paid search earns its keep in a few specific situations.
 
 **You're new.** A brand new business has no reviews, no rankings and no history. Organic visibility takes months to build. Ads let you get the phone ringing while the SEO foundation catches up.
 
-**Demand is seasonal or spiky.** Say a Plano HVAC company knows the first hot week of summer floods every search for AC repair. Ads let it turn up spend for that window and turn it down after. SEO can't flex that fast.
+**Demand is seasonal or spiky.** Say an HVAC company knows the first hot week of summer floods every search for AC repair. Ads let it turn up spend for that window and turn it down after. SEO can't flex that fast.
 
-**You're testing which services convert.** This is the use I like best and the one most owners skip. Say a McKinney contractor does kitchens, bathrooms and decks. Before writing deep service pages for all three, run small ad groups for each and watch which one produces booked estimates. A few weeks of paid data tells you where to point your SEO effort for the next year.
+**You're testing which services convert.** This is the use I like best and the one most owners skip. Say a contractor does kitchens, bathrooms and decks. Before writing deep service pages for all three, run small ad groups for each and watch which one produces booked estimates. A few weeks of paid data tells you where to point your SEO effort for the next year.
 
 **You need a specific job type.** Ads let you target a single high-margin service, a single city or specific hours. If your crew has open capacity on Tuesdays, you can schedule ads for when you can actually take the work.
 
-**A competitor owns the organic results.** If an established firm has held the top of the local pack in Southlake for years, ads put you on the same page while you build toward it.
+**A competitor owns the organic results.** If an established firm has held the top of the local pack for years, ads put you on the same page while you build toward it.
 
 ## When SEO Wins
 
@@ -69,11 +69,11 @@ Organic local search pulls ahead on a longer horizon.
 
 **Cost per lead over time.** Once a service page ranks, the marginal cost of the next visitor is close to zero. Ads never get cheaper per click just because you've run them a long time.
 
-**You have a long runway.** If the business plans to be in Fort Worth or Denton for the next ten years, organic rankings are an asset that compounds. Ad spend leaves nothing behind when it stops.
+**You have a long runway.** If the business plans to serve the same area for the next ten years, organic rankings are an asset that compounds. Ad spend leaves nothing behind when it stops.
 
 ## A Simple Way to Decide
 
-Here's the framework I'd use for a DFW service business.
+Here's the framework I'd use for a local service business.
 
 1. **Fix the foundation first.** Both channels send people to your site or your profile. If the site is slow, confusing on a phone or missing a clear call button, you'll pay for clicks that bounce and earn rankings that don't convert. A [landing page built to convert](/blog/landing-page-optimization-small-business) matters as much as the traffic source.
 2. **Claim and complete your Google Business Profile.** It costs nothing but time. Do it before spending a dollar on ads.
@@ -111,7 +111,7 @@ A few patterns I see over and over.
 
 ## What I'd Do This Quarter
 
-If you're running a service business anywhere from Lewisville to Arlington and you've never tracked a lead to a job, start there before you change a single bid. Set up tracking numbers, capture form source and log outcomes for one month. You'll learn more from that month than from a year of guessing.
+If you're running a service business and you've never tracked a lead to a job, start there before you change a single bid. Set up tracking numbers, capture form source and log outcomes for one month. You'll learn more from that month than from a year of guessing.
 
 Then make the call with data. Keep ads where they pay. Build SEO where the long-term terms are. Revisit the mix every quarter.
 

@@ -11,20 +11,20 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2026-12-03'
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
 readingTime: 0
 ---
 
-Most small business sites don't get hacked by a genius. They get hacked by a script that runs all night, checks millions of sites for one known hole and walks through every door nobody bothered to lock. Website security for a small business is mostly about not being the easy target. I spent nearly a decade in revenue operations running Salesforce and HubSpot, where one forgotten admin login could expose every customer record a company had. The same failure modes show up on a plumber's site in Mesquite or a med spa in Southlake. Different software. Same mistakes.
+Most small business sites don't get hacked by a genius. They get hacked by a script that runs all night, checks millions of sites for one known hole and walks through every door nobody bothered to lock. Website security for a small business is mostly about not being the easy target. I spent nearly a decade in revenue operations running Salesforce and HubSpot, where one forgotten admin login could expose every customer record a company had. The same failure modes show up on a plumber's site or a med spa's. Different software. Same mistakes.
 
 This post covers three things: what actually gets sites broken into, the short list that prevents most of it and who on your team should own it.
 
 ## What Actually Gets Small Business Sites Hacked
 
-Nobody is targeting you personally. That's the good news and the bad news. Automated bots don't care whether you sell roofs in Frisco or tacos in Fort Worth. They care whether your site runs a version of something with a published vulnerability.
+Nobody is targeting you personally. That's the good news and the bad news. Automated bots don't care whether you sell roofs or tacos. They care whether your site runs a version of something with a published vulnerability.
 
 ### Outdated plugins and themes
 
@@ -123,7 +123,7 @@ The third option is nobody. It's the default. It's also the one that ends with y
 
 Whoever does the work, the business owner keeps the master keys: the domain registrar login, the hosting account and the email that controls password resets. Contractors get their own accounts that you can shut off in one click.
 
-One more reason to take this seriously. If your site or forms store sensitive personal information and it leaks, Texas has a breach notification law with real deadlines for telling the people affected. Cleanup is the cheap part.
+One more reason to take this seriously. If your site or forms store sensitive personal information and it leaks, your state has a breach notification law that sets rules for telling the people affected. Cleanup is the cheap part.
 
 ## A Monthly Check That Takes 20 Minutes
 

@@ -19,7 +19,7 @@ featureImage: ''
 readingTime: 0
 ---
 
-A lot of owners I talk to in Dallas-Fort Worth ask the same thing a little sheepishly. "I've got a Facebook page with a few hundred followers. Do I really need a website too?" It's a fair question. The page is free, people leave nice comments on it and the phone rings sometimes. So the Facebook page vs website question feels like a choice between something that works and something that costs money. I don't see it that way. The first question I ask about any channel is simple: who controls it and can you measure what it produces? Run Facebook through that filter and the answer gets clear fast.
+A lot of owners I talk to ask the same thing a little sheepishly. "I've got a Facebook page with a few hundred followers. Do I really need a website too?" It's a fair question. The page is free, people leave nice comments on it and the phone rings sometimes. So the Facebook page vs website question feels like a choice between something that works and something that costs money. I don't see it that way. The first question I ask about any channel is simple: who controls it and can you measure what it produces? Run Facebook through that filter and the answer gets clear fast.
 
 Short version: keep the page. Build the site. Make the site the hub.
 
@@ -31,11 +31,11 @@ I'm not here to trash Facebook. For a local service business it earns its spot.
 
 **It's where your existing customers already hang out.** A past customer who follows you sees your posts in the same feed as their cousin's vacation photos. That's real familiarity. Familiarity drives repeat work and referrals.
 
-**Recommendations and comments build social proof.** When a neighbor in McKinney tags you in a "who do you use for gutters?" post, that's worth more than any ad you'll write.
+**Recommendations and comments build social proof.** When a neighbor tags you in a "who do you use for gutters?" post, that's worth more than any ad you'll write.
 
 **Messenger is a low-friction way to start a conversation.** Some people would rather type a quick message than call. Facebook gives them that with zero setup on your end.
 
-**Community groups are a referral engine.** Neighborhood groups in Frisco, Southlake and Lewisville are full of people asking for recommendations every day. Your page gives those referrals somewhere to land.
+**Community groups are a referral engine.** Neighborhood groups are full of people asking for recommendations every day. Your page gives those referrals somewhere to land.
 
 All of that is useful. None of it replaces a website, for reasons that have nothing to do with taste.
 
@@ -91,7 +91,7 @@ The way I set this up for a local service business is simple. Every channel poin
 
 **Google Business Profile is the other feeder.** It links to your site and pulls in your reviews. If you want more of those, I wrote up [how to get more Google reviews](/blog/how-to-get-more-google-reviews) without being pushy.
 
-Here's a hypothetical. Say a Fort Worth landscaper posts a before-and-after patio project on Facebook. The post links to a "Patio and Hardscape Installation" page on their site. That page has more photos, a short FAQ and a quote form. Someone who clicks through lands on a page built to convert. The landscaper can see exactly how many quote requests came from that post. Without the site, the best that post can do is collect likes and maybe a DM that gets buried.
+Here's a hypothetical. Say a landscaper posts a before-and-after patio project on Facebook. The post links to a "Patio and Hardscape Installation" page on their site. That page has more photos, a short FAQ and a quote form. Someone who clicks through lands on a page built to convert. The landscaper can see exactly how many quote requests came from that post. Without the site, the best that post can do is collect likes and maybe a DM that gets buried.
 
 That's the difference between a channel and a system.
 
@@ -99,7 +99,7 @@ That's the difference between a channel and a system.
 
 You don't need a 40-page site to beat a Facebook-only competitor. You need a small site that does a few jobs well. I cover page counts in depth in [how many pages a small business website needs](/blog/how-many-pages-does-a-small-business-website-need), so here's the short list.
 
-**A homepage that says what you do and where.** "Residential roofing in Arlington and Mansfield" beats "Quality you can trust" every time.
+**A homepage that says what you do and where.** Your service plus the towns you cover beats "Quality you can trust" every time.
 
 **One page per core service.** Each one explains the service, who it's for, what to expect and how to get a quote.
 

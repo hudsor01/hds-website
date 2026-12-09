@@ -11,7 +11,7 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2026-11-19'
-updatedAt: '2026-12-04'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -26,7 +26,7 @@ Gmail, Outlook and Yahoo are flooded with forged email. Anyone can type your bus
 
 If the answer is "no" or "can't tell," your message lands in spam or gets rejected outright. Nobody tells you.
 
-This hurts a service business more than people think. Picture a roofer in Arlington sending a storm repair quote through his invoicing app. The app sends "from" his domain, but his DNS has never heard of that app. The homeowner's inbox sees a mismatch and buries the quote. A competitor in Mansfield calls the homeowner the next morning and wins the job. The roofer never finds out why.
+This hurts a service business more than people think. Picture a roofer sending a storm repair quote through his invoicing app. The app sends "from" his domain, but his DNS has never heard of that app. The homeowner's inbox sees a mismatch and buries the quote. A competitor calls the homeowner the next morning and wins the job. The roofer never finds out why.
 
 The fix lives in your domain's DNS settings, the same place your website and email records live. If you're not sure who controls that, read [who owns your website and domain](/blog/who-owns-your-website-and-domain) first. You can't fix records you can't log into.
 
@@ -84,7 +84,7 @@ The short version:
 - **Every sender** needs SPF or DKIM, valid DNS for its sending servers and a low spam complaint rate.
 - **Bulk senders**, which Google defines as sending close to 5,000 or more messages a day to personal Gmail accounts, need SPF and DKIM and a DMARC record. The "From" domain has to align with one of them. Marketing email needs a one-click unsubscribe.
 
-Most DFW service businesses aren't bulk senders. But "every sender" still applies to you. If your quotes and invoices go out with no authentication at all, Gmail has every reason to distrust them. Microsoft followed in 2025 with similar rules for high-volume senders to Outlook.com consumer inboxes. The direction is obvious: unauthenticated email is on its way out.
+Most service businesses aren't bulk senders. But "every sender" still applies to you. If your quotes and invoices go out with no authentication at all, Gmail has every reason to distrust them. Microsoft followed in 2025 with similar rules for high-volume senders to Outlook.com consumer inboxes. The direction is obvious: unauthenticated email is on its way out.
 
 You don't need bulk volume for this to bite. A newsletter, appointment reminders and automated follow-ups all go out under your domain. Every one of them gets judged on the same records. If you're building any of that, like the setups in [automating customer follow-up with email and SMS](/blog/automate-customer-follow-up-email-sms), authentication is step zero.
 

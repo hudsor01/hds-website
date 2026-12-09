@@ -58,13 +58,6 @@ export const BLOG_TAGS = [
 			'Turn more website visitors into calls and booked jobs: calls to action, lead capture forms, landing pages, trust signals and fixes for a high bounce rate.'
 	},
 	{
-		id: 'dallas-fort-worth',
-		slug: 'dallas-fort-worth',
-		name: 'Dallas-Fort Worth',
-		description:
-			'Web design, local SEO and growth guides for small businesses across the Dallas-Fort Worth metro, with practical steps for getting found by nearby customers.'
-	},
-	{
 		id: 'home-services',
 		slug: 'home-services',
 		name: 'Home Services',

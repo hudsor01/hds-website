@@ -18,7 +18,7 @@ featureImage: ''
 readingTime: 0
 ---
 
-December is when small business owners in Dallas-Fort Worth find out how organized they really were all year. The holiday rush hits, half your customers go quiet until January and your CPA starts sending emails with the word "deadline" in them. A good year-end checklist turns that scramble into a few focused afternoons. I spent nearly a decade in revenue operations, closing out quarters in Salesforce and HubSpot, building Power BI reports that leadership actually trusted. The lesson that stuck: the close is only as clean as the data you kept all year. You can't fix twelve months in one week. You can fix the parts that cost you money, though.
+December is when small business owners find out how organized they really were all year. The holiday rush hits, half your customers go quiet until January and your CPA starts sending emails with the word "deadline" in them. A good year-end checklist turns that scramble into a few focused afternoons. I spent nearly a decade in revenue operations, closing out quarters in Salesforce and HubSpot, building Power BI reports that leadership actually trusted. The lesson that stuck: the close is only as clean as the data you kept all year. You can't fix twelve months in one week. You can fix the parts that cost you money, though.
 
 Here's the list I'd work through in the last two weeks of December. It's built for owners running a shop, a crew or a small office, not a finance department.
 
@@ -65,7 +65,7 @@ Make sure you have a current address for everyone on payroll, including anyone w
 
 If you run payroll by hand or verify what your payroll service produces, the [paystub calculator](/tools/paystub-calculator) is a quick sanity check on gross to net. My post on [paystub basics for small employers](/blog/paystub-basics-for-small-employers) walks through what each line means. Hourly crews should have timesheets that line up with what you paid. The [time card calculator](/tools/time-card-calculator) helps if those records are a pile of handwritten sheets.
 
-Texas has no state income tax on wages, which simplifies things for a lot of DFW employers. You still have federal withholding and state unemployment reporting through the Texas Workforce Commission. Ask your CPA what applies to you.
+Texas has no state income tax on wages, which simplifies things for a lot of employers in the state. You still have federal withholding and state unemployment reporting through the Texas Workforce Commission. Ask your CPA what applies to you.
 
 ### For contractors
 

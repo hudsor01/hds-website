@@ -95,6 +95,6 @@ That list isn't a knock on the tools. It marks the line where free stops making 
 
 ## Where I Fit
 
-I build websites and automation for service businesses across DFW. The tools above came from the same habit I picked up in revenue operations: get the numbers right first, then make the paperwork boring. The full set, including tools for planning a website and a few for developers, lives on one page of [free business calculators](/tools).
+I build websites and automation for service businesses. The tools above came from the same habit I picked up in revenue operations: get the numbers right first, then make the paperwork boring. The full set, including tools for planning a website and a few for developers, lives on one page of [free business calculators](/tools).
 
 If your pricing workflow has outgrown free tools, or you need a site that turns quote requests into booked jobs, [tell me how you price and bill today](/contact). I don't publish package prices. Work is priced per project after the free 30-minute website plan call.

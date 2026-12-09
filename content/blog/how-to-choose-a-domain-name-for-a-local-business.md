@@ -27,7 +27,7 @@ This post covers picking a new name. If you already have a domain and want to mo
 
 Get the .com if you can. Not because .com is magic for rankings. It isn't. It's because people assume it.
 
-Say a Frisco landscaper owns frisco-lawn-pros.net. A homeowner hears the name on a yard sign, types friscolawnpros.com from memory and lands somewhere else. Maybe on a parked page. Maybe on a competitor. You paid for the sign. Someone else got the click.
+Say a landscaper owns lawn-pros.net. A homeowner hears the name on a yard sign, types lawnpros.com from memory and lands somewhere else. Maybe on a parked page. Maybe on a competitor. You paid for the sign. Someone else got the click.
 
 Here's how I rank the options for a local service business:
 
@@ -35,7 +35,7 @@ Here's how I rank the options for a local service business:
 - **.net** or **.co** work only if you also can't get the .com and the .com owner isn't in your industry. A .co in particular gets "corrected" to .com by people and by autocomplete.
 - **Newer extensions** like .pro, .services or .plumbing are fine for a redirect or a campaign. I wouldn't put one on the side of a truck as the main address.
 
-If the .com is taken by an active business in your trade anywhere in Texas, treat that as a warning about the name itself, not just the domain. More on that below.
+If the .com is taken by an active business in your trade anywhere in your state, treat that as a warning about the name itself, not just the domain. More on that below.
 
 ## Make It Easy to Say on the Phone
 
@@ -53,17 +53,17 @@ One more check: write the domain in lowercase with no spaces and read it cold. S
 
 ## Brand Name vs Keyword Plus City
 
-This is the question I get most. Should a Plano roofer use their company name, or something like planoroofrepair.com?
+This is the question I get most. Should a roofer use their company name, or something like yourcityroofrepair.com?
 
 Short version: use your brand.
 
 Exact-match domains don't get a special ranking boost. Google has said for years that keywords in a domain aren't a meaningful ranking factor on their own. It also tuned its systems years ago to stop rewarding thin sites that relied on one. What moves local rankings is your Google Business Profile, your reviews, consistent business details across the web and pages that answer what customers search for. I cover the keyword side of that in [local keyword research for service businesses](/blog/local-keyword-research-for-service-businesses).
 
-A keyword-plus-city name also boxes you in. Say a McKinney HVAC company starts as mckinneyacrepair.com. Three years later it services Allen, Prosper and Frisco and does heating too. Now the domain describes a slice of the business. Renaming means a migration, new print, new truck graphics and a redirect plan.
+A keyword-plus-city name also boxes you in. Say a McKinney HVAC company starts as mckinneyacrepair.com. Three years later it services three neighboring towns and does heating too. Now the domain describes a slice of the business. Renaming means a migration, new print, new truck graphics and a redirect plan.
 
 There's a trust angle too. A domain that matches the name on your trucks and Google profile looks like a real company. A generic keyword domain can read like a lead-gen site.
 
-When does keyword-plus-city make sense? Rarely as your main domain. Sometimes when your brand name is genuinely unusable, like a common surname shared with three other companies in Dallas-Fort Worth. Even then, I'd try adding a trade word to the brand first (brandnameplumbing.com style) before going full keyword.
+When does keyword-plus-city make sense? Rarely as your main domain. Sometimes when your brand name is genuinely unusable, like a common surname shared with three other companies in your area. Even then, I'd try adding a trade word to the brand first (brandnameplumbing.com style) before going full keyword.
 
 ## Check Trademarks, Business Names and Social Handles
 
@@ -71,7 +71,7 @@ A great domain is worthless if you get a cease-and-desist six months in. Before 
 
 1. **Trademark search.** The USPTO has a free trademark search on its website. Look for live marks on the same or similar names in your line of work. A match in an unrelated industry is less of a concern. A match in your trade is a stop sign. If anything looks close, talk to a trademark attorney before you spend money on branding.
 2. **Texas business records.** Check the Texas Comptroller's free Taxable Entity Search (or SOSDirect) for companies with the same or a confusingly similar name. Also make sure the domain lines up with the legal or assumed name you're actually registered under.
-3. **Google the name with "Dallas" or "Fort Worth."** If another company already ranks for it locally, you'll fight them for your own name in search results.
+3. **Google the name with your city.** If another company already ranks for it locally, you'll fight them for your own name in search results.
 4. **Social handles.** Check Facebook, Instagram and Nextdoor at minimum. You want the same handle everywhere if you can get it. A close variant is fine. A totally different handle just adds confusion.
 5. **The .com owner.** If someone owns the .com but it's parked or for sale, note it. If it's a live business in your trade, pick a different name.
 
@@ -110,7 +110,7 @@ Work through these in order:
 
 - **Check whether it's in use.** Look up the domain on ICANN's lookup tool and visit it. A parked page with a "for sale" banner is a different situation from an active business.
 - **Add a qualifier.** Your trade or a short word often fixes it. "Get," "try" and "hq" are common prefixes and suffixes, but a trade word ("roofing," "electric," "dental") is clearer for a local business.
-- **Add a region only if the brand is still first.** Something like brandnamedfw.com keeps your name up front while signaling where you work.
+- **Add a region only if the brand is still first.** A brand name followed by a short region tag keeps your name up front while signaling where you work.
 - **Make an offer.** If it's parked, you can contact the owner or use a broker. Set a ceiling before you start. Premium domains can run far past what they're worth to a local business. Customers find you through Google and referrals, not by guessing URLs.
 - **Revisit the business name.** If the .com belongs to an established company in your trade, that's a sign the name itself may cause trouble later, both for search and for trademarks.
 
@@ -128,4 +128,4 @@ A few things I'd check in the first ninety days:
 
 Picking a domain feels like a five-minute decision. It isn't, because everything else hangs off it: your site, your email, your Google profile, your printed material. Choose a name customers can say and spell, put it in an account you own and set up renewal so it can't quietly lapse.
 
-If you're starting a new business site in Dallas-Fort Worth and want a second set of eyes on the name before you buy, [send me a note](/contact). I'll check it against the list above and tell you plainly if I'd use it. When you're ready to build, my [web design service](/services/web-design) starts from a domain you own, not one I hold for you.
+If you're starting a new business site and want a second set of eyes on the name before you buy, [send me a note](/contact). I'll check it against the list above and tell you plainly if I'd use it. When you're ready to build, my [web design service](/services/web-design) starts from a domain you own, not one I hold for you.

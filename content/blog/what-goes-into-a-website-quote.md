@@ -2,7 +2,7 @@
 title: What Goes Into a Website Quote
 slug: what-goes-into-a-website-quote
 excerpt: >-
-  I break down exactly what goes into a website quote for DFW small businesses.
+  I break down exactly what goes into a website quote for small businesses.
   See the line items, hidden costs and how to read the numbers before you sign.
 targetKeyword: website quote
 pillar: 8
@@ -11,7 +11,7 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2026-06-19'
-updatedAt: '2026-11-23'
+updatedAt: '2026-12-08'
 published: true
 featured: false
 featureImage: ''
@@ -38,11 +38,11 @@ Here is the standard breakdown I expect to see on any serious proposal:
 - QA testing across browsers and devices plus accessibility checks
 - Training sessions and documentation so your team can run the system
 
-Anything shorter is a brochure. Anything longer is padding. You get what you see on paper. Picture a roofing company in Plano that replaces static landing pages with dynamic service calculators and automated quote requests. Every lead arrives with the details the sales team needs, which is where acquisition cost starts to come down. The math works when the system captures data correctly from day one.
+Anything shorter is a brochure. Anything longer is padding. You get what you see on paper. Picture a roofing company that replaces static landing pages with dynamic service calculators and automated quote requests. Every lead arrives with the details the sales team needs, which is where acquisition cost starts to come down. The math works when the system captures data correctly from day one.
 
-## Why Numbers Drift in DFW Projects
+## Why Numbers Drift in Website Projects
 
-I run a studio across Dallas and Fort Worth. The local market is full of contractors, medical groups and professional services who just want the site live before trade shows. I understand the pressure. The problem is that vague scopes create budget blowouts. A plumbing company in Grapevine might think they just need a contact form and a service page list. They actually need automated booking, Google Business Profile sync and review tracking to compete with the big franchise brands.
+The small business market is full of contractors, medical groups and professional services who just want the site live before trade shows. I understand the pressure. The problem is that vague scopes create budget blowouts. A plumbing company might think they just need a contact form and a service page list. They actually need automated booking, Google Business Profile sync and review tracking to compete with the big franchise brands.
 
 When a quote ignores those details, change orders appear later. That is where margins die. I price each project after scoping it, around clear deliverables and acceptance criteria. If you need live chat, I scope the API limits upfront. If you want payment processing for your consulting packages, I map the Stripe or Square integration before writing code. You will never see a surprise line item if the original quote ties every feature to a measurable outcome.
 
@@ -60,7 +60,7 @@ Most quotes stop at deployment. That leaves a hole in your operations. A website
 
 Maintenance is not an afterthought. It is continuous optimization. I monitor Core Web Vitals, patch CMS security updates and rotate backup schedules. Some vendors charge a monthly retainer for this work. Others bake it into the initial quote as a six month warranty period. Both models work if you know what is included. I prefer upfront inclusion so there are no hidden subscription traps.
 
-You also need to verify their DFW experience. Local SEO requires different tactics than national campaigns. I optimize for service area pages, manage citation consistency across Dallas and Fort Worth directories and structure content around local intent keywords. A generic quote will skip the city level pages or duplicate them with thin content. That hurts rankings and wastes your budget. I track local pack visibility weekly and adjust citation cleanups based on actual map performance instead of guesswork.
+You also need to verify their local SEO experience. Local SEO requires different tactics than national campaigns. I optimize for service area pages, manage citation consistency across local directories and structure content around local intent keywords. A generic quote will skip the city level pages or duplicate them with thin content. That hurts rankings and wastes your budget. I track local pack visibility weekly and adjust citation cleanups based on actual map performance instead of guesswork.
 
 ### Using the Right Tools to Build Your Own Estimate
 
