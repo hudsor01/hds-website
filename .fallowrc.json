@@ -28,7 +28,7 @@
 		"e2e/**/*.spec.ts"
 	],
 	"ignorePatterns": ["src/lib/_generated/**"],
-	"ignoreDependencies": ["tailwindcss", "@sentry/bun"],
+	"ignoreDependencies": ["tailwindcss"],
 	"ignoreExports": [
 		{
 			"file": "src/lib/schemas/content.ts",
