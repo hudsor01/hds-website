@@ -11,7 +11,7 @@ tags:
   - small-business
 author: richard-hudson
 publishedAt: '2024-11-01'
-updatedAt: '2026-12-08'
+updatedAt: '2026-12-11'
 published: true
 featured: false
 featureImage: ''
@@ -83,7 +83,7 @@ Some providers sell the website as part of a monthly bundle with listings, revie
 
 On a lot of these platforms you rent the site. Cancel and the design, the content and sometimes the domain setup stay behind. You start over and risk losing the rankings you spent years building. Before you sign any bundle, ask one question in writing: if I cancel, what do I keep? If the answer is vague, assume the answer is nothing.
 
-If you're already stuck on one of these platforms, I handle the move with your rankings intact. My [website migration](/website-migration) page explains how that works.
+If you're already stuck on one of these platforms, I handle the move and work to protect the rankings you've built. My [website migration](/website-migration) page explains how that works.
 
 ## How to Tell If the Price Is Worth It
 
