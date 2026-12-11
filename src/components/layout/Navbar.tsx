@@ -71,7 +71,7 @@ const Navbar = memo(function Navbar() {
 			aria-label="Main navigation"
 		>
 			<div className="container-wide">
-				<div className="flex items-center h-14">
+				<div className="flex items-center gap-4 h-14">
 					{/* Left — Logo */}
 					<div className="flex-1 flex items-center">
 						<Link
@@ -96,7 +96,7 @@ const Navbar = memo(function Navbar() {
 					    roles are intentionally omitted because they require
 					    arrow-key traversal which we don't implement. Plain
 					    links inside <nav> is the spec-correct pattern. */}
-					<div className="hidden md:flex items-center gap-1">
+					<div className="hidden lg:flex items-center gap-1">
 						{navigation.map(item => (
 							<Link
 								key={item.name}
@@ -129,7 +129,7 @@ const Navbar = memo(function Navbar() {
 						{/* Mobile menu button */}
 						<button
 							type="button"
-							className="md:hidden p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-smooth"
+							className="lg:hidden p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-smooth"
 							onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
 							aria-expanded={mobileMenuOpen}
 							aria-controls="mobile-menu"
@@ -150,7 +150,7 @@ const Navbar = memo(function Navbar() {
 
 			{/* Mobile menu */}
 			{mobileMenuOpen && (
-				<div className="md:hidden border-t border-border/40" id="mobile-menu">
+				<div className="lg:hidden border-t border-border/40" id="mobile-menu">
 					<div className="px-4 py-3 space-y-1">
 						{navigation.map(item => (
 							<Link

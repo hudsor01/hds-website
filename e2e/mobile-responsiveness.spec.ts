@@ -579,6 +579,51 @@ test.describe('Navbar logo responsive abbreviation (T04)', () => {
 	})
 })
 
+test.describe('Navbar fits every width', () => {
+	// The desktop links need about 770px beside the brand and the CTA, so
+	// they only show from lg (1024px). Below that the hamburger takes over.
+	// Before this, 768 to about 820px pushed the CTA past the screen edge.
+	for (const width of [768, 820, 900, 1023, 1024, 1280]) {
+		test(`navbar groups stay inside the viewport and apart at ${width}px`, async ({
+			page
+		}) => {
+			await page.setViewportSize({ width, height: 900 })
+			await page.goto('/')
+			await page.waitForLoadState('networkidle')
+
+			const groups = await page.evaluate(() => {
+				const row = document.querySelector('nav .container-wide > div')
+				if (!row) {
+					return null
+				}
+				return [...row.children]
+					.map(child => child.getBoundingClientRect())
+					.filter(box => box.width > 0)
+					.map(box => ({ left: box.left, right: box.right }))
+			})
+			expect(groups).not.toBeNull()
+			if (!groups) {
+				return
+			}
+			for (const box of groups) {
+				expect(box.left).toBeGreaterThanOrEqual(0)
+				expect(box.right).toBeLessThanOrEqual(width)
+			}
+			for (let i = 1; i < groups.length; i++) {
+				const gap = (groups[i]?.left ?? 0) - (groups[i - 1]?.right ?? 0)
+				expect(gap).toBeGreaterThanOrEqual(16)
+			}
+
+			const hamburger = page.getByRole('button', { name: 'Open main menu' })
+			if (width < 1024) {
+				await expect(hamburger).toBeVisible()
+			} else {
+				await expect(hamburger).toBeHidden()
+			}
+		})
+	}
+})
+
 test.describe('Hydration Regression', () => {
 	const HYDRATION_PAGES = ['/', '/services', '/showcase', '/contact']
 

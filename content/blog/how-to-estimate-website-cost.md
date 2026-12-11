@@ -30,7 +30,7 @@ Six inputs drive almost every website estimate. If you know where you stand on e
 
 **Site type.** A one-page landing page, a business site with a handful of service pages, an online store and a web application are different products. The type sets the starting point for everything else.
 
-**Page count.** More pages means more layout, more copy and more to test. Service businesses underestimate this one all the time. A plumber who covers eight cities and offers six services can easily need a page for each.
+**Page count.** More pages means more layout, more copy and more to test. Service businesses underestimate this one all the time. A plumber who offers six services, from drain cleaning to water heaters, can easily need a page for each.
 
 **Features.** Online booking, payments, a members area, a blog, a connection to your CRM. Clutch's budget guide lists features and functionality first among the factors that drive a website's cost. The feature list is where scope quietly grows.
 
@@ -46,11 +46,11 @@ One more driver hides in plain sight. If you're moving off a platform like Wix, 
 
 I built a free [website cost calculator](/tools/cost-estimator) so owners can see how these inputs move a range. Here's how to read it, using its own inputs as the worked example.
 
-Picture an HVAC company that wants a business website with a page for each city it serves, online booking and a blog. Walk it through the tool one input at a time.
+Picture an HVAC company that wants a business website with a page for each service it offers, online booking and a blog. Walk it through the tool one input at a time.
 
 Start with **Website Type**. The estimator offers five: Landing Page, Business Website, E-Commerce Store, Web Application and Custom Platform. The HVAC company picks Business Website. The type sets the base of the range and the base of the timeline.
 
-Next is **Number of Pages**. The first five pages are part of the base. Every page past five adds to the range. A company with a page per city plus its service pages lands well past five, so this input matters more than owners expect.
+Next is **Number of Pages**. The first five pages are part of the base. Every page past five adds to the range. A company with a page per service plus its about, contact and FAQ pages lands well past five, so this input matters more than owners expect.
 
 Then **Additional Features**. There are ten to choose from: Blog/News Section, Advanced Contact Forms, Payment Processing, User Authentication, Booking System, Membership Area, Advanced Analytics, Multi-language Support, Third-party API Integration and Custom Dashboard. Each one you check adds its own amount to the range and one week to the planning timeline. The HVAC company checks Booking System and Blog/News Section. Watch this section closely. It's where budgets move most.
 
