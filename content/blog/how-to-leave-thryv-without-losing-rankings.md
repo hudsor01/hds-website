@@ -9,7 +9,7 @@ tags:
   - website-migration
 author: richard-hudson
 publishedAt: '2026-06-19'
-updatedAt: '2026-12-08'
+updatedAt: '2026-12-11'
 published: true
 featured: false
 featureImage: ''
@@ -43,9 +43,9 @@ I start every migration with an attribution audit. You need to know which channe
 
 Thryv’s native integrations are shallow. They push data one way and hope it sticks. I use Workato to build bidirectional flows that keep your CRM, booking system and payment processor in sync. A customer books an appointment on the site. The automation creates a customer record, sends a confirmation email, deposits a deposit into Stripe and tags the lead as qualified in your pipeline. If they cancel, the system automatically reopens that calendar slot and moves the lead to a win-back sequence. This removes manual data entry, cuts follow-up latency from hours to seconds and gives your sales team a clean list of warm prospects. Replacing Thryv’s native scheduling with a properly wired automation stack can take a service business from responding in hours to responding in seconds. Faster response times directly correlate to higher close rates. The math is straightforward. Squarespace owners hit the same wall with booking and lead routing, which I cover in [when to switch from Squarespace to a custom site](/blog/squarespace-to-a-custom-site).
 
-## The Migration Playbook That Keeps Rankings Intact
+## The Migration Playbook That Protects Your Rankings
 
-You cannot rush this process. I break the migration into phases so your revenue stream never stops flowing while I rebuild the engine under the hood.
+You cannot rush this process. I break the migration into phases so the old site keeps taking calls and bookings until the new one is ready.
 
 - Audit every live URL and map it to a new destination page that preserves keyword intent and content depth
 - Export all existing schema markup and rewrite it for the new platform using structured data best practices
