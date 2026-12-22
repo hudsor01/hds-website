@@ -65,8 +65,7 @@ export type AttemptVerdict<T> = { done: true; value: T } | { done: false }
 
 /** The loop result: the value, or the last failure after MAX_ATTEMPTS. */
 export type RetryResult<T> =
-	| { ok: true; value: T }
-	| { ok: false; status: number | null; body: unknown }
+	{ ok: true; value: T } | { ok: false; status: number | null; body: unknown }
 
 /**
  * Sends the request up to MAX_ATTEMPTS times. Each attempt is aborted after

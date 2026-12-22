@@ -198,8 +198,7 @@ export interface TestimonialSubmission {
 export type ClaimFailure = 'invalid' | 'used' | 'expired'
 
 export type ClaimResult =
-	| { ok: true; testimonialId: string }
-	| { ok: false; reason: ClaimFailure }
+	{ ok: true; testimonialId: string } | { ok: false; reason: ClaimFailure }
 
 /**
  * Claim a request token and store the testimonial in ONE statement.

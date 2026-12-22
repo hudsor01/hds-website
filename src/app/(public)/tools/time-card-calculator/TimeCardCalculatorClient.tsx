@@ -28,8 +28,7 @@ interface Row {
 }
 
 type NumberField =
-	| { ok: true; value: number | undefined }
-	| { ok: false; message: string }
+	{ ok: true; value: number | undefined } | { ok: false; message: string }
 
 const USD = new Intl.NumberFormat('en-US', {
 	style: 'currency',

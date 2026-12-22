@@ -76,9 +76,7 @@ export interface RecentPost {
 }
 
 export type FlagReason =
-	| 'not_indexed'
-	| 'canonical_mismatch'
-	| 'inspection_failed'
+	'not_indexed' | 'canonical_mismatch' | 'inspection_failed'
 
 export interface InspectedPost extends RecentPost {
 	outcome: InspectionOutcome

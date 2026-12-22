@@ -54,8 +54,7 @@ import {
 } from '@/lib/testimonials'
 
 export type ActionResult =
-	| { ok: true; id?: string }
-	| { ok: false; errors: Record<string, string> }
+	{ ok: true; id?: string } | { ok: false; errors: Record<string, string> }
 
 const REQUESTS_PATH = '/admin/testimonials/requests'
 
@@ -152,8 +151,7 @@ export async function toggleTestimonialFeaturedAction(
 }
 
 export type CreateRequestResult =
-	| { ok: true; token: string }
-	| { ok: false; errors: Record<string, string> }
+	{ ok: true; token: string } | { ok: false; errors: Record<string, string> }
 
 export async function createTestimonialRequestAction(
 	formData: FormData
