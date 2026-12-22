@@ -18,10 +18,10 @@ import { LEAD_QUALITY_THRESHOLDS } from '@/lib/constants/lead-scoring'
 import { getEmailSequences, replaceTemplateVariables } from '@/lib/email-utils'
 import type { Logger } from '@/lib/logger'
 import { notifyHighValueLead } from '@/lib/notifications'
-import { getResendClient, isResendConfigured } from '@/lib/resend-client'
+import { isResendConfigured } from '@/lib/resend-client'
 import { scheduleEmailSequence } from '@/lib/scheduled-emails'
 import type { ContactFormData, LeadScoring } from '@/lib/schemas/contact'
-import { resendEmailResponseSchema } from '@/lib/schemas/external'
+import { sendEmail } from '@/lib/send-email'
 import { detectInjectionAttempt, sanitizeEmailHeader } from '@/lib/utils'
 
 const EMAIL_CONFIG = {
@@ -86,7 +86,7 @@ export async function sendAdminNotification(
 	}
 
 	try {
-		const response = await getResendClient().emails.send({
+		await sendEmail({
 			from: EMAIL_CONFIG.FROM_ADMIN,
 			to: [EMAIL_CONFIG.TO_ADMIN],
 			// Sanitize: firstName/lastName are user-supplied. Zod .trim()
@@ -110,13 +110,6 @@ export async function sendAdminNotification(
 				/>
 			)
 		})
-
-		const validation = resendEmailResponseSchema.safeParse(response.data)
-		if (!validation.success) {
-			logger.warn('Admin email response validation failed', {
-				errors: validation.error.issues
-			})
-		}
 		return true
 	} catch (error) {
 		logger.error('Failed to send admin notification', error)
@@ -154,7 +147,7 @@ export async function sendWelcomeEmail(
 			emailVariables
 		)
 
-		const response = await getResendClient().emails.send({
+		await sendEmail({
 			from: EMAIL_CONFIG.FROM_PERSONAL,
 			to: [data.email],
 			subject: processedSubject,
@@ -162,13 +155,6 @@ export async function sendWelcomeEmail(
 				<ContactWelcome subject={processedSubject} content={processedContent} />
 			)
 		})
-
-		const validation = resendEmailResponseSchema.safeParse(response.data)
-		if (!validation.success) {
-			logger.warn('Welcome email response validation failed', {
-				errors: validation.error.issues
-			})
-		}
 		return true
 	} catch (error) {
 		logger.error('Failed to send welcome email', error)

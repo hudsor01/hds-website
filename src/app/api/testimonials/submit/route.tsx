@@ -20,8 +20,9 @@ import {
 } from '@/lib/api/responses'
 import { BUSINESS_INFO } from '@/lib/constants/business'
 import { logger } from '@/lib/logger'
-import { getResendClient, isResendConfigured } from '@/lib/resend-client'
+import { isResendConfigured } from '@/lib/resend-client'
 import { testimonialSubmitSchema } from '@/lib/schemas/query-params'
+import { sendEmail } from '@/lib/send-email'
 import {
 	type ClaimFailure,
 	claimTokenAndSubmitTestimonial,
@@ -77,7 +78,7 @@ async function handleTestimonialSubmit(request: NextRequest) {
 					// Sanitize the subject: schema .trim() doesn't strip CRLF,
 					// and an attacker-crafted client_name with embedded \r\n
 					// could inject additional headers in the Resend API call.
-					await getResendClient().emails.send({
+					await sendEmail({
 						from: `Hudson Digital Solutions <noreply@hudsondigitalsolutions.com>`,
 						to: BUSINESS_INFO.email,
 						subject: sanitizeEmailHeader(
