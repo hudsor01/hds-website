@@ -18,9 +18,10 @@ import {
 import { BUSINESS_INFO } from '@/lib/constants/business'
 import { db } from '@/lib/db'
 import { logger } from '@/lib/logger'
-import { getResendClient, isResendConfigured } from '@/lib/resend-client'
+import { isResendConfigured } from '@/lib/resend-client'
 import { emailSchema } from '@/lib/schemas/common'
 import { newsletterSubscribers } from '@/lib/schemas/emails'
+import { sendEmail } from '@/lib/send-email'
 import { buildUnsubscribeUrl } from '@/lib/unsubscribe-token'
 
 // emailSchema lower-cases + trims, matching the unsubscribe-side
@@ -91,7 +92,7 @@ async function handleNewsletterSubscribe(request: NextRequest) {
 			after(async () => {
 				const unsubscribeUrl = await buildUnsubscribeUrl(email)
 				try {
-					await getResendClient().emails.send({
+					await sendEmail({
 						from: `Hudson Digital Solutions <noreply@hudsondigitalsolutions.com>`,
 						to: email,
 						subject: 'Welcome to Hudson Digital Solutions Newsletter',
@@ -102,7 +103,7 @@ async function handleNewsletterSubscribe(request: NextRequest) {
 				}
 
 				try {
-					await getResendClient().emails.send({
+					await sendEmail({
 						from: `Hudson Digital Solutions <noreply@hudsondigitalsolutions.com>`,
 						to: BUSINESS_INFO.email,
 						subject: '[Notification] New Newsletter Subscriber',

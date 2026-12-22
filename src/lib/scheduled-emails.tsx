@@ -11,7 +11,7 @@ import { ScheduledDrip } from '@/emails/scheduled-drip'
 import { env } from '@/env'
 import { db } from '@/lib/db'
 import { createServerLogger } from '@/lib/logger'
-import { getResendClient, isResendConfigured } from '@/lib/resend-client'
+import { isResendConfigured } from '@/lib/resend-client'
 import { claimDuePendingEmails } from '@/lib/scheduled-emails-claim'
 import {
 	type EmailSequenceId,
@@ -19,7 +19,7 @@ import {
 	scheduleEmailParamsSchema
 } from '@/lib/schemas/email'
 import { type ScheduledEmail, scheduledEmails } from '@/lib/schemas/emails'
-import { resendEmailResponseSchema } from '@/lib/schemas/external'
+import { sendEmail } from '@/lib/send-email'
 import { buildUnsubscribeUrl } from '@/lib/unsubscribe-token'
 import type { EmailProcessResult, EmailQueueStats } from '@/types/utils'
 import { BUSINESS_INFO } from './constants/business'
@@ -247,7 +247,7 @@ async function sendScheduledEmail(
 		const unsubscribeUrl = await buildUnsubscribeUrl(
 			scheduledEmail.recipientEmail
 		)
-		const emailResponse = await getResendClient().emails.send({
+		await sendEmail({
 			from: `Richard Hudson <${BUSINESS_INFO.email}>`,
 			to: [scheduledEmail.recipientEmail],
 			subject: sanitizeEmailHeader(processedSubject),
@@ -259,19 +259,6 @@ async function sendScheduledEmail(
 				/>
 			)
 		})
-
-		// Validate Resend response
-		const responseValidation = resendEmailResponseSchema.safeParse(
-			emailResponse.data
-		)
-		if (!responseValidation.success) {
-			emailLogger.warn('Resend email response validation failed', {
-				emailId: scheduledEmail.id,
-				recipientEmail: scheduledEmail.recipientEmail,
-				response: emailResponse.data,
-				errors: responseValidation.error.issues
-			})
-		}
 
 		// Update status in database
 		await db

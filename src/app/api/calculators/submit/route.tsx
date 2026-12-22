@@ -18,9 +18,10 @@ import { BUSINESS_INFO } from '@/lib/constants/business'
 import { db } from '@/lib/db'
 import { createServerLogger } from '@/lib/logger'
 import { notifyHighValueLead } from '@/lib/notifications'
-import { getResendClient, isResendConfigured } from '@/lib/resend-client'
+import { isResendConfigured } from '@/lib/resend-client'
 import { scheduleEmail } from '@/lib/scheduled-emails'
 import { calculatorLeads } from '@/lib/schemas/leads'
+import { sendEmail } from '@/lib/send-email'
 
 // Richard prices every project after scoping it, so a cost range emailed
 // from the estimator must say it is an illustrative model, not his quote.
@@ -255,7 +256,7 @@ async function handleCalculatorSubmit(request: NextRequest) {
 
 		after(async () => {
 			try {
-				await getResendClient().emails.send({
+				await sendEmail({
 					from: `Hudson Digital Solutions <noreply@hudsondigitalsolutions.com>`,
 					to: email,
 					subject: `Your ${getCalculatorName(calculator_type)} Results`,
@@ -273,7 +274,7 @@ async function handleCalculatorSubmit(request: NextRequest) {
 			}
 
 			try {
-				await getResendClient().emails.send({
+				await sendEmail({
 					from: `Hudson Digital Solutions <noreply@hudsondigitalsolutions.com>`,
 					to: BUSINESS_INFO.email,
 					subject: `[Notification] New ${getCalculatorName(calculator_type)} Submission (${leadQuality.toUpperCase()})`,
