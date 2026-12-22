@@ -96,10 +96,7 @@ interface TestimonialCardProps extends Omit<BaseCardProps, 'variant' | 'id'> {
 
 // Discriminated union of all card types
 type CardProps =
-	| BaseCardProps
-	| ServiceCardProps
-	| ProjectCardProps
-	| TestimonialCardProps
+	BaseCardProps | ServiceCardProps | ProjectCardProps | TestimonialCardProps
 
 function Card(props: CardProps) {
 	const { className, variant, size, hover, ref, ...rest } =

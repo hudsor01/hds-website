@@ -30,8 +30,7 @@
  * server-side only and never crosses into the rendered error state.
  */
 export type AdminQueryResult<T> =
-	| { ok: true; data: T }
-	| { ok: false; error: true }
+	{ ok: true; data: T } | { ok: false; error: true }
 
 /** Wrap a successful read (the data may be empty - that is still `ok`). */
 export const ok = <T>(data: T): AdminQueryResult<T> => ({ ok: true, data })
@@ -46,9 +45,7 @@ export const err = (): AdminQueryResult<never> => ({ ok: false, error: true })
  * exclusive; switching on `result.status` is exhaustive.
  */
 export type AdminDetailResult<T> =
-	| { status: 'found'; data: T }
-	| { status: 'not-found' }
-	| { status: 'error' }
+	{ status: 'found'; data: T } | { status: 'not-found' } | { status: 'error' }
 
 /** A row was found. */
 export const found = <T>(data: T): AdminDetailResult<T> => ({

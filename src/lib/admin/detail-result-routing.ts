@@ -25,9 +25,7 @@ import type { AdminDetailResult } from './query-result'
  * query result. `'render'` carries the row data; the other two carry nothing.
  */
 export type DetailRouting<T> =
-	| { kind: 'not-found' }
-	| { kind: 'error' }
-	| { kind: 'render'; data: T }
+	{ kind: 'not-found' } | { kind: 'error' } | { kind: 'render'; data: T }
 
 /**
  * Map an `AdminDetailResult` onto the loader's render outcome. Exhaustive over

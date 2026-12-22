@@ -40,8 +40,7 @@ import {
 } from '@/lib/schemas/admin-showcase'
 
 export type ActionResult =
-	| { ok: true; id?: string }
-	| { ok: false; errors: Record<string, string> }
+	{ ok: true; id?: string } | { ok: false; errors: Record<string, string> }
 
 /**
  * Translate the raw FormData (everything-is-a-string) into a shape Zod can
