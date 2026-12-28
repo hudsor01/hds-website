@@ -78,7 +78,7 @@
 		"zustand": "5.1.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
+		"@biomejs/biome": "2.6.12",
 		"@playwright/test": "1.66.1",
 		"@tailwindcss/postcss": "4.3.5",
 		"@testing-library/dom": "10.4.2",
@@ -96,7 +96,7 @@
 		"gray-matter": "4.0.3",
 		"happy-dom": "21.0.4",
 		"lefthook": "2.3.3",
-		"marked": "18.4.2",
+		"marked": "18.4.4",
 		"next": "16.5.3",
 		"playwright": "1.66.1",
 		"postcss": "8.5.35",
